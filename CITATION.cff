@@ -9,6 +9,7 @@ authors:
   - family-names: Toledo
     given-names: Sarah
 version: "1.0.0"
+license: MIT
 date-released: "2026-12-15"
 keywords:
   - royalties

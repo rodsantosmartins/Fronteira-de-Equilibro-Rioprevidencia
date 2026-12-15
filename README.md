@@ -73,3 +73,7 @@ Rodrigo Martins e Sarah Toledo, pesquisadores criadores da calculadora.
 MARTINS, Rodrigo; TOLEDO, Sarah. **Fronteira de Equilíbrio Previdenciário**: calculadora do Brent de equilíbrio do Rioprevidência. Versão 1.0.0. Rio de Janeiro, 2026.
 
 Os dados de citação em formato legível por máquina estão em `CITATION.cff`.
+
+## Licença
+
+O código e o texto desta página estão sob a licença MIT (arquivo `LICENSE`): podem ser usados, alterados e redistribuídos, desde que se mantenha o aviso com o nome dos autores. A licença não abrange os dados de previsão do Estado do Rio de Janeiro usados na calibração.

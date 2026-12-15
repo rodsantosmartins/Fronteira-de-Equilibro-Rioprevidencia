@@ -10,12 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{ /* plano: mesma ferramenta de três guias, com faixa superior em azul-escuro e detalhes em azul-celeste e branco, as cores da bandeira do Estado do Rio de Janeiro. Azul = sobra, vermelho = falta. */
+:root{color-scheme:light; /* plano: mesma ferramenta de três guias, com faixa superior em azul-escuro e detalhes em azul-celeste e branco, as cores da bandeira do Estado do Rio de Janeiro. Azul = sobra, vermelho = falta. */
   --bg:#edf3fa; --surface:#ffffff; --ink:#0b2545; --ink-2:#4a5f7a; --line:#d3e0ee; --axis:#a9bdd4; --pos:#257de0; --neg:#dc3c3d;
   --brand:#0a3a7a; --brand-2:#5eb3e4; --head:#0a3a7a; --on-brand:#ffffff; --on-brand-2:#cfe6f8; --sub:#1b6ec2;
   --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark; --bg:#07111f; --surface:#0e1b2e; --ink:#e8eef6; --ink-2:#9db0c7; --line:#1f3048; --axis:#3b516d; --pos:#338ced; --neg:#eb6263; --brand:#0b2f66; --brand-2:#5eb3e4; --head:#8fc4ee; --on-brand:#ffffff; --on-brand-2:#b9d9f2; --sub:#5eb3e4}}
-:root[data-theme="dark"]{color-scheme:dark; --bg:#07111f; --surface:#0e1b2e; --ink:#e8eef6; --ink-2:#9db0c7; --line:#1f3048; --axis:#3b516d; --pos:#338ced; --neg:#eb6263; --brand:#0b2f66; --brand-2:#5eb3e4; --head:#8fc4ee; --on-brand:#ffffff; --on-brand-2:#b9d9f2; --sub:#5eb3e4}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}

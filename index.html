@@ -79,9 +79,10 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
 .ctrl-foot b{color:var(--ink);font-weight:600}
 .btn{font:500 13.5px/1 var(--f-body);color:var(--head);background:transparent;border:1px solid var(--head);border-radius:7px;padding:9px 12px;cursor:pointer}
 .btn:hover{background:color-mix(in srgb,var(--brand-2) 20%,var(--surface))}
-.presets{display:grid;gap:8px}
+.presets{display:grid;gap:8px;container-type:inline-size}
 .presets .cap{font-weight:500}
-.pre-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pre-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@container (min-width:340px){.pre-row{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .pre{font:500 13px/1 var(--f-body);color:var(--head);background:transparent;border:1px solid var(--axis);border-radius:7px;padding:9px 2px;cursor:pointer;white-space:nowrap}
 .pre:hover{background:color-mix(in srgb,var(--brand-2) 20%,var(--surface))}
 .pre[aria-pressed=true]{background:var(--head);border-color:var(--head);color:var(--on-brand);font-weight:600}
@@ -120,10 +121,11 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <span class="cap" id="pre-cap">Cenários de referência</span>
     <div class="pre-row" role="group" aria-labelledby="pre-cap">
       <button class="pre" type="button" data-k="pessimista" aria-pressed="false">Pessimista</button>
-      <button class="pre" type="button" data-k="base" aria-pressed="true">Base - PLOA</button>
+      <button class="pre" type="button" data-k="base" aria-pressed="true">PLOA</button>
+      <button class="pre" type="button" data-k="rev1" aria-pressed="false">1ª Revisão</button>
       <button class="pre" type="button" data-k="otimista" aria-pressed="false">Otimista</button>
     </div>
-    <p class="pre-txt" id="pre-txt" aria-live="polite">Base - PLOA: Brent de US$ 81,58 e câmbio de R$ 5,20, as premissas do PLOA.</p>
+    <p class="pre-txt" id="pre-txt" aria-live="polite">PLOA: Brent de US$ 81,58 e câmbio de R$ 5,20, as premissas do projeto de lei orçamentária.</p>
   </div>
 </section>
 
@@ -208,7 +210,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <span><span class="sw" style="--c:var(--pos)"><i style="--o:.16"></i><i style="--o:.34"></i><i style="--o:.54"></i></span>Excedente financeiro</span>
     <span><i class="k-line"></i>Fronteira de equilíbrio</span>
     <span><i class="k-dot"></i>Cenário escolhido</span>
-    <span><i class="k-ring"></i>Cenário Base - PLOA</span>
+    <span><i class="k-ring"></i>Cenário PLOA</span>
     <span><i class="k-ref"></i>Cenários de referência</span>
   </div>
   <a class="more" href="#tabela">Ver a tabela de cenários</a>
@@ -288,7 +290,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     </div>
   </div>
   <div class="tbl-box"><table class="num" id="tbl"></table></div>
-  <p class="tab-foot">Linhas: Brent médio em US$ por barril. Colunas: câmbio médio em R$ por US$. A linha e a coluna marcadas como base são o cenário Base - PLOA. A tabela acompanha a produção escolhida na calculadora e as premissas da guia Premissas.</p>
+  <p class="tab-foot">Linhas: Brent médio em US$ por barril. Colunas: câmbio médio em R$ por US$. A linha e a coluna com a marca PLOA trazem o Brent e o câmbio desse cenário. A tabela acompanha a produção escolhida na calculadora e as premissas da guia Premissas.</p>
 </section>
 </div>
 
@@ -314,20 +316,20 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <div class="pf"><label for="p-apos">Aposentadorias</label><div class="inp"><span>R$ mi</span><input id="p-apos" data-k="apos" type="text" inputmode="decimal" autocomplete="off" value="24.599,51"></div></div>
     <div class="pf"><label for="p-pens">Pensionistas</label><div class="inp"><span>R$ mi</span><input id="p-pens" data-k="pens" type="text" inputmode="decimal" autocomplete="off" value="7.868,57"></div></div>
     <div class="pf"><label for="p-enc">Encargos de antecipação de royalties</label><div class="inp"><span>R$ mi</span><input id="p-enc" data-k="enc" type="text" inputmode="decimal" autocomplete="off" value="757,49"></div><small>Valor no câmbio abaixo; varia na proporção do câmbio do cenário.</small></div>
-    <div class="pf"><label for="p-cenc">Câmbio usado no cálculo dos encargos</label><div class="inp"><span>R$/US$</span><input id="p-cenc" data-k="cenc" type="text" inputmode="decimal" autocomplete="off" value="5,5365"></div></div>
+    <div class="pf"><label for="p-cenc">Câmbio usado no cálculo dos encargos</label><div class="inp"><span>R$/US$</span><input id="p-cenc" data-k="cenc" type="text" inputmode="decimal" autocomplete="off" value="5,54"></div></div>
     <div class="pf"><label for="p-pasep">PASEP</label><div class="inp"><span>R$ mi</span><input id="p-pasep" data-k="pasep" type="text" inputmode="decimal" autocomplete="off" value="0,00"></div><small>Zero por já estar descontado na receita de R&amp;PE.</small></div>
   </div>
   <div class="prem-foot">
-    <p>Necessidade de aporte no câmbio do cenário Base - PLOA: <b class="num" id="p-need">R$ 23.482,16 milhões</b></p>
+    <p>Necessidade de aporte no câmbio do cenário PLOA: <b class="num" id="p-need">R$ 23.482,16 milhões</b></p>
     <button class="btn" id="btn-prem" type="button">Restaurar premissas padrão</button>
   </div>
 </section>
 <section class="notes" aria-label="Método e limites">
   <h2>Método e limites</h2>
   <ul>
-    <li>Brent e câmbio médios de nov/26 a out/27, os meses de produção que geram a receita de 2027. Cenário Base - PLOA: Brent de US$ 81,58 e câmbio de R$ 5,20.</li>
-    <li>Cenários de referência: pessimista e otimista com o preço do barril em reais cerca de 20% abaixo e 20% acima do cenário Base - PLOA (Brent de US$ 70 com câmbio de R$ 4,85; Brent de US$ 92 com câmbio de R$ 5,55). Nos dois, a produção segue a previsão do modelo.</li>
-    <li>Receita calculada pela resposta do modelo de previsão de R&amp;PE ao Brent, ao câmbio e à produção, que é linear em cada um deles. Alíquotas efetivas e deduções de PE ficam fixas. A resposta foi medida na previsão de R&amp;PE com Brent de US$ 88,39 e câmbio de R$ 5,5365, mantido o perfil mensal dessa previsão.</li>
+    <li>Brent e câmbio médios de nov/26 a out/27, os meses de produção que geram a receita de 2027. Cenário PLOA: Brent de US$ 81,58 e câmbio de R$ 5,20.</li>
+    <li>Cenários de referência: o pessimista tem o preço do barril em reais cerca de 20% abaixo do cenário PLOA (Brent de US$ 70 com câmbio de R$ 4,85). A 1ª Revisão traz as premissas da previsão de R&amp;PE: Brent de US$ 88,39 e câmbio de R$ 5,54, médias mensais que entram no cálculo sem arredondamento. O otimista fica cerca de 20% acima da 1ª Revisão (Brent de US$ 100 com câmbio de R$ 5,85). Nos três, a produção segue a previsão do modelo.</li>
+    <li>Receita calculada pela resposta do modelo de previsão de R&amp;PE ao Brent, ao câmbio e à produção, que é linear em cada um deles. Alíquotas efetivas e deduções de PE ficam fixas. A resposta foi medida na previsão de R&amp;PE da 1ª Revisão, mantido o perfil mensal dessa previsão.</li>
     <li>Produção: variação aplicada por igual a petróleo e gás, em todos os campos e meses, sobre a previsão do modelo (que já traz redutor de 3% no petróleo e de 5% no gás sobre o PAP). Como a alíquota efetiva de PE fica fixa, o efeito de uma mudança de produção sobre a PE tende a ser maior do que o mostrado.</li>
     <li>Para preços ou volumes muito distantes dessa previsão, a PE real se comportaria de forma menos regular.</li>
     <li>Necessidade de aporte: aposentadorias e pensões, menos contribuições patronal e do servidor, mais encargos de antecipação de royalties e PASEP.</li>
@@ -359,23 +361,25 @@ const brentAt = (kBi, c, q, p) => (n0(p) + p.enc * c / p.cenc + kBi * 1e9 - M.K0
 
 const XB = [40, 130], YC = [4, 7], KEY = 'rioprev-premissas-v1';
 const nf = (min, max) => new Intl.NumberFormat('pt-BR', {minimumFractionDigits: min, maximumFractionDigits: max});
-const f0 = nf(0, 0), f01 = nf(0, 1), f1 = nf(1, 1), f2 = nf(2, 2), f24 = nf(2, 4);
+const f0 = nf(0, 0), f01 = nf(0, 1), f1 = nf(1, 1), f2 = nf(2, 2);
 const bi = v => f2.format(v / 1e9);
 const sgn = (v, f) => (v < 0 ? '−' : '+') + f.format(Math.abs(v));
 const neg = (v, f) => { const t = f.format(Math.abs(v)); return (v < 0 && /[1-9]/.test(t) ? '−' : '') + t; };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const parse = s => { s = String(s).trim().replace('−', '-').replace('%', ''); return parseFloat(s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s); };
 const $ = id => document.getElementById(id);
-const BASE = {b: 81.58, c: 5.2, nome: 'Base - PLOA'};   // cenário Base - PLOA; M.B0 e M.C0 marcam a previsão em que a receita foi calibrada
+const BASE = {b: 81.58, c: 5.2, nome: 'PLOA'};   // cenário PLOA; M.B0 e M.C0 marcam a previsão em que a receita foi calibrada
 const state = {b: BASE.b, c: BASE.c, q: 1, prem: {...DEF}, metric: 'res', view: 'calculadora'};
 const pct = () => (state.q - 1) * 100;
 const pctTxt = () => { const v = Math.round(pct() * 10) / 10; return v === 0 ? '0' : sgn(v, f01); };
 const altered = () => Object.keys(DEF).some(k => Math.abs(state.prem[k] - DEF[k]) > 1e-6);
 const R = (b, c) => calc(b, c, state.q, state.prem);
-const PRESETS = [{k: 'pessimista', nome: 'Pessimista', b: 70, c: 4.85}, {k: 'base', nome: BASE.nome, b: BASE.b, c: BASE.c}, {k: 'otimista', nome: 'Otimista', b: 92, c: 5.55}];
-const presetTxt = s => { const d = (s.b * s.c / (BASE.b * BASE.c) - 1) * 100;
-  return `${s.nome}: Brent de US$ ${f2.format(s.b)} e câmbio de R$ ${f24.format(s.c)}, ` + (s.k === 'base' ? 'as premissas do PLOA.'
-    : `com o barril em reais ${f0.format(Math.abs(d))}% ${d < 0 ? 'abaixo' : 'acima'} do cenário ${BASE.nome}.`); };
+const PRESETS = [{k: 'pessimista', nome: 'Pessimista', b: 70, c: 4.85, ref: 'base'}, {k: 'base', nome: BASE.nome, b: BASE.b, c: BASE.c},
+                 {k: 'rev1', nome: '1ª Revisão', b: M.B0, c: M.C0, ref: 'base'}, {k: 'otimista', nome: 'Otimista', b: 100, c: 5.85, ref: 'rev1'}];
+// ref: cenário com que o texto compara o preço do barril em reais; 1ª Revisão: a previsão em que a receita foi calibrada
+const presetTxt = s => { const r = PRESETS.find(o => o.k === s.ref) || s, d = (s.b * s.c / (r.b * r.c) - 1) * 100;
+  return `${s.nome}: Brent de US$ ${f2.format(s.b)} e câmbio de R$ ${f2.format(s.c)}, ` + (s.k === 'base' ? 'as premissas do projeto de lei orçamentária.'
+    : `com o barril em reais ${f0.format(Math.abs(d))}% ${d < 0 ? 'abaixo' : 'acima'} do cenário ${r.nome}.`); };
 const presetOn = () => PRESETS.find(s => Math.abs(state.b - s.b) < .005 && Math.abs(state.c - s.c) < .00005 && Math.abs(state.q - 1) < 1e-9);
 
 function renderNumbers() {
@@ -466,7 +470,7 @@ function drawMap() {
   faixas(4.14, [[-Infinity, -10, 'mais de 10'], [-10, -5, '5 a 10'], [-5, 0, 'até 5']]);
   faixas(6.82, [[0, 5, 'até 5'], [5, 10, '5 a 10'], [10, 15, 'mais de 10']]);
   s += `</g>`;
-  // cenário Base - PLOA e cenário escolhido
+  // cenário PLOA e cenário escolhido
   const bx = sx(BASE.b), by = sy(BASE.c);
   s += `<g ${halo} font-size="11.5" fill="var(--ink)"><circle cx="${bx}" cy="${by}" r="11.5" fill="none" stroke="var(--surface)" stroke-width="5" paint-order="normal"/><circle cx="${bx}" cy="${by}" r="11.5" fill="none" stroke="var(--ink)" stroke-width="2" paint-order="normal"/>`;
   s += `<text x="${bx + 14}" y="${by + 19}">${BASE.nome}</text></g>`;
@@ -518,11 +522,11 @@ function drawTable() {
   for (let i = 0; i < 15; i++) rows.push(50 + i * 5);
   cols.push(BASE.c); rows.push(BASE.b); cols.sort((a, b) => a - b); rows.sort((a, b) => a - b);
   const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
-  const tagBase = th => th.appendChild(el('span', 'base', 'tag'));
+  const tagBase = th => th.appendChild(el('span', BASE.nome, 'tag'));
   t.textContent = '';
   const hr = t.createTHead().insertRow();
   hr.appendChild(el('th', 'Brent \\ câmbio'));
-  for (const c of cols) { const th = el('th', f24.format(c), c === BASE.c ? 'base' : ''); th.scope = 'col'; if (c === BASE.c) tagBase(th); hr.appendChild(th); }
+  for (const c of cols) { const th = el('th', f2.format(c), c === BASE.c ? 'base' : ''); th.scope = 'col'; if (c === BASE.c) tagBase(th); hr.appendChild(th); }
   if (isRes) { const th = el('th', 'Câmbio de equilíbrio', 'eqcol'); th.scope = 'col'; hr.appendChild(th); }
   const tb = t.createTBody();
   const line = (label, cls, fn, base) => {
@@ -559,12 +563,13 @@ for (const btn of document.querySelectorAll('.seg button')) btn.addEventListener
 // ---------- controles do cenário ----------
 const bN = $('brent-num'), bR = $('brent-range'), cN = $('cambio-num'), cR = $('cambio-range'), qN = $('prod-num'), qR = $('prod-range');
 function refresh() { renderNumbers(); drawMap(); drawTable(); }
+const snap = (v, ref) => Math.abs(v - ref) < .005 ? ref : v;   // valores com duas casas na tela: 88,39 e 5,54 são as médias mensais da 1ª Revisão, usadas sem arredondar
 function set(ch, from) {
-  if (ch.b != null) state.b = clamp(ch.b, XB[0], XB[1]);
-  if (ch.c != null) state.c = clamp(ch.c, YC[0], YC[1]);
+  if (ch.b != null) state.b = snap(clamp(ch.b, XB[0], XB[1]), M.B0);
+  if (ch.c != null) state.c = snap(clamp(ch.c, YC[0], YC[1]), M.C0);
   if (ch.q != null) state.q = clamp(ch.q, .7, 1.3);
   if (from !== bN) bN.value = f2.format(state.b);
-  if (from !== cN) cN.value = f24.format(state.c);
+  if (from !== cN) cN.value = f2.format(state.c);
   if (from !== qN) qN.value = pctTxt();
   if (from !== bR) bR.value = state.b;
   if (from !== cR) cR.value = state.c;
@@ -577,13 +582,13 @@ qR.addEventListener('input', () => set({q: 1 + qR.value / 100}, qR));
 const typed = (el, key, conv) => el.addEventListener('input', () => { const v = parse(el.value); if (Number.isFinite(v)) set({[key]: conv ? conv(v) : v}, el); });
 typed(bN, 'b'); typed(cN, 'c'); typed(qN, 'q', v => 1 + v / 100);
 bN.addEventListener('blur', () => { bN.value = f2.format(state.b); });
-cN.addEventListener('blur', () => { cN.value = f24.format(state.c); });
+cN.addEventListener('blur', () => { cN.value = f2.format(state.c); });
 qN.addEventListener('blur', () => { qN.value = pctTxt(); });
 for (const el of document.querySelectorAll('.pre')) el.addEventListener('click', () => { const s = PRESETS.find(o => o.k === el.dataset.k); set({b: s.b, c: s.c, q: 1}); });
 
 // ---------- premissas ----------
 const pIn = [...document.querySelectorAll('#v-premissas input[data-k]')];
-const pFmt = k => k === 'cenc' ? f24.format(state.prem[k]) : f2.format(state.prem[k] / 1e6);
+const pFmt = k => k === 'cenc' ? f2.format(state.prem[k]) : f2.format(state.prem[k] / 1e6);
 function savePrem() {
   try { const o = {}; for (const k of Object.keys(DEF)) if (Math.abs(state.prem[k] - DEF[k]) > 1e-6) o[k] = state.prem[k];
     if (Object.keys(o).length) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY); } catch (e) {}
@@ -594,7 +599,7 @@ function loadPrem() {
 }
 for (const el of pIn) {
   const k = el.dataset.k;
-  el.addEventListener('input', () => { const v = parse(el.value); if (Number.isFinite(v) && v >= 0 && (k !== 'cenc' || v > 0)) { state.prem[k] = k === 'cenc' ? v : v * 1e6; savePrem(); refresh(); } });
+  el.addEventListener('input', () => { const v = parse(el.value); if (Number.isFinite(v) && v >= 0 && (k !== 'cenc' || v > 0)) { state.prem[k] = k === 'cenc' ? snap(v, DEF.cenc) : v * 1e6; savePrem(); refresh(); } });
   el.addEventListener('blur', () => { el.value = pFmt(k); });
   el.addEventListener('keydown', ev => { if (ev.key === 'Enter') el.blur(); });
 }

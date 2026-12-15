@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brent de equilíbrio do Rioprevidência em 2027</title>
-<meta name="description" content="Calculadora do resultado previdenciário do Rioprevidência em 2027: receita de royalties e participação especial, necessidade de aporte e Brent de equilíbrio, com a Fronteira de Equilíbrio Previdenciário no plano Brent × câmbio.">
-<meta name="author" content="Rodrigo Martins; Sarah Toledo">
+<title>Brent de equilíbrio nas cores do RJ</title>
+<meta name="claude:search" content="Calculadora do resultado previdenciário do Rioprevidência em 2027. Escolhe-se o Brent médio, o câmbio médio e a variação da produção, e a página mostra a receita de royalties e participação especial, a necessidade de aporte e a sobra ou falta em reais. Traz a Fronteira de Equilíbrio Previdenciário, um mapa Brent × câmbio com a curva de equilíbrio, a conta do cenário, uma guia com a tabela de cenários e uma guia de premissas editáveis. Simulador de breakeven do petróleo, em azul e branco com faixa superior azul-escura.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap" rel="stylesheet">
@@ -93,17 +92,17 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
   <div class="field">
     <div class="field-top">
       <label for="brent-num">Brent médio<small>média de nov/26 a out/27</small></label>
-      <div class="inp"><span>US$</span><input id="brent-num" type="text" inputmode="decimal" autocomplete="off" value="88,39"></div>
+      <div class="inp"><span>US$</span><input id="brent-num" type="text" inputmode="decimal" autocomplete="off" value="81,58"></div>
     </div>
-    <input id="brent-range" type="range" min="40" max="130" step="0.5" value="88.5" aria-label="Brent médio em dólares por barril">
+    <input id="brent-range" type="range" min="40" max="130" step="0.5" value="81.5" aria-label="Brent médio em dólares por barril">
     <div class="scale num"><span>40</span><span>130</span></div>
   </div>
   <div class="field">
     <div class="field-top">
       <label for="cambio-num">Câmbio médio<small>média de nov/26 a out/27</small></label>
-      <div class="inp"><span>R$</span><input id="cambio-num" type="text" inputmode="decimal" autocomplete="off" value="5,5365"></div>
+      <div class="inp"><span>R$</span><input id="cambio-num" type="text" inputmode="decimal" autocomplete="off" value="5,20"></div>
     </div>
-    <input id="cambio-range" type="range" min="4" max="7" step="0.01" value="5.54" aria-label="Câmbio médio em reais por dólar">
+    <input id="cambio-range" type="range" min="4" max="7" step="0.01" value="5.2" aria-label="Câmbio médio em reais por dólar">
     <div class="scale num"><span>4,00</span><span>7,00</span></div>
   </div>
   <div class="field">
@@ -115,16 +114,16 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <div class="scale num"><span>−30%</span><span>+30%</span></div>
   </div>
   <div class="ctrl-foot">
-    <p>Preço em reais: <b class="num" id="preco-reais">R$ 489,37</b> por barril</p>
+    <p>Preço em reais: <b class="num" id="preco-reais">R$ 424,22</b> por barril</p>
   </div>
   <div class="presets">
     <span class="cap" id="pre-cap">Cenários de referência</span>
     <div class="pre-row" role="group" aria-labelledby="pre-cap">
       <button class="pre" type="button" data-k="pessimista" aria-pressed="false">Pessimista</button>
-      <button class="pre" type="button" data-k="base" aria-pressed="true">Base</button>
+      <button class="pre" type="button" data-k="base" aria-pressed="true">Base - PLOA</button>
       <button class="pre" type="button" data-k="otimista" aria-pressed="false">Otimista</button>
     </div>
-    <p class="pre-txt" id="pre-txt" aria-live="polite">Base: Brent de US$ 88,39 e câmbio de R$ 5,5365, as premissas da previsão de receita.</p>
+    <p class="pre-txt" id="pre-txt" aria-live="polite">Base - PLOA: Brent de US$ 81,58 e câmbio de R$ 5,20, as premissas do PLOA.</p>
   </div>
 </section>
 
@@ -154,18 +153,18 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <h2>Resultado</h2>
     <span class="pill"><svg viewBox="0 0 10 10" aria-hidden="true"><path id="pill-ico" d="M5 1 9.5 9h-9z"/></svg><span id="pill-txt">Sobra</span></span>
   </div>
-  <p class="hero num"><span id="hero-val">R$ 5,92</span><small>bilhões</small></p>
-  <p class="res-text" id="res-text" aria-live="polite">Os royalties e a PE do Rioprevidência cobrem 125,2% da necessidade de aporte.</p>
+  <p class="hero num"><span id="hero-val">R$ 2,06</span><small>bilhões</small></p>
+  <p class="res-text" id="res-text" aria-live="polite">Os royalties e a PE do Rioprevidência cobrem 108,8% da necessidade de aporte.</p>
   <a class="chip" id="prem-chip" href="#premissas" hidden>Premissas alteradas</a>
   <div>
     <div class="meter" role="img" aria-label="Cobertura da necessidade de aporte" id="meter"><i id="meter-fill"></i><b></b></div>
     <div class="meter-lab num"><span>0%</span><span>100% = necessidade</span><span>200%</span></div>
   </div>
   <dl class="tiles">
-    <div class="tile"><dt>Brent de equilíbrio</dt><dd class="num"><span id="t-beq">US$ 70,54</span><small>com o câmbio e a produção do cenário</small></dd></div>
-    <div class="tile"><dt>Câmbio de equilíbrio</dt><dd class="num"><span id="t-ceq">R$ 4,39</span><small>com o Brent e a produção do cenário</small></dd></div>
-    <div class="tile"><dt>Produção de equilíbrio</dt><dd class="num"><span id="t-peq">−18,3%</span><small>variação sobre a previsão, com o Brent e o câmbio do cenário</small></dd></div>
-    <div class="tile"><dt id="t-folga-l">Folga do Brent</dt><dd class="num"><span id="t-folga">US$ 17,85</span><small id="t-folga-s">queda de 20,2% zera o resultado</small></dd></div>
+    <div class="tile"><dt>Brent de equilíbrio</dt><dd class="num"><span id="t-beq">US$ 74,96</span><small>com o câmbio e a produção do cenário</small></dd></div>
+    <div class="tile"><dt>Câmbio de equilíbrio</dt><dd class="num"><span id="t-ceq">R$ 4,77</span><small>com o Brent e a produção do cenário</small></dd></div>
+    <div class="tile"><dt>Produção de equilíbrio</dt><dd class="num"><span id="t-peq">−7,3%</span><small>variação sobre a previsão, com o Brent e o câmbio do cenário</small></dd></div>
+    <div class="tile"><dt id="t-folga-l">Folga do Brent</dt><dd class="num"><span id="t-folga">US$ 6,62</span><small id="t-folga-s">queda de 8,1% zera o resultado</small></dd></div>
   </dl>
 </section>
 </div>
@@ -209,7 +208,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <span><span class="sw" style="--c:var(--pos)"><i style="--o:.16"></i><i style="--o:.34"></i><i style="--o:.54"></i></span>Excedente financeiro</span>
     <span><i class="k-line"></i>Fronteira de equilíbrio</span>
     <span><i class="k-dot"></i>Cenário escolhido</span>
-    <span><i class="k-ring"></i>Cenário-base</span>
+    <span><i class="k-ring"></i>Cenário Base - PLOA</span>
     <span><i class="k-ref"></i>Cenários de referência</span>
   </div>
   <a class="more" href="#tabela">Ver a tabela de cenários</a>
@@ -235,21 +234,21 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
   <div class="eq">
     <table class="num">
       <tbody>
-        <tr><th scope="row">Receita bruta de R&amp;PE do Estado</th><td id="l-bruta">35,26</td></tr>
-        <tr class="sub"><th scope="row">PASEP, municípios, FECAM e FISED</th><td id="l-vinc">−5,81</td></tr>
-        <tr class="tot"><th scope="row">R&amp;PE do Rioprevidência</th><td id="l-rio">29,45</td></tr>
+        <tr><th scope="row">Receita bruta de R&amp;PE do Estado</th><td id="l-bruta">30,64</td></tr>
+        <tr class="sub"><th scope="row">PASEP, municípios, FECAM e FISED</th><td id="l-vinc">−5,10</td></tr>
+        <tr class="tot"><th scope="row">R&amp;PE do Rioprevidência</th><td id="l-rio">25,55</td></tr>
       </tbody>
     </table>
     <table class="num">
       <tbody>
         <tr><th scope="row">Aposentadorias e pensões</th><td id="l-benef">32,47</td></tr>
         <tr class="sub"><th scope="row">Contribuições patronal e do servidor</th><td id="l-contrib">−9,70</td></tr>
-        <tr class="sub"><th scope="row">Encargos de antecipação de royalties</th><td id="l-enc">+0,76</td></tr>
+        <tr class="sub"><th scope="row">Encargos de antecipação de royalties</th><td id="l-enc">+0,71</td></tr>
         <tr class="sub" id="l-pasep-row" hidden><th scope="row">PASEP</th><td id="l-pasep">+0,00</td></tr>
-        <tr class="tot"><th scope="row">Necessidade de aporte</th><td id="l-need">23,53</td></tr>
+        <tr class="tot"><th scope="row">Necessidade de aporte</th><td id="l-need">23,48</td></tr>
       </tbody>
     </table>
-    <div class="eq-res"><span>Resultado</span><b class="num" id="l-res">+5,92</b><small>R&amp;PE do Rioprevidência menos necessidade de aporte</small></div>
+    <div class="eq-res"><span>Resultado</span><b class="num" id="l-res">+2,06</b><small>R&amp;PE do Rioprevidência menos necessidade de aporte</small></div>
   </div>
 </section>
 </div>
@@ -289,7 +288,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     </div>
   </div>
   <div class="tbl-box"><table class="num" id="tbl"></table></div>
-  <p class="tab-foot">Linhas: Brent médio em US$ por barril. Colunas: câmbio médio em R$ por US$. A linha e a coluna marcadas como base são o cenário-base da previsão. A tabela acompanha a produção escolhida na calculadora e as premissas da guia Premissas.</p>
+  <p class="tab-foot">Linhas: Brent médio em US$ por barril. Colunas: câmbio médio em R$ por US$. A linha e a coluna marcadas como base são o cenário Base - PLOA. A tabela acompanha a produção escolhida na calculadora e as premissas da guia Premissas.</p>
 </section>
 </div>
 
@@ -319,18 +318,18 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <div class="pf"><label for="p-pasep">PASEP</label><div class="inp"><span>R$ mi</span><input id="p-pasep" data-k="pasep" type="text" inputmode="decimal" autocomplete="off" value="0,00"></div><small>Zero por já estar descontado na receita de R&amp;PE.</small></div>
   </div>
   <div class="prem-foot">
-    <p>Necessidade de aporte no câmbio-base: <b class="num" id="p-need">R$ 23.528,21 milhões</b></p>
+    <p>Necessidade de aporte no câmbio do cenário Base - PLOA: <b class="num" id="p-need">R$ 23.482,16 milhões</b></p>
     <button class="btn" id="btn-prem" type="button">Restaurar premissas padrão</button>
   </div>
 </section>
 <section class="notes" aria-label="Método e limites">
   <h2>Método e limites</h2>
   <ul>
-    <li>Brent e câmbio médios de nov/26 a out/27, os meses de produção que geram a receita de 2027. Cenário-base: Brent de US$ 88,39 e câmbio de R$ 5,5365.</li>
-    <li>Cenários de referência: pessimista e otimista com o preço do barril em reais cerca de 20% abaixo e 20% acima do cenário-base (Brent de US$ 75 com câmbio de R$ 5,20; Brent de US$ 100 com câmbio de R$ 5,85). Nos dois, a produção segue a previsão do modelo.</li>
-    <li>Receita calculada pela resposta do modelo de previsão de R&amp;PE ao Brent, ao câmbio e à produção, que é linear em cada um deles. Alíquotas efetivas e deduções de PE ficam fixas.</li>
+    <li>Brent e câmbio médios de nov/26 a out/27, os meses de produção que geram a receita de 2027. Cenário Base - PLOA: Brent de US$ 81,58 e câmbio de R$ 5,20.</li>
+    <li>Cenários de referência: pessimista e otimista com o preço do barril em reais cerca de 20% abaixo e 20% acima do cenário Base - PLOA (Brent de US$ 70 com câmbio de R$ 4,85; Brent de US$ 92 com câmbio de R$ 5,55). Nos dois, a produção segue a previsão do modelo.</li>
+    <li>Receita calculada pela resposta do modelo de previsão de R&amp;PE ao Brent, ao câmbio e à produção, que é linear em cada um deles. Alíquotas efetivas e deduções de PE ficam fixas. A resposta foi medida na previsão de R&amp;PE com Brent de US$ 88,39 e câmbio de R$ 5,5365, mantido o perfil mensal dessa previsão.</li>
     <li>Produção: variação aplicada por igual a petróleo e gás, em todos os campos e meses, sobre a previsão do modelo (que já traz redutor de 3% no petróleo e de 5% no gás sobre o PAP). Como a alíquota efetiva de PE fica fixa, o efeito de uma mudança de produção sobre a PE tende a ser maior do que o mostrado.</li>
-    <li>Para preços ou volumes muito distantes do cenário-base, a PE real se comportaria de forma menos regular.</li>
+    <li>Para preços ou volumes muito distantes dessa previsão, a PE real se comportaria de forma menos regular.</li>
     <li>Necessidade de aporte: aposentadorias e pensões, menos contribuições patronal e do servidor, mais encargos de antecipação de royalties e PASEP.</li>
     <li>Fontes: previsão de R&amp;PE para 2027 e resumo de receitas e despesas previdenciárias de 14/dez/2026.</li>
   </ul>
@@ -367,15 +366,16 @@ const neg = (v, f) => { const t = f.format(Math.abs(v)); return (v < 0 && /[1-9]
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const parse = s => { s = String(s).trim().replace('−', '-').replace('%', ''); return parseFloat(s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s); };
 const $ = id => document.getElementById(id);
-const state = {b: M.B0, c: M.C0, q: 1, prem: {...DEF}, metric: 'res', view: 'calculadora'};
+const BASE = {b: 81.58, c: 5.2, nome: 'Base - PLOA'};   // cenário Base - PLOA; M.B0 e M.C0 marcam a previsão em que a receita foi calibrada
+const state = {b: BASE.b, c: BASE.c, q: 1, prem: {...DEF}, metric: 'res', view: 'calculadora'};
 const pct = () => (state.q - 1) * 100;
 const pctTxt = () => { const v = Math.round(pct() * 10) / 10; return v === 0 ? '0' : sgn(v, f01); };
 const altered = () => Object.keys(DEF).some(k => Math.abs(state.prem[k] - DEF[k]) > 1e-6);
 const R = (b, c) => calc(b, c, state.q, state.prem);
-const PRESETS = [{k: 'pessimista', nome: 'Pessimista', b: 75, c: 5.2}, {k: 'base', nome: 'Base', b: M.B0, c: M.C0}, {k: 'otimista', nome: 'Otimista', b: 100, c: 5.85}];
-const presetTxt = s => { const d = (s.b * s.c / (M.B0 * M.C0) - 1) * 100;
-  return `${s.nome}: Brent de US$ ${f2.format(s.b)} e câmbio de R$ ${f24.format(s.c)}, ` + (s.k === 'base' ? 'as premissas da previsão de receita.'
-    : `com o barril em reais ${f0.format(Math.abs(d))}% ${d < 0 ? 'abaixo' : 'acima'} do cenário-base.`); };
+const PRESETS = [{k: 'pessimista', nome: 'Pessimista', b: 70, c: 4.85}, {k: 'base', nome: BASE.nome, b: BASE.b, c: BASE.c}, {k: 'otimista', nome: 'Otimista', b: 92, c: 5.55}];
+const presetTxt = s => { const d = (s.b * s.c / (BASE.b * BASE.c) - 1) * 100;
+  return `${s.nome}: Brent de US$ ${f2.format(s.b)} e câmbio de R$ ${f24.format(s.c)}, ` + (s.k === 'base' ? 'as premissas do PLOA.'
+    : `com o barril em reais ${f0.format(Math.abs(d))}% ${d < 0 ? 'abaixo' : 'acima'} do cenário ${BASE.nome}.`); };
 const presetOn = () => PRESETS.find(s => Math.abs(state.b - s.b) < .005 && Math.abs(state.c - s.c) < .00005 && Math.abs(state.q - 1) < 1e-9);
 
 function renderNumbers() {
@@ -410,7 +410,7 @@ function renderNumbers() {
   $('l-pasep').textContent = '+' + bi(p.pasep);
   $('l-need').textContent = bi(r.need);
   $('l-res').textContent = sgn(r.res / 1e9, f2);
-  $('p-need').textContent = 'R$ ' + f2.format((n0(p) + p.enc * M.C0 / p.cenc) / 1e6) + ' milhões';
+  $('p-need').textContent = 'R$ ' + f2.format((n0(p) + p.enc * BASE.c / p.cenc) / 1e6) + ' milhões';
 }
 
 // ---------- mapa ----------
@@ -450,6 +450,8 @@ function drawMap() {
   }
   s += `</g><rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="none" stroke="var(--axis)"/>`;
   const halo = 'paint-order="stroke" stroke="var(--surface)" stroke-width="3.5" stroke-linejoin="round"';
+  const px = sx(state.b), py = sy(state.c);                                              // linhas-guia do cenário escolhido, por baixo dos rótulos
+  s += `<g stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity=".7"><line x1="${px}" x2="${px}" y1="${py}" y2="${y1}"/><line x1="${x0}" x2="${px}" y1="${py}" y2="${py}"/></g>`;
   // curva de −10 quando ela sai pela borda esquerda
   const dL = q * M.BETA * XB[0] / M.C0 - p.enc / p.cenc, cL = dL > 0 ? (n0(p) - 10e9 - M.K0 - q * M.K1) / dL : NaN;
   if (cL > YC[0] + .15 && cL < YC[1] - .15) s += `<g font-size="11.5" fill="var(--ink-2)" ${halo}><text x="${x0 + 6}" y="${sy(cL) - 6}">−10</text></g>`;
@@ -464,16 +466,15 @@ function drawMap() {
   faixas(4.14, [[-Infinity, -10, 'mais de 10'], [-10, -5, '5 a 10'], [-5, 0, 'até 5']]);
   faixas(6.82, [[0, 5, 'até 5'], [5, 10, '5 a 10'], [10, 15, 'mais de 10']]);
   s += `</g>`;
-  // cenário-base e cenário escolhido
-  const bx = sx(M.B0), by = sy(M.C0), px = sx(state.b), py = sy(state.c);
+  // cenário Base - PLOA e cenário escolhido
+  const bx = sx(BASE.b), by = sy(BASE.c);
   s += `<g ${halo} font-size="11.5" fill="var(--ink)"><circle cx="${bx}" cy="${by}" r="11.5" fill="none" stroke="var(--surface)" stroke-width="5" paint-order="normal"/><circle cx="${bx}" cy="${by}" r="11.5" fill="none" stroke="var(--ink)" stroke-width="2" paint-order="normal"/>`;
-  s += `<text x="${bx + 14}" y="${by + 19}">Cenário-base</text></g>`;
+  s += `<text x="${bx + 14}" y="${by + 19}">${BASE.nome}</text></g>`;
   s += `<g ${halo} font-size="11" font-weight="500" fill="var(--ink)">`;                      // cenários de referência
   for (const r of PRESETS) { if (r.k === 'base') continue; const X = sx(r.b), Y = sy(r.c);
     s += `<circle cx="${X}" cy="${Y}" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.75" paint-order="normal"/>`;
     if (!narrow) s += `<text x="${X + 9}" y="${Y + 4}">${r.nome}</text>`; }   // em mapa estreito, só os marcadores
   s += `</g>`;
-  s += `<g stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity=".7"><line x1="${px}" x2="${px}" y1="${py}" y2="${y1}"/><line x1="${x0}" x2="${px}" y1="${py}" y2="${py}"/></g>`;
   s += `<circle cx="${px}" cy="${py}" r="9" fill="var(--surface)"/><circle cx="${px}" cy="${py}" r="6.5" fill="var(--ink)"/>`;
   s += `<g id="cross" stroke="var(--ink)" stroke-width="1" opacity="0" pointer-events="none"><line id="cx" y1="${y0}" y2="${y1}"/><line id="cy" x1="${x0}" x2="${x1}"/></g>`;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
@@ -515,13 +516,13 @@ function drawTable() {
   const cols = [], rows = [];
   for (let i = 0; i < 9; i++) cols.push(4.75 + i * .25);
   for (let i = 0; i < 15; i++) rows.push(50 + i * 5);
-  cols.push(M.C0); rows.push(M.B0); cols.sort((a, b) => a - b); rows.sort((a, b) => a - b);
+  cols.push(BASE.c); rows.push(BASE.b); cols.sort((a, b) => a - b); rows.sort((a, b) => a - b);
   const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
   const tagBase = th => th.appendChild(el('span', 'base', 'tag'));
   t.textContent = '';
   const hr = t.createTHead().insertRow();
   hr.appendChild(el('th', 'Brent \\ câmbio'));
-  for (const c of cols) { const th = el('th', f24.format(c), c === M.C0 ? 'base' : ''); th.scope = 'col'; if (c === M.C0) tagBase(th); hr.appendChild(th); }
+  for (const c of cols) { const th = el('th', f24.format(c), c === BASE.c ? 'base' : ''); th.scope = 'col'; if (c === BASE.c) tagBase(th); hr.appendChild(th); }
   if (isRes) { const th = el('th', 'Câmbio de equilíbrio', 'eqcol'); th.scope = 'col'; hr.appendChild(th); }
   const tb = t.createTBody();
   const line = (label, cls, fn, base) => {
@@ -538,12 +539,12 @@ function drawTable() {
   for (const b of rows) {
     const tr = line(f2.format(b), '', (td, c) => {
       const v = R(b, c)[mt] / 1e6; td.textContent = neg(v, f0);
-      td.className = (isRes ? (v < 0 ? 'neg' : 'pos') : '') + (b === M.B0 || c === M.C0 ? ' base' : '');
-    }, b === M.B0);
-    if (isRes) { const v = R(b, M.C0).cambioEq, td = tr.insertCell(); td.className = 'eqcol'; td.textContent = Number.isFinite(v) ? f2.format(v) : '—'; }
+      td.className = (isRes ? (v < 0 ? 'neg' : 'pos') : '') + (b === BASE.b || c === BASE.c ? ' base' : '');
+    }, b === BASE.b);
+    if (isRes) { const v = R(b, BASE.c).cambioEq, td = tr.insertCell(); td.className = 'eqcol'; td.textContent = Number.isFinite(v) ? f2.format(v) : '—'; }
   }
   if (isRes) {
-    const tr = line('Brent de equilíbrio', 'eqrow', (td, c) => { td.textContent = f2.format(R(M.B0, c).brentEq); });
+    const tr = line('Brent de equilíbrio', 'eqrow', (td, c) => { td.textContent = f2.format(R(BASE.b, c).brentEq); });
     tr.insertCell().className = 'eqcol';
   }
   const v = pct();
@@ -610,7 +611,7 @@ function show() {
 window.addEventListener('hashchange', show);
 
 loadPrem(); for (const el of pIn) el.value = pFmt(el.dataset.k);
-set({b: M.B0, c: M.C0, q: 1}); show();
+set({b: BASE.b, c: BASE.c, q: 1}); show();
 if ('ResizeObserver' in window) { let w = 0; new ResizeObserver(() => { const n = box.clientWidth; if (Math.abs(n - w) > 1) { w = n; drawMap(); } }).observe(box); }
 else window.addEventListener('resize', drawMap);
 })();

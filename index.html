@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brent de equilíbrio do Rioprevidência em 2027</title>
+<meta name="description" content="Calculadora do resultado previdenciário do Rioprevidência em 2027: receita de royalties e participação especial, necessidade de aporte e Brent de equilíbrio, com a Fronteira de Equilíbrio Previdenciário no plano Brent × câmbio.">
+<meta name="author" content="Rodrigo Martins; Sarah Toledo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{ /* plano: mesma ferramenta de três guias, com faixa superior em azul-escuro e detalhes em azul-celeste e branco, as cores da bandeira do Estado do Rio de Janeiro. Azul = sobra, vermelho = falta. */
+  --bg:#edf3fa; --surface:#ffffff; --ink:#0b2545; --ink-2:#4a5f7a; --line:#d3e0ee; --axis:#a9bdd4; --pos:#257de0; --neg:#dc3c3d;
+  --brand:#0a3a7a; --brand-2:#5eb3e4; --head:#0a3a7a; --on-brand:#ffffff; --on-brand-2:#cfe6f8; --sub:#1b6ec2;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark; --bg:#07111f; --surface:#0e1b2e; --ink:#e8eef6; --ink-2:#9db0c7; --line:#1f3048; --axis:#3b516d; --pos:#338ced; --neg:#eb6263; --brand:#0b2f66; --brand-2:#5eb3e4; --head:#8fc4ee; --on-brand:#ffffff; --on-brand-2:#b9d9f2; --sub:#5eb3e4}}
+:root[data-theme="dark"]{color-scheme:dark; --bg:#07111f; --surface:#0e1b2e; --ink:#e8eef6; --ink-2:#9db0c7; --line:#1f3048; --axis:#3b516d; --pos:#338ced; --neg:#eb6263; --brand:#0b2f66; --brand-2:#5eb3e4; --head:#8fc4ee; --on-brand:#ffffff; --on-brand-2:#b9d9f2; --sub:#5eb3e4}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}
+h2{font:600 13px/1.3 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--head)}
+[hidden]{display:none!important}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brand-2);border-radius:10px;padding:18px 18px 20px}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{background:var(--brand);color:var(--on-brand);box-shadow:inset 0 -5px 0 var(--brand-2)}
+.band-in{max-width:1180px;margin:0 auto;padding:26px 16px 27px}
+.eyebrow{font:600 12px/1.2 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--on-brand-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:10px 16px 56px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.band h1{font:600 30px/1.15 var(--f-display);letter-spacing:.005em;text-wrap:balance;margin-top:8px}
+.band p.sub{color:var(--on-brand-2);max-width:68ch;margin-top:6px}
+.band p.autores{color:var(--on-brand-2);font-size:13.5px;margin-top:12px}
+.band p.autores b{color:var(--on-brand);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line)}
+.tabs a{padding:10px 14px;color:var(--ink-2);text-decoration:none;font-weight:500;white-space:nowrap}
+.tabs a:hover{color:var(--head)}
+.tabs a[aria-selected=true]{color:var(--head);box-shadow:inset 0 -3px 0 var(--brand-2);font-weight:600}
+.view{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.col{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-content:start}
+@media (min-width:940px){.cols{grid-template-columns:minmax(330px,390px) minmax(0,1fr);align-items:start}}
+</style>
+<header class="band">
+  <div class="band-in">
+    <p class="eyebrow">Previdência estadual · royalties e participação especial</p>
+    <h1>Brent de equilíbrio do Rioprevidência em 2027</h1>
+    <p class="sub">Receita de royalties e participação especial destinada ao Rioprevidência, comparada com a necessidade de aporte da previdência estadual, para o Brent, o câmbio e a produção escolhidos.</p>
+    <p class="autores">Pesquisadores criadores da calculadora: <b>Rodrigo Martins</b> e <b>Sarah Toledo</b></p>
+  </div>
+</header>
+<main class="wrap">
+<nav class="tabs" role="tablist" aria-label="Guias">
+  <a href="#calculadora" role="tab" id="tab-calculadora" aria-controls="v-calculadora" aria-selected="true">Calculadora</a>
+  <a href="#tabela" role="tab" id="tab-tabela" aria-controls="v-tabela" aria-selected="false">Tabela de cenários</a>
+  <a href="#premissas" role="tab" id="tab-premissas" aria-controls="v-premissas" aria-selected="false">Premissas</a>
+</nav>
+
+<div class="view cols" id="v-calculadora" role="tabpanel" aria-labelledby="tab-calculadora">
+<div class="col">
+
+<style>
+.ctrl{display:grid;gap:18px}
+.field{display:grid;gap:8px}
+.field-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.field label{font-weight:500}
+.field small{display:block;color:var(--ink-2);font-size:12.5px;font-weight:400}
+.inp{display:flex;align-items:center;gap:6px;border:1px solid var(--axis);border-radius:7px;padding:5px 9px;background:var(--surface)}
+.inp span{color:var(--ink-2);font-size:13px;white-space:nowrap}
+.inp input{width:74px;border:0;background:transparent;color:var(--ink);font:600 17px/1.2 var(--f-body);text-align:right;font-variant-numeric:tabular-nums;padding:0}
+.inp input:focus{outline:none}.inp:focus-within{outline:2px solid var(--brand-2);outline-offset:1px}
+input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
+.scale{display:flex;justify-content:space-between;color:var(--ink-2);font-size:12px;margin-top:-4px}
+.ctrl-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.ctrl-foot p{color:var(--ink-2);font-size:13.5px}
+.ctrl-foot b{color:var(--ink);font-weight:600}
+.btn{font:500 13.5px/1 var(--f-body);color:var(--head);background:transparent;border:1px solid var(--head);border-radius:7px;padding:9px 12px;cursor:pointer}
+.btn:hover{background:color-mix(in srgb,var(--brand-2) 20%,var(--surface))}
+</style>
+<section class="card ctrl" aria-label="Cenário">
+  <h2>Cenário</h2>
+  <div class="field">
+    <div class="field-top">
+      <label for="brent-num">Brent médio<small>média de nov/26 a out/27</small></label>
+      <div class="inp"><span>US$</span><input id="brent-num" type="text" inputmode="decimal" autocomplete="off" value="88,39"></div>
+    </div>
+    <input id="brent-range" type="range" min="40" max="130" step="0.5" value="88.5" aria-label="Brent médio em dólares por barril">
+    <div class="scale num"><span>40</span><span>130</span></div>
+  </div>
+  <div class="field">
+    <div class="field-top">
+      <label for="cambio-num">Câmbio médio<small>média de nov/26 a out/27</small></label>
+      <div class="inp"><span>R$</span><input id="cambio-num" type="text" inputmode="decimal" autocomplete="off" value="5,5365"></div>
+    </div>
+    <input id="cambio-range" type="range" min="4" max="7" step="0.01" value="5.54" aria-label="Câmbio médio em reais por dólar">
+    <div class="scale num"><span>4,00</span><span>7,00</span></div>
+  </div>
+  <div class="field">
+    <div class="field-top">
+      <label for="prod-num">Produção<small>variação sobre a previsão do modelo</small></label>
+      <div class="inp"><input id="prod-num" type="text" inputmode="decimal" autocomplete="off" value="0"><span>%</span></div>
+    </div>
+    <input id="prod-range" type="range" min="-30" max="30" step="1" value="0" aria-label="Variação da produção de petróleo e gás, em porcentagem">
+    <div class="scale num"><span>−30%</span><span>+30%</span></div>
+  </div>
+  <div class="ctrl-foot">
+    <p>Preço em reais: <b class="num" id="preco-reais">R$ 489,37</b> por barril</p>
+    <button class="btn" id="btn-base" type="button">Voltar ao cenário-base</button>
+  </div>
+</section>
+
+<style>
+.res{display:grid;gap:14px}
+.res-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 13px/1 var(--f-body);padding:6px 10px;border-radius:999px;color:var(--ink);background:color-mix(in srgb,var(--state) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--state) 45%,var(--surface))}
+.pill svg{width:10px;height:10px;fill:var(--state)}
+.res[data-state=pos]{--state:var(--pos)}.res[data-state=neg]{--state:var(--neg)}
+.hero{font:600 46px/1 var(--f-display);letter-spacing:-.01em}
+.hero small{font:500 17px/1 var(--f-body);color:var(--ink-2);margin-left:6px;letter-spacing:0}
+.res-text{color:var(--ink-2);max-width:44ch}
+.chip{justify-self:start;font-size:12.5px;font-weight:500;color:var(--ink);border:1px dashed var(--ink-2);border-radius:6px;padding:3px 8px;text-decoration:none}
+.meter{position:relative;height:10px;border-radius:5px;background:var(--line);margin-top:4px}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--state);width:62.6%}
+.meter b{position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.meter-lab{display:grid;grid-template-columns:1fr auto 1fr;color:var(--ink-2);font-size:12px;margin-top:6px}
+.meter-lab span:nth-child(2){color:var(--ink)}.meter-lab span:last-child{text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;border-top:1px solid var(--line);padding-top:14px;margin:0}
+.tile dt{color:var(--ink-2);font-size:12.5px;line-height:1.3}
+.tile dd{margin:3px 0 0;font:600 21px/1.15 var(--f-display)}
+.tile dd small{display:block;font:400 12px/1.35 var(--f-body);color:var(--ink-2);margin-top:3px}
+@media (max-width:420px){.hero{font-size:40px}}
+</style>
+<section class="card res" id="res" data-state="pos" aria-label="Resultado">
+  <div class="res-top">
+    <h2>Resultado</h2>
+    <span class="pill"><svg viewBox="0 0 10 10" aria-hidden="true"><path id="pill-ico" d="M5 1 9.5 9h-9z"/></svg><span id="pill-txt">Sobra</span></span>
+  </div>
+  <p class="hero num"><span id="hero-val">R$ 5,92</span><small>bilhões</small></p>
+  <p class="res-text" id="res-text" aria-live="polite">Os royalties e a PE do Rioprevidência cobrem 125,2% da necessidade de aporte.</p>
+  <a class="chip" id="prem-chip" href="#premissas" hidden>Premissas alteradas</a>
+  <div>
+    <div class="meter" role="img" aria-label="Cobertura da necessidade de aporte" id="meter"><i id="meter-fill"></i><b></b></div>
+    <div class="meter-lab num"><span>0%</span><span>100% = necessidade</span><span>200%</span></div>
+  </div>
+  <dl class="tiles">
+    <div class="tile"><dt>Brent de equilíbrio</dt><dd class="num"><span id="t-beq">US$ 70,54</span><small>com o câmbio e a produção do cenário</small></dd></div>
+    <div class="tile"><dt>Câmbio de equilíbrio</dt><dd class="num"><span id="t-ceq">R$ 4,39</span><small>com o Brent e a produção do cenário</small></dd></div>
+    <div class="tile"><dt>Produção de equilíbrio</dt><dd class="num"><span id="t-peq">−18,3%</span><small>variação sobre a previsão, com o Brent e o câmbio do cenário</small></dd></div>
+    <div class="tile"><dt id="t-folga-l">Folga do Brent</dt><dd class="num"><span id="t-folga">US$ 17,85</span><small id="t-folga-s">queda de 20,2% zera o resultado</small></dd></div>
+  </dl>
+</section>
+</div>
+
+<div class="col">
+<style>
+.map{display:grid;gap:12px}
+.map-top{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.map-sub{color:var(--sub);font:600 15px/1.3 var(--f-body);margin-top:3px}
+.map-hint{color:var(--ink-2);font-size:13.5px;margin-left:auto;text-align:right}
+.map-box{position:relative;line-height:0}
+.map-box svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y;user-select:none}
+.map-box text{font-family:var(--f-body);font-variant-numeric:tabular-nums}
+.tip{position:absolute;pointer-events:none;line-height:1.35;background:var(--ink);color:var(--surface);border-radius:7px;padding:7px 10px;font-size:12.5px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-12px;opacity:0}
+.tip b{display:block;font-size:14px;font-weight:600}
+.tip.on{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--ink-2);font-size:12.5px;line-height:1.3}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .sw{display:inline-flex;gap:2px}
+.legend .sw i{width:16px;height:11px;border-radius:2px;background:var(--c);opacity:var(--o);display:block}
+.legend .k-line{width:18px;height:0;border-top:2.5px solid var(--ink)}
+.legend .k-dot{width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.legend .k-ring{width:13px;height:13px;border:2px solid var(--ink);border-radius:50%}
+.more{font-size:13.5px;color:var(--head);font-weight:500}
+</style>
+<section class="card map" aria-label="Fronteira de Equilíbrio Previdenciário">
+  <div class="map-top">
+    <div>
+      <h2>Fronteira de Equilíbrio Previdenciário</h2>
+      <p class="map-sub">Mapa Brent × câmbio</p>
+    </div>
+    <p class="map-hint">Clicar ou arrastar para escolher o cenário.</p>
+  </div>
+  <div class="map-box" id="map-box">
+    <svg id="map" role="img" aria-label="Fronteira de Equilíbrio Previdenciário: mapa do resultado por Brent médio e câmbio médio, com a curva de equilíbrio"></svg>
+    <div class="tip" id="tip"><b id="tip-v"></b><span id="tip-s"></span></div>
+  </div>
+  <div class="legend" aria-label="Legenda">
+    <span><span class="sw" style="--c:var(--neg)"><i style="--o:.54"></i><i style="--o:.34"></i><i style="--o:.16"></i></span>Insuficiência financeira</span>
+    <span><span class="sw" style="--c:var(--pos)"><i style="--o:.16"></i><i style="--o:.34"></i><i style="--o:.54"></i></span>Excedente financeiro</span>
+    <span><i class="k-line"></i>Fronteira de equilíbrio</span>
+    <span><i class="k-dot"></i>Cenário escolhido</span>
+    <span><i class="k-ring"></i>Cenário-base</span>
+  </div>
+  <a class="more" href="#tabela">Ver a tabela de cenários</a>
+</section>
+
+<style>
+.led table{font-size:14.5px;width:100%;border-collapse:collapse}
+.led td,.led th{padding:5px 0;text-align:right;white-space:nowrap}
+.led th{text-align:left;color:var(--ink);font-weight:400;white-space:normal;padding-right:12px}
+.led tr.sub th{padding-left:16px;color:var(--ink-2);font-size:13.5px}
+.led tr.sub td{color:var(--ink-2);font-size:13.5px}
+.led tr.tot th,.led tr.tot td{font-weight:600;border-top:1px solid var(--line)}
+.led .unit{color:var(--ink-2);font-size:12.5px;margin-top:2px}
+.eq{display:grid;gap:14px 28px;margin-top:10px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.eq-res{display:grid;gap:2px;border-top:2px solid var(--ink);padding-top:8px}
+.eq-res span{color:var(--ink-2);font-size:13px}
+.eq-res b{font:600 30px/1.1 var(--f-display)}
+.eq-res small{color:var(--ink-2);font-size:12px;line-height:1.35}
+</style>
+<section class="card led" aria-label="Conta do cenário">
+  <h2>Conta do cenário</h2>
+  <p class="unit">Valores em R$ bilhões</p>
+  <div class="eq">
+    <table class="num">
+      <tbody>
+        <tr><th scope="row">Receita bruta de R&amp;PE do Estado</th><td id="l-bruta">35,26</td></tr>
+        <tr class="sub"><th scope="row">PASEP, municípios, FECAM e FISED</th><td id="l-vinc">−5,81</td></tr>
+        <tr class="tot"><th scope="row">R&amp;PE do Rioprevidência</th><td id="l-rio">29,45</td></tr>
+      </tbody>
+    </table>
+    <table class="num">
+      <tbody>
+        <tr><th scope="row">Aposentadorias e pensões</th><td id="l-benef">32,47</td></tr>
+        <tr class="sub"><th scope="row">Contribuições patronal e do servidor</th><td id="l-contrib">−9,70</td></tr>
+        <tr class="sub"><th scope="row">Encargos de antecipação de royalties</th><td id="l-enc">+0,76</td></tr>
+        <tr class="sub" id="l-pasep-row" hidden><th scope="row">PASEP</th><td id="l-pasep">+0,00</td></tr>
+        <tr class="tot"><th scope="row">Necessidade de aporte</th><td id="l-need">23,53</td></tr>
+      </tbody>
+    </table>
+    <div class="eq-res"><span>Resultado</span><b class="num" id="l-res">+5,92</b><small>R&amp;PE do Rioprevidência menos necessidade de aporte</small></div>
+  </div>
+</section>
+</div>
+</div>
+
+<style>
+.tab-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.tab-top p{color:var(--ink-2);font-size:13.5px;margin-top:4px;max-width:70ch}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--axis);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink-2);font:500 13.5px/1 var(--f-body);padding:9px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--on-brand)}
+.tbl-box{overflow-x:auto;margin-top:14px}
+#tbl{border-collapse:collapse;width:100%;font-size:13.5px}
+#tbl th,#tbl td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+#tbl th{font-weight:500;color:var(--ink-2)}
+#tbl th:first-child{position:sticky;left:0;background:var(--surface);text-align:left}
+#tbl td.neg{background:color-mix(in srgb,var(--neg) 13%,var(--surface))}
+#tbl td.pos{background:color-mix(in srgb,var(--pos) 13%,var(--surface))}
+#tbl .base{font-weight:600;color:var(--ink)}
+#tbl .tag{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--ink);border-radius:4px;padding:0 4px;margin-left:6px;color:var(--ink)}
+#tbl tr.info td,#tbl tr.info th{color:var(--ink-2);font-size:13px}
+#tbl tr.eqrow td,#tbl tr.eqrow th{font-weight:600;color:var(--ink);border-top:2px solid var(--ink)}
+#tbl .eqcol{font-weight:600;color:var(--ink);border-left:2px solid var(--ink)}
+.tab-foot{color:var(--ink-2);font-size:12.5px;margin-top:10px}
+</style>
+<div class="view" id="v-tabela" role="tabpanel" aria-labelledby="tab-tabela" hidden>
+<section class="card" aria-label="Tabela de cenários">
+  <div class="tab-top">
+    <div>
+      <h2>Cenários por Brent e câmbio</h2>
+      <p id="tab-info">Valores em R$ milhões. Produção conforme a previsão do modelo. Premissas padrão.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Medida da tabela">
+      <button type="button" data-m="res" aria-pressed="true">Resultado</button>
+      <button type="button" data-m="rio" aria-pressed="false">Receita do Rioprevidência</button>
+      <button type="button" data-m="bruta" aria-pressed="false">Receita bruta do Estado</button>
+    </div>
+  </div>
+  <div class="tbl-box"><table class="num" id="tbl"></table></div>
+  <p class="tab-foot">Linhas: Brent médio em US$ por barril. Colunas: câmbio médio em R$ por US$. A linha e a coluna marcadas como base são o cenário-base da previsão. A tabela acompanha a produção escolhida na calculadora e as premissas da guia Premissas.</p>
+</section>
+</div>
+
+<style>
+.pgrid{display:grid;gap:14px 22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:14px;align-items:start}
+.pf{display:grid;gap:5px;align-content:start}
+.pf label{font-size:13.5px;font-weight:500}
+.pf .inp input{flex:1;min-width:0;width:auto}
+.pf small{color:var(--ink-2);font-size:12px}
+.prem p.lead{color:var(--ink-2);font-size:13.5px;margin-top:4px;max-width:78ch}
+.prem-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+.prem-foot b{font-weight:600}
+.notes{color:var(--ink-2);font-size:13.5px}
+.notes ul{margin:8px 0 0;padding-left:18px;display:grid;gap:5px;max-width:92ch}
+</style>
+<div class="view" id="v-premissas" role="tabpanel" aria-labelledby="tab-premissas" hidden>
+<section class="card prem" aria-label="Premissas da necessidade de aporte">
+  <h2>Necessidade de aporte</h2>
+  <p class="lead">Valores em R$ milhões. As alterações valem para a calculadora e para a tabela e ficam guardadas apenas neste navegador.</p>
+  <div class="pgrid">
+    <div class="pf"><label for="p-patronal">Contribuição patronal</label><div class="inp"><span>R$ mi</span><input id="p-patronal" data-k="patronal" type="text" inputmode="decimal" autocomplete="off" value="4.415,83"></div></div>
+    <div class="pf"><label for="p-servidor">Contribuição do servidor</label><div class="inp"><span>R$ mi</span><input id="p-servidor" data-k="servidor" type="text" inputmode="decimal" autocomplete="off" value="5.281,53"></div></div>
+    <div class="pf"><label for="p-apos">Aposentadorias</label><div class="inp"><span>R$ mi</span><input id="p-apos" data-k="apos" type="text" inputmode="decimal" autocomplete="off" value="24.599,51"></div></div>
+    <div class="pf"><label for="p-pens">Pensionistas</label><div class="inp"><span>R$ mi</span><input id="p-pens" data-k="pens" type="text" inputmode="decimal" autocomplete="off" value="7.868,57"></div></div>
+    <div class="pf"><label for="p-enc">Encargos de antecipação de royalties</label><div class="inp"><span>R$ mi</span><input id="p-enc" data-k="enc" type="text" inputmode="decimal" autocomplete="off" value="757,49"></div><small>Valor no câmbio abaixo; varia na proporção do câmbio do cenário.</small></div>
+    <div class="pf"><label for="p-cenc">Câmbio usado no cálculo dos encargos</label><div class="inp"><span>R$/US$</span><input id="p-cenc" data-k="cenc" type="text" inputmode="decimal" autocomplete="off" value="5,5365"></div></div>
+    <div class="pf"><label for="p-pasep">PASEP</label><div class="inp"><span>R$ mi</span><input id="p-pasep" data-k="pasep" type="text" inputmode="decimal" autocomplete="off" value="0,00"></div><small>Zero por já estar descontado na receita de R&amp;PE.</small></div>
+  </div>
+  <div class="prem-foot">
+    <p>Necessidade de aporte no câmbio-base: <b class="num" id="p-need">R$ 23.528,21 milhões</b></p>
+    <button class="btn" id="btn-prem" type="button">Restaurar premissas padrão</button>
+  </div>
+</section>
+<section class="notes" aria-label="Método e limites">
+  <h2>Método e limites</h2>
+  <ul>
+    <li>Brent e câmbio médios de nov/26 a out/27, os meses de produção que geram a receita de 2027. Cenário-base: Brent de US$ 88,39 e câmbio de R$ 5,5365.</li>
+    <li>Receita calculada pela resposta do modelo de previsão de R&amp;PE ao Brent, ao câmbio e à produção, que é linear em cada um deles. Alíquotas efetivas e deduções de PE ficam fixas.</li>
+    <li>Produção: variação aplicada por igual a petróleo e gás, em todos os campos e meses, sobre a previsão do modelo (que já traz redutor de 3% no petróleo e de 5% no gás sobre o PAP). Como a alíquota efetiva de PE fica fixa, o efeito de uma mudança de produção sobre a PE tende a ser maior do que o mostrado.</li>
+    <li>Para preços ou volumes muito distantes do cenário-base, a PE real se comportaria de forma menos regular.</li>
+    <li>Necessidade de aporte: aposentadorias e pensões, menos contribuições patronal e do servidor, mais encargos de antecipação de royalties e PASEP.</li>
+    <li>Fontes: previsão de R&amp;PE para 2027 e resumo de receitas e despesas previdenciárias de 14/dez/2026.</li>
+  </ul>
+</section>
+</div>
+</main>
+
+<script>
+(() => {
+/*calc-start*/
+const M = {K0:-2842870682.325782, K1:2950865121.127941, BETA:332003018.964964, T0:-2940972625.633176, T1:3487175266.552689, BETA_T:392793801.293525,
+           C0:5.536541666666667, B0:88.38833333333334};
+const DEF = {patronal:4415825991, servidor:5281533997, apos:24599508704, pens:7868566638, enc:757494265, cenc:5.536541666666667, pasep:0};
+const n0 = p => p.apos + p.pens - p.patronal - p.servidor + p.pasep;            // necessidade sem os encargos
+// b = Brent médio, c = câmbio médio, q = fator de produção (1 = previsão do modelo), p = premissas
+const calc = (b, c, q, p) => {
+  const enc = p.enc * c / p.cenc, need = n0(p) + enc, px = b * c / M.C0;
+  const rio = M.K0 + q * (M.K1 + M.BETA * px), bruta = M.T0 + q * (M.T1 + M.BETA_T * px);
+  const den = q * M.BETA * b / M.C0 - p.enc / p.cenc;
+  return {enc, need, rio, bruta, vinc: bruta - rio, res: rio - need, cob: need > 0 ? rio / need : NaN,
+          brentEq: (need - M.K0 - q * M.K1) / (q * M.BETA * c / M.C0),
+          cambioEq: den > 0 ? (n0(p) - M.K0 - q * M.K1) / den : NaN,
+          prodEq: (need - M.K0) / (M.K1 + M.BETA * px)};
+};
+const brentAt = (kBi, c, q, p) => (n0(p) + p.enc * c / p.cenc + kBi * 1e9 - M.K0 - q * M.K1) / (q * M.BETA * c / M.C0);   // Brent em que o resultado vale kBi bilhões
+/*calc-end*/
+
+const XB = [40, 130], YC = [4, 7], KEY = 'rioprev-premissas-v1';
+const nf = (min, max) => new Intl.NumberFormat('pt-BR', {minimumFractionDigits: min, maximumFractionDigits: max});
+const f0 = nf(0, 0), f01 = nf(0, 1), f1 = nf(1, 1), f2 = nf(2, 2), f24 = nf(2, 4);
+const bi = v => f2.format(v / 1e9);
+const sgn = (v, f) => (v < 0 ? '−' : '+') + f.format(Math.abs(v));
+const neg = (v, f) => { const t = f.format(Math.abs(v)); return (v < 0 && /[1-9]/.test(t) ? '−' : '') + t; };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const parse = s => { s = String(s).trim().replace('−', '-').replace('%', ''); return parseFloat(s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s); };
+const $ = id => document.getElementById(id);
+const state = {b: M.B0, c: M.C0, q: 1, prem: {...DEF}, metric: 'res', view: 'calculadora'};
+const pct = () => (state.q - 1) * 100;
+const pctTxt = () => { const v = Math.round(pct() * 10) / 10; return v === 0 ? '0' : sgn(v, f01); };
+const altered = () => Object.keys(DEF).some(k => Math.abs(state.prem[k] - DEF[k]) > 1e-6);
+const R = (b, c) => calc(b, c, state.q, state.prem);
+
+function renderNumbers() {
+  const {b, c} = state, r = R(b, c), pos = r.res >= 0, cob = Number.isFinite(r.cob) ? f1.format(r.cob * 100) + '%' : '—';
+  $('res').dataset.state = pos ? 'pos' : 'neg';
+  $('pill-txt').textContent = pos ? 'Sobra' : 'Falta';
+  $('pill-ico').setAttribute('d', pos ? 'M5 1 9.5 9h-9z' : 'M5 9 .5 1h9z');
+  $('hero-val').textContent = 'R$ ' + bi(Math.abs(r.res));
+  $('res-text').textContent = `Os royalties e a PE do Rioprevidência cobrem ${cob} da necessidade de aporte.` + (pos ? '' : ' O restante depende de outras fontes do Tesouro.');
+  $('prem-chip').hidden = !altered();
+  $('meter-fill').style.width = clamp((r.cob || 0) / 2, 0, 1) * 100 + '%';
+  $('meter').setAttribute('aria-label', `Cobertura de ${cob} da necessidade de aporte`);
+  $('preco-reais').textContent = 'R$ ' + f2.format(b * c);
+  $('t-beq').textContent = 'US$ ' + f2.format(r.brentEq);
+  $('t-ceq').textContent = Number.isFinite(r.cambioEq) ? 'R$ ' + f2.format(r.cambioEq) : '—';
+  $('t-peq').textContent = sgn((r.prodEq - 1) * 100, f1) + '%';
+  const folga = b - r.brentEq;
+  $('t-folga-l').textContent = pos ? 'Folga do Brent' : 'Brent que falta';
+  $('t-folga').textContent = 'US$ ' + f2.format(Math.abs(folga));
+  $('t-folga-s').textContent = pos ? `queda de ${f1.format(folga / b * 100)}% zera o resultado` : `alta de ${f1.format(-folga / b * 100)}% zera o resultado`;
+  const p = state.prem;
+  $('l-bruta').textContent = bi(r.bruta);
+  $('l-vinc').textContent = '−' + bi(r.vinc);
+  $('l-rio').textContent = bi(r.rio);
+  $('l-benef').textContent = bi(p.apos + p.pens);
+  $('l-contrib').textContent = '−' + bi(p.patronal + p.servidor);
+  $('l-enc').textContent = '+' + bi(r.enc);
+  $('l-pasep-row').hidden = !(p.pasep > 0);
+  $('l-pasep').textContent = '+' + bi(p.pasep);
+  $('l-need').textContent = bi(r.need);
+  $('l-res').textContent = sgn(r.res / 1e9, f2);
+  $('p-need').textContent = 'R$ ' + f2.format((n0(p) + p.enc * M.C0 / p.cenc) / 1e6) + ' milhões';
+}
+
+// ---------- mapa ----------
+const svg = $('map'), box = $('map-box'), tip = $('tip');
+let G = null;                                                  // geometria do desenho atual
+function drawMap() {
+  if (state.view !== 'calculadora' || !box.clientWidth) return;
+  const {q, prem: p} = state, at = (k, c) => brentAt(k, c, q, p);
+  const W = Math.max(300, Math.round(box.clientWidth)), H = Math.round(clamp(W * 0.74, 300, 540));
+  const narrow = W < 480, m = {l: narrow ? 46 : 58, r: 14, t: 38, b: 46};
+  const x0 = m.l, x1 = W - m.r, y0 = m.t, y1 = H - m.b;
+  const sx = b => x0 + (b - XB[0]) / (XB[1] - XB[0]) * (x1 - x0), sy = c => y1 - (c - YC[0]) / (YC[1] - YC[0]) * (y1 - y0);
+  G = {W, H, x0, x1, y0, y1, sx, sy};
+  const cs = Array.from({length: 49}, (_, i) => YC[0] + i * (YC[1] - YC[0]) / 48);
+  const curve = k => cs.map(c => [clamp(sx(k === -Infinity ? -900 : k === Infinity ? 900 : at(k, c)), -4000, 4000), sy(c)]);
+  const pts = a => a.map(pt => pt[0].toFixed(1) + ',' + pt[1].toFixed(1)).join(' ');
+  const band = (ka, kb, color, op) => `<polygon points="${pts(curve(ka).concat(curve(kb).reverse()))}" fill="var(${color})" fill-opacity="${op}"/>`;
+  let s = `<defs><clipPath id="clip"><rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}"/></clipPath></defs>`;
+  s += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="var(--surface)"/><g clip-path="url(#clip)">`;
+  s += band(-Infinity, -10, '--neg', .54) + band(-10, -5, '--neg', .34) + band(-5, 0, '--neg', .16);
+  s += band(0, 5, '--pos', .16) + band(5, 10, '--pos', .34) + band(10, Infinity, '--pos', .54);
+  for (const k of [-10, -5, 5, 10, 15, 20, 25, 30]) s += `<polyline points="${pts(curve(k))}" fill="none" stroke="var(--surface)" stroke-width="1.2" stroke-opacity=".75"/>`;
+  s += `<polyline points="${pts(curve(0))}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+  // eixos
+  s += `<g font-size="11.5" fill="var(--ink-2)">`;
+  for (let b = XB[0]; b <= XB[1]; b += narrow ? 20 : 10) s += `<line x1="${sx(b)}" x2="${sx(b)}" y1="${y1}" y2="${y1 + 5}" stroke="var(--axis)"/><text x="${sx(b)}" y="${y1 + 19}" text-anchor="middle">${b}</text>`;
+  for (let c = YC[0]; c <= YC[1] + 1e-9; c += .5) s += `<line x1="${x0 - 5}" x2="${x0}" y1="${sy(c)}" y2="${sy(c)}" stroke="var(--axis)"/><text x="${x0 - 9}" y="${sy(c) + 4}" text-anchor="end">${f2.format(c)}</text>`;
+  s += `<text x="${(x0 + x1) / 2}" y="${H - 8}" text-anchor="middle">Brent médio (US$/barril)</text>`;
+  s += `<text transform="translate(12 ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle">Câmbio médio (R$/US$)</text>`;
+  s += `<text x="${x0}" y="12">Resultado em R$ bilhões${pct() ? ' · produção ' + pctTxt() + '%' : ''}</text>`;
+  // rótulos das curvas, na margem superior
+  let last = -99;
+  for (const k of [-10, -5, 0, 5, 10, 15, 20, 25, 30]) {
+    const x = sx(at(k, YC[1]));
+    if (x > x0 + 6 && x < x1 - 6 && x - last > 26) { last = x;
+      s += `<text x="${x.toFixed(1)}" y="${y0 - 7}" text-anchor="middle" ${k === 0 ? 'fill="var(--ink)" font-weight="600"' : ''}>${k === 0 ? '0' : (k < 0 ? '−' : '+') + Math.abs(k)}</text>`; }
+  }
+  s += `</g><rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="none" stroke="var(--axis)"/>`;
+  const halo = 'paint-order="stroke" stroke="var(--surface)" stroke-width="3.5" stroke-linejoin="round"';
+  // curva de −10 quando ela sai pela borda esquerda
+  const dL = q * M.BETA * XB[0] / M.C0 - p.enc / p.cenc, cL = dL > 0 ? (n0(p) - 10e9 - M.K0 - q * M.K1) / dL : NaN;
+  if (cL > YC[0] + .15 && cL < YC[1] - .15) s += `<g font-size="11.5" fill="var(--ink-2)" ${halo}><text x="${x0 + 6}" y="${sy(cL) - 6}">−10</text></g>`;
+  s += `<g font-size="12.5" font-weight="600" fill="var(--ink)" ${halo}>`;
+  for (const c of [6.35, 5.6, 4.9, 4.3]) { const x = sx(at(0, c)); if (x > x0 + 8 && x < x1 - 150) { s += `<text x="${x + 9}" y="${sy(c) + 4}">Fronteira de equilíbrio</text>`; break; } }
+  if (R(47, 4.62).res < 0) s += `<text x="${sx(42)}" y="${sy(4.62)}" font-weight="500">Insuficiência financeira</text>`;
+  if (R(113, 6.55).res > 0) s += `<text x="${sx(128)}" y="${sy(6.55)}" font-weight="500" text-anchor="end">Excedente financeiro</text>`;
+  s += `</g><g font-size="11.5" font-weight="500" fill="var(--ink)" text-anchor="middle" ${halo}>`;
+  const faixas = (c, defs) => { for (const [ka, kb, txt] of defs) {
+    const xa = clamp(sx(ka === -Infinity ? XB[0] : at(ka, c)), x0, x1), xb = clamp(sx(kb === Infinity ? XB[1] : at(kb, c)), x0, x1);
+    if (xb - xa >= txt.length * 6.4 + 12) s += `<text x="${((xa + xb) / 2).toFixed(1)}" y="${sy(c) + 4}">${txt}</text>`; } };
+  faixas(4.14, [[-Infinity, -10, 'mais de 10'], [-10, -5, '5 a 10'], [-5, 0, 'até 5']]);
+  faixas(6.82, [[0, 5, 'até 5'], [5, 10, '5 a 10'], [10, 15, 'mais de 10']]);
+  s += `</g>`;
+  // cenário-base e cenário escolhido
+  const bx = sx(M.B0), by = sy(M.C0), px = sx(state.b), py = sy(state.c);
+  s += `<g ${halo} font-size="11.5" fill="var(--ink)"><circle cx="${bx}" cy="${by}" r="11.5" fill="none" stroke="var(--surface)" stroke-width="5" paint-order="normal"/><circle cx="${bx}" cy="${by}" r="11.5" fill="none" stroke="var(--ink)" stroke-width="2" paint-order="normal"/>`;
+  s += `<text x="${bx + 14}" y="${by + 19}">Cenário-base</text></g>`;
+  s += `<g stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity=".7"><line x1="${px}" x2="${px}" y1="${py}" y2="${y1}"/><line x1="${x0}" x2="${px}" y1="${py}" y2="${py}"/></g>`;
+  s += `<circle cx="${px}" cy="${py}" r="9" fill="var(--surface)"/><circle cx="${px}" cy="${py}" r="6.5" fill="var(--ink)"/>`;
+  s += `<g id="cross" stroke="var(--ink)" stroke-width="1" opacity="0" pointer-events="none"><line id="cx" y1="${y0}" y2="${y1}"/><line id="cy" x1="${x0}" x2="${x1}"/></g>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  svg.innerHTML = s;
+}
+function fromPointer(ev) {
+  if (!G) return null;
+  const r = svg.getBoundingClientRect(), k = G.W / r.width;
+  const x = (ev.clientX - r.left) * k, y = (ev.clientY - r.top) * k;
+  if (x < G.x0 - 2 || x > G.x1 + 2 || y < G.y0 - 2 || y > G.y1 + 2) return null;
+  const b = XB[0] + (clamp(x, G.x0, G.x1) - G.x0) / (G.x1 - G.x0) * (XB[1] - XB[0]);
+  const c = YC[0] + (G.y1 - clamp(y, G.y0, G.y1)) / (G.y1 - G.y0) * (YC[1] - YC[0]);
+  return {b: Math.round(b * 2) / 2, c: Math.round(c * 100) / 100, x: x / k, y: y / k};
+}
+function hideTip() { tip.classList.remove('on'); const c = document.getElementById('cross'); if (c) c.setAttribute('opacity', 0); }
+function hover(ev) {
+  const pt = fromPointer(ev);
+  if (!pt || ev.pointerType === 'touch') return hideTip();
+  if (ev.buttons === 1) set({b: pt.b, c: pt.c});
+  const r = R(pt.b, pt.c).res;
+  $('tip-v').textContent = (r >= 0 ? 'Excedente de R$ ' : 'Insuficiência de R$ ') + bi(Math.abs(r)) + ' bi';
+  $('tip-s').textContent = `Brent US$ ${f2.format(pt.b)} · câmbio R$ ${f2.format(pt.c)}`;
+  tip.style.left = clamp(pt.x, 110, box.clientWidth - 110) + 'px'; tip.style.top = Math.max(pt.y, 58) + 'px';
+  tip.classList.add('on');
+  const cr = document.getElementById('cross');
+  if (cr) { cr.setAttribute('opacity', .35);
+    const X = G.sx(pt.b), Y = G.sy(pt.c);
+    cr.querySelector('#cx').setAttribute('x1', X); cr.querySelector('#cx').setAttribute('x2', X);
+    cr.querySelector('#cy').setAttribute('y1', Y); cr.querySelector('#cy').setAttribute('y2', Y); }
+}
+svg.addEventListener('pointermove', hover);
+svg.addEventListener('pointerleave', hideTip);
+svg.addEventListener('click', ev => { const pt = fromPointer(ev); if (pt) set({b: pt.b, c: pt.c}); });
+
+// ---------- tabela de cenários ----------
+function drawTable() {
+  if (state.view !== 'tabela') return;
+  const mt = state.metric, isRes = mt === 'res', t = $('tbl'), p = state.prem;
+  const cols = [], rows = [];
+  for (let i = 0; i < 9; i++) cols.push(4.75 + i * .25);
+  for (let i = 0; i < 15; i++) rows.push(50 + i * 5);
+  cols.push(M.C0); rows.push(M.B0); cols.sort((a, b) => a - b); rows.sort((a, b) => a - b);
+  const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
+  const tagBase = th => th.appendChild(el('span', 'base', 'tag'));
+  t.textContent = '';
+  const hr = t.createTHead().insertRow();
+  hr.appendChild(el('th', 'Brent \\ câmbio'));
+  for (const c of cols) { const th = el('th', f24.format(c), c === M.C0 ? 'base' : ''); th.scope = 'col'; if (c === M.C0) tagBase(th); hr.appendChild(th); }
+  if (isRes) { const th = el('th', 'Câmbio de equilíbrio', 'eqcol'); th.scope = 'col'; hr.appendChild(th); }
+  const tb = t.createTBody();
+  const line = (label, cls, fn, base) => {
+    const tr = tb.insertRow(); if (cls) tr.className = cls;
+    const th = el('th', label, base ? 'base' : ''); th.scope = 'row'; if (base) tagBase(th); tr.appendChild(th);
+    for (const c of cols) fn(tr.insertCell(), c);
+    return tr;
+  };
+  if (isRes) {
+    line('Encargos de antecipação', 'info', (td, c) => { td.textContent = f0.format(p.enc * c / p.cenc / 1e6); });
+    line('Necessidade de aporte', 'info', (td, c) => { td.textContent = f0.format((n0(p) + p.enc * c / p.cenc) / 1e6); });
+    for (const tr of tb.rows) tr.insertCell().className = 'eqcol';
+  }
+  for (const b of rows) {
+    const tr = line(f2.format(b), '', (td, c) => {
+      const v = R(b, c)[mt] / 1e6; td.textContent = neg(v, f0);
+      td.className = (isRes ? (v < 0 ? 'neg' : 'pos') : '') + (b === M.B0 || c === M.C0 ? ' base' : '');
+    }, b === M.B0);
+    if (isRes) { const v = R(b, M.C0).cambioEq, td = tr.insertCell(); td.className = 'eqcol'; td.textContent = Number.isFinite(v) ? f2.format(v) : '—'; }
+  }
+  if (isRes) {
+    const tr = line('Brent de equilíbrio', 'eqrow', (td, c) => { td.textContent = f2.format(R(M.B0, c).brentEq); });
+    tr.insertCell().className = 'eqcol';
+  }
+  const v = pct();
+  $('tab-info').textContent = 'Valores em R$ milhões. ' + (v ? `Produção ${pctTxt()}% sobre a previsão do modelo. ` : 'Produção conforme a previsão do modelo. ') + (altered() ? 'Premissas alteradas.' : 'Premissas padrão.');
+}
+for (const btn of document.querySelectorAll('.seg button')) btn.addEventListener('click', () => {
+  state.metric = btn.dataset.m;
+  for (const o of document.querySelectorAll('.seg button')) o.setAttribute('aria-pressed', o === btn);
+  drawTable();
+});
+
+// ---------- controles do cenário ----------
+const bN = $('brent-num'), bR = $('brent-range'), cN = $('cambio-num'), cR = $('cambio-range'), qN = $('prod-num'), qR = $('prod-range');
+function refresh() { renderNumbers(); drawMap(); drawTable(); }
+function set(ch, from) {
+  if (ch.b != null) state.b = clamp(ch.b, XB[0], XB[1]);
+  if (ch.c != null) state.c = clamp(ch.c, YC[0], YC[1]);
+  if (ch.q != null) state.q = clamp(ch.q, .7, 1.3);
+  if (from !== bN) bN.value = f2.format(state.b);
+  if (from !== cN) cN.value = f24.format(state.c);
+  if (from !== qN) qN.value = pctTxt();
+  if (from !== bR) bR.value = state.b;
+  if (from !== cR) cR.value = state.c;
+  if (from !== qR) qR.value = pct();
+  refresh();
+}
+bR.addEventListener('input', () => set({b: +bR.value}, bR));
+cR.addEventListener('input', () => set({c: +cR.value}, cR));
+qR.addEventListener('input', () => set({q: 1 + qR.value / 100}, qR));
+const typed = (el, key, conv) => el.addEventListener('input', () => { const v = parse(el.value); if (Number.isFinite(v)) set({[key]: conv ? conv(v) : v}, el); });
+typed(bN, 'b'); typed(cN, 'c'); typed(qN, 'q', v => 1 + v / 100);
+bN.addEventListener('blur', () => { bN.value = f2.format(state.b); });
+cN.addEventListener('blur', () => { cN.value = f24.format(state.c); });
+qN.addEventListener('blur', () => { qN.value = pctTxt(); });
+$('btn-base').addEventListener('click', () => set({b: M.B0, c: M.C0, q: 1}));
+
+// ---------- premissas ----------
+const pIn = [...document.querySelectorAll('#v-premissas input[data-k]')];
+const pFmt = k => k === 'cenc' ? f24.format(state.prem[k]) : f2.format(state.prem[k] / 1e6);
+function savePrem() {
+  try { const o = {}; for (const k of Object.keys(DEF)) if (Math.abs(state.prem[k] - DEF[k]) > 1e-6) o[k] = state.prem[k];
+    if (Object.keys(o).length) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY); } catch (e) {}
+}
+function loadPrem() {
+  try { const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (o && typeof o === 'object') for (const k of Object.keys(DEF)) { const v = o[k]; if (typeof v === 'number' && Number.isFinite(v) && v >= 0 && (k !== 'cenc' || v > 0)) state.prem[k] = v; } } catch (e) {}
+}
+for (const el of pIn) {
+  const k = el.dataset.k;
+  el.addEventListener('input', () => { const v = parse(el.value); if (Number.isFinite(v) && v >= 0 && (k !== 'cenc' || v > 0)) { state.prem[k] = k === 'cenc' ? v : v * 1e6; savePrem(); refresh(); } });
+  el.addEventListener('blur', () => { el.value = pFmt(k); });
+  el.addEventListener('keydown', ev => { if (ev.key === 'Enter') el.blur(); });
+}
+for (const el of [bN, cN, qN]) el.addEventListener('keydown', ev => { if (ev.key === 'Enter') el.blur(); });
+$('btn-prem').addEventListener('click', () => { state.prem = {...DEF}; savePrem(); for (const el of pIn) el.value = pFmt(el.dataset.k); refresh(); });
+
+// ---------- guias ----------
+const VIEWS = ['calculadora', 'tabela', 'premissas'];
+function show() {
+  const h = location.hash.slice(1); state.view = VIEWS.includes(h) ? h : 'calculadora';
+  for (const v of VIEWS) { $('v-' + v).hidden = v !== state.view; $('tab-' + v).setAttribute('aria-selected', v === state.view); }
+  refresh();
+}
+window.addEventListener('hashchange', show);
+
+loadPrem(); for (const el of pIn) el.value = pFmt(el.dataset.k);
+set({b: M.B0, c: M.C0, q: 1}); show();
+if ('ResizeObserver' in window) { let w = 0; new ResizeObserver(() => { const n = box.clientWidth; if (Math.abs(n - w) > 1) { w = n; drawMap(); } }).observe(box); }
+else window.addEventListener('resize', drawMap);
+})();
+</script>
+</body>
+</html>

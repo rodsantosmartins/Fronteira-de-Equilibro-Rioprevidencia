@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Para citar esta calculadora, usar os dados abaixo."
+type: software
+title: "Fronteira de Equilíbrio Previdenciário: calculadora do Brent de equilíbrio do Rioprevidência"
+abstract: "Calculadora que compara a receita de royalties e participação especial destinada ao Rioprevidência com a necessidade de aporte da previdência do Estado do Rio de Janeiro em 2027, para o Brent, o câmbio e a produção escolhidos, e traça a Fronteira de Equilíbrio Previdenciário no plano Brent × câmbio."
+authors:
+  - family-names: Martins
+    given-names: Rodrigo
+  - family-names: Toledo
+    given-names: Sarah
+version: "1.0.0"
+date-released: "2026-12-15"
+keywords:
+  - royalties
+  - participação especial
+  - previdência dos servidores
+  - risco fiscal
+  - preço de equilíbrio do petróleo
+  - câmbio
+  - Rioprevidência

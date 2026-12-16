@@ -159,8 +159,8 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <h2>Resultado</h2>
     <span class="pill"><svg viewBox="0 0 10 10" aria-hidden="true"><path id="pill-ico" d="M5 1 9.5 9h-9z"/></svg><span id="pill-txt">Sobra</span></span>
   </div>
-  <p class="hero num"><span id="hero-val">R$ 4,70</span><small>bilhões</small></p>
-  <p class="res-text" id="res-text" aria-live="polite">Os royalties e a PE do Rioprevidência cobrem 119,9% da necessidade de aporte.</p>
+  <p class="hero num"><span id="hero-val">R$ 4,68</span><small>bilhões</small></p>
+  <p class="res-text" id="res-text" aria-live="polite">Os royalties e a PE do Rioprevidência cobrem 119,8% da necessidade de aporte.</p>
   <p class="res-loa" id="res-loa" hidden>Receita oficial do cenário PLOA, extraída da legislação orçamentária de 2027. Nos demais cenários, a receita é calculada pelo modelo.</p>
   <a class="chip" id="prem-chip" href="#premissas" hidden>Premissas alteradas</a>
   <div>
@@ -197,6 +197,14 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
 .legend .k-ring{width:13px;height:13px;border:2px solid var(--ink);border-radius:50%}
 .legend .k-ref{width:9px;height:9px;border:1.75px solid var(--ink);border-radius:50%;background:var(--surface)}
 .more{font-size:13.5px;color:var(--head);font-weight:500}
+#mt-loa th.st{font-weight:500}
+#mt-loa tr.sub th.st{padding-left:12px;font-weight:400}
+#mt-loa tr.det th.st,#mt-loa tr.det td{color:var(--ink-2);font-weight:400;font-size:12.5px}
+#mt-loa tr.det th.st{padding-left:26px}
+#mt-loa tr.tot th,#mt-loa tr.tot td{font-weight:600;border-top:1.5px solid var(--ink)}
+#mt-loa tr.par th,#mt-loa tr.par td{color:var(--ink-2)}
+.m-cen-v{font:600 17px/1.25 var(--f-body);color:var(--head);margin:2px 0 4px}
+#m-cen{min-height:0;margin-bottom:8px}
 </style>
 <section class="card map" aria-label="Fronteira de Equilíbrio Previdenciário">
   <div class="map-top">
@@ -245,14 +253,14 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <table class="num">
       <tbody>
         <tr><th scope="row">Receita bruta de R&amp;PE do Estado</th><td id="l-bruta">34,76</td></tr>
-        <tr class="sub"><th scope="row">Destinações obrigatórias</th><td id="l-vinc">−6,48</td></tr>
+        <tr class="sub"><th scope="row">Destinações obrigatórias</th><td id="l-vinc">−6,50</td></tr>
         <tr class="det"><th scope="row">PASEP</th><td id="l-d-pasep">−0,35</td></tr>
         <tr class="det"><th scope="row">Municípios</th><td id="l-d-mun">−2,45</td></tr>
         <tr class="det"><th scope="row">FECAM</th><td id="l-d-fecam">−1,60</td></tr>
         <tr class="det"><th scope="row">FISED</th><td id="l-d-fised">−1,29</td></tr>
-        <tr class="det"><th scope="row">FSERJ</th><td id="l-d-fserj">−0,78</td></tr>
+        <tr class="det"><th scope="row">FSERJ</th><td id="l-d-fserj">−0,80</td></tr>
         <tr class="det"><th scope="row">FUNPDEC</th><td id="l-d-funpdec">−0,02</td></tr>
-        <tr class="tot"><th scope="row">R&amp;PE do Rioprevidência</th><td id="l-rio">28,28</td></tr>
+        <tr class="tot"><th scope="row">R&amp;PE do Rioprevidência</th><td id="l-rio">28,26</td></tr>
       </tbody>
     </table>
     <table class="num">
@@ -264,7 +272,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
         <tr class="tot"><th scope="row">Necessidade de aporte</th><td id="l-need">23,58</td></tr>
       </tbody>
     </table>
-    <div class="eq-res"><span>Resultado</span><b class="num" id="l-res">+4,70</b><small>R&amp;PE do Rioprevidência menos necessidade de aporte</small></div>
+    <div class="eq-res"><span>Resultado</span><b class="num" id="l-res">+4,68</b><small>R&amp;PE do Rioprevidência menos necessidade de aporte</small></div>
   </div>
 </section>
 </div>
@@ -311,17 +319,13 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
 <div class="view" id="v-mensal" role="tabpanel" aria-labelledby="tab-mensal" hidden>
 <section class="card" aria-label="Previsto e realizado por mês">
   <h2>Previsto e realizado por mês</h2>
-  <p class="mens-lead">O previsto parte do cenário da guia Calculadora e pode ser alterado mês a mês. O realizado, quando preenchido, substitui o previsto do mês no cálculo.</p>
+  <p class="mens-lead">O previsto segue o cenário escolhido na guia Calculadora e pode ser alterado mês a mês. O realizado, quando preenchido, substitui o previsto do mês no cálculo.</p>
   <div class="mctl">
     <div class="presets">
-      <span class="cap" id="mpre-cap">Cenário do previsto</span>
-      <div class="pre-row" role="group" aria-labelledby="mpre-cap">
-        <button class="pre" type="button" data-k="pessimista" aria-pressed="false">Pessimista</button>
-        <button class="pre" type="button" data-k="ploa" aria-pressed="false">PLOA</button>
-        <button class="pre" type="button" data-k="base" aria-pressed="true">Revisão</button>
-        <button class="pre" type="button" data-k="otimista" aria-pressed="false">Otimista</button>
-      </div>
-      <p class="pre-txt" id="m-cen" aria-live="polite">Cenário Revisão: Brent médio de US$ 88,39, câmbio médio de R$ 5,54 e produção conforme a previsão.</p>
+      <span class="cap">Cenário do previsto</span>
+      <p class="m-cen-v" id="m-cen-v">Revisão</p>
+      <p class="pre-txt" id="m-cen" aria-live="polite">Brent médio de US$ 88,39, câmbio médio de R$ 5,54 e produção conforme a previsão.</p>
+      <a class="more" href="#calculadora">Escolher o cenário na guia Calculadora</a>
     </div>
     <div>
       <span class="cap" id="mperf-cap">Distribuição do cenário nos meses</span>
@@ -338,8 +342,8 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
   </div>
 </section>
 <div class="kpis">
-  <div class="kpi" id="m-k-res" data-state="pos"><h3>Resultado do ano</h3><p class="k-v num" id="m-res-v">+R$ 4,70 bi</p><p class="k-s" id="m-res-s">Sobra no ano. A receita cobre 119,9% da necessidade de aporte.</p></div>
-  <div class="kpi"><h3>Receita de R&amp;PE do Rioprevidência</h3><p class="k-v num" id="m-rec-v">R$ 28,28 bi</p><p class="k-s" id="m-rec-s">Prevista para os 12 meses de caixa.</p></div>
+  <div class="kpi" id="m-k-res" data-state="pos"><h3>Resultado do ano</h3><p class="k-v num" id="m-res-v">+R$ 4,68 bi</p><p class="k-s" id="m-res-s">Sobra no ano. A receita cobre 119,8% da necessidade de aporte.</p></div>
+  <div class="kpi"><h3>Receita de R&amp;PE do Rioprevidência</h3><p class="k-v num" id="m-rec-v">R$ 28,26 bi</p><p class="k-s" id="m-rec-s">Prevista para os 12 meses de caixa.</p></div>
   <div class="kpi"><h3>Necessidade de aporte</h3><p class="k-v num" id="m-need-v">R$ 23,58 bi</p><p class="k-s" id="m-need-s">Benefícios de R$ 32,47 bi, menos contribuições de R$ 9,70 bi, mais encargos de R$ 0,81 bi.</p></div>
   <div class="kpi"><h3>Brent de equilíbrio nos meses em aberto</h3><p class="k-v num" id="m-beq-v">US$ 72,95</p><p class="k-s" id="m-beq-s">Brent constante que zera o resultado do ano, nos 12 meses de produção sem valor realizado.</p></div>
 </div>
@@ -405,15 +409,23 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <div class="eq-res"><span>Resultado</span><b class="num" id="y-res"></b><small>R&amp;PE do Rioprevidência menos necessidade de aporte</small></div>
   </div>
 </section>
+<section class="card" id="m-loa" aria-label="Projeção em relação à LOA">
+  <h2>Projeção em relação à LOA</h2>
+  <p class="mens-lead">Diferença entre o projetado nesta guia, com o previsto e o realizado, e os valores oficiais da LOA 2027, extraídos da legislação orçamentária. Em azul, diferença favorável ao Rioprevidência; em vermelho, desfavorável.</p>
+  <p class="mens-lead">Valores do ano, em R$ bilhões, exceto Brent, câmbio e produção.</p>
+  <div class="mt-box"><table class="mt num" id="mt-loa"></table></div>
+  <p class="mens-lead" style="margin-top:10px">Na coluna LOA, a necessidade de aporte é a das premissas padrão ao câmbio de R$ 5,20 do PLOA; as demais linhas são os valores oficiais.</p>
+</section>
 <section class="notes" aria-label="Método da calculadora mensal">
   <h2>Método da calculadora mensal</h2>
   <ul>
     <li>Calendário: os royalties entram no caixa dois meses após a produção (produção de novembro, crédito em janeiro). A PE é trimestral, paga em fevereiro, maio, agosto e novembro; a de fevereiro refere-se a outubro, novembro e dezembro do ano anterior. Outubro de 2026 entra com o valor fixo da previsão, e a PE de outubro de 2027 fica para fevereiro de 2028.</li>
-    <li>Previsto: Brent, câmbio e produção de cada mês partem do cenário da guia Calculadora. No perfil da Revisão, cada mês mantém a proporção da trajetória dessa previsão e o resultado do ano coincide com o da guia Calculadora. No valor constante, todos os meses recebem o Brent e o câmbio médios do cenário.</li>
+    <li>Previsto: Brent, câmbio e produção de cada mês seguem o cenário escolhido na guia Calculadora, que abre na Revisão. No perfil da Revisão, cada mês mantém a proporção da trajetória dessa previsão e o resultado do ano coincide com o da guia Calculadora. No valor constante, todos os meses recebem o Brent e o câmbio médios do cenário.</li>
     <li>Realizado: o valor do campo Realizado substitui o previsto do mês. Na receita, o valor realizado substitui a receita calculada para o mês de caixa, pois o preço de referência da ANP não acompanha exatamente o Brent.</li>
     <li>Despesa por mês: benefícios em 13 parcelas, com a 13ª em dezembro (hipótese); contribuições conforme a estimativa mensal de receita para 2027; encargos da antecipação em 12 parcelas iguais (hipótese), na proporção do câmbio médio dos meses. Os totais do ano seguem a guia Premissas.</li>
     <li>FSERJ: calculado sobre o ano, pela regra da guia Premissas, e descontado da receita prevista de dezembro.</li>
     <li>Conta do ano: a receita bruta e as destinações obrigatórias são somadas pela resposta a cada mês de produção, medida na mesma previsão de R&amp;PE. Com receita realizada, uma linha mostra a diferença entre o realizado e o previsto nos meses preenchidos.</li>
+    <li>Projeção em relação à LOA: diferença entre o projetado na guia e os valores oficiais extraídos da legislação orçamentária de 2027, no ano. Na coluna LOA, a necessidade de aporte é a das premissas padrão ao câmbio de R$ 5,20 do PLOA.</li>
     <li>Brent de equilíbrio nos meses em aberto: Brent constante, nos meses de produção sem valor realizado, que zera o resultado do ano, mantidos o câmbio e a produção de cada mês.</li>
     <li>Produção: variação do mês aplicada por igual a petróleo e gás, sobre a previsão do modelo.</li>
     <li>Cenário PLOA: o previsto usa a trajetória mensal de Brent e câmbio e a receita mensal oficiais, extraídas da legislação orçamentária de 2027. Valores alterados ou realizados deslocam essa receita pelas respostas do modelo.</li>
@@ -501,7 +513,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <li>Receita calculada pela resposta do modelo de previsão de R&amp;PE ao Brent, ao câmbio e à produção, que é linear em cada um deles. Alíquotas efetivas e deduções de PE ficam fixas. A resposta foi medida na previsão de R&amp;PE da Revisão, mantido o perfil mensal dessa previsão; a guia Calculadora mensal permite alterar cada mês.</li>
     <li>Produção: variação aplicada por igual a petróleo e gás, em todos os campos e meses, sobre a previsão do modelo (que já traz redutor de 3% no petróleo e de 5% no gás sobre o PAP). Como a alíquota efetiva de PE fica fixa, o efeito de uma mudança de produção sobre a PE tende a ser maior do que o mostrado.</li>
     <li>Para preços ou volumes muito distantes dessa previsão, a PE real se comportaria de forma menos regular.</li>
-    <li>Destinações obrigatórias da receita bruta: PASEP, municípios, FECAM, FISED, FSERJ e FUNPDEC, calculadas pela mesma previsão de R&amp;PE. O FUNPDEC, de 2% do valor vinculado ao FISED, tem linha própria, e a linha do FECAM já está sem esse valor. O FSERJ recebe 30% do ganho, em relação a 2026, da receita líquida do Rioprevidência antes da securitização, isto é, a receita bruta menos PASEP, municípios, FECAM, FISED e FUNPDEC. O aporte sai da receita do Rioprevidência; a base de 2026 é de R$ 26,47 bilhões, da 8ª revisão da receita daquele ano. Sem ganho, não há aporte.</li>
+    <li>Destinações obrigatórias da receita bruta: PASEP, municípios, FECAM, FISED, FSERJ e FUNPDEC, calculadas pela mesma previsão de R&amp;PE. O FUNPDEC, de 2% do valor vinculado ao FISED, tem linha própria, e a linha do FECAM já está sem esse valor. O FSERJ recebe 30% do ganho, em relação a 2026, da receita líquida do Rioprevidência antes da securitização, isto é, a receita bruta menos PASEP, municípios, FECAM, FISED e FUNPDEC. O aporte sai da receita do Rioprevidência; a base de 2026 é de R$ 26,40 bilhões, da 10ª revisão da receita daquele ano. Sem ganho, não há aporte.</li>
     <li>Necessidade de aporte: aposentadorias e pensões, menos contribuições patronal e do servidor, mais encargos de antecipação de royalties e PASEP. Os encargos são o valor da legislação orçamentária, tomado ao câmbio de R$ 5,20 do cenário PLOA (hipótese), e variam na proporção do câmbio.</li>
     <li>Fontes: previsão de R&amp;PE para 2027 e receitas e despesas previdenciárias de 14/dez/2026.</li>
   </ul>
@@ -530,6 +542,12 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
 .art .at tfoot td{font-weight:600;border-top:2px solid var(--ink);border-bottom:0}
 .art ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
 .art .cit{font-size:14.5px}
+.art-bar{display:grid;gap:16px 32px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.art-bar{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.rpt{display:grid;gap:8px;align-content:start}
+.rpt .cap{font-weight:500}
+.rpt-btn{justify-self:start}
+.rpt #rpt-msg,.rpt .rpt-org{min-height:0}
 .art-bar .presets{container-type:inline-size;max-width:640px}
 .art-bar .pre-txt{min-height:0;margin-top:8px}
 .art .at tr.on td{background:color-mix(in srgb,var(--brand-2) 18%,var(--surface));font-weight:600}
@@ -547,6 +565,12 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     </div>
     <p class="pre-txt" id="art-cen" aria-live="polite"></p>
   </div>
+  <div class="rpt">
+    <span class="cap">Relatório em PDF</span>
+    <p class="pre-txt rpt-org">Relatório da Coordenadoria de Projeções de Receitas Não-Tributárias e de Royalties e Participações Especiais (COOPRRP), da Secretaria de Estado de Fazenda (SEFAZ-RJ).</p>
+    <button class="btn rpt-btn" id="btn-rpt" type="button">Salvar relatório em PDF</button>
+    <p class="pre-txt" id="rpt-msg" aria-live="polite"></p>
+  </div>
 </section>
 <article class="card art" aria-label="Metodologia da calculadora"><div class="art-in" id="art"></div></article>
 </div>
@@ -562,8 +586,8 @@ const DEF = {patronal:4415825991, servidor:5281533997, apos:24599508704, pens:78
 const DEST = {pasep: [-50627449.194420755, 36582734.86739689, 4092180.260616979], mun: [0, 222822656.8064847, 25213090.690830607], fecam: [-249885689.9355999, 169666621.300439, 18963781.27541989], fised: [-232254006.56534338, 139355598.04738498, 15655790.136841595], fserj: [0, 0, 0], funpdec: [-3251556.0919148065, 1950978.3726633824, 219181.0619157824]};
 const destinos = (px, q) => Object.fromEntries(Object.entries(DEST).map(([k, [a, b, c]]) => [k, a + q * (b + c * px)]));
 // FSERJ: 30% do ganho, em relação a 2026, da receita líquida do Rioprevidência antes da securitização (receita bruta menos PASEP, municípios, FECAM, FISED e FUNPDEC).
-// base26 é essa receita em 2026, pela 8ª revisão da receita daquele ano. O aporte sai da receita do Rioprevidência.
-const FS = {aliq: .3, base26: 26468574598.88518};
+// base26 é essa receita em 2026, pela 10ª revisão da receita daquele ano. O aporte sai da receita do Rioprevidência.
+const FS = {aliq: .3, base26: 26400937455.73454};
 const fsBase = (px, q) => M.K0 + q * (M.K1 + M.BETA * px);          // receita líquida do Rioprevidência antes do aporte
 // Coeficientes da receita sem aporte (ramo 0) e com aporte (ramo 1); d desloca a receita antes do aporte. raiz escolhe o ramo válido no ponto de equilíbrio.
 const ramos = d => [{K0: M.K0 + d, K1: M.K1, BETA: M.BETA}, {K0: (1 - FS.aliq) * (M.K0 + d) + FS.aliq * FS.base26, K1: (1 - FS.aliq) * M.K1, BETA: (1 - FS.aliq) * M.BETA}];
@@ -859,7 +883,7 @@ function renderArtigo() {
   <p>O Fundo Soberano (FSERJ) segue outra regra: recebe 30% do ganho, em relação a 2026, da receita líquida do Rioprevidência antes da securitização, isto é, a receita bruta menos as cinco destinações acima. Sem ganho, não há aporte. O aporte sai da receita do Rioprevidência:</p>
   ${eq(4, `${V('F')} = 0,30 · max(0, ${V('L')} − ${V('L')}${sub(2026)})`)}
   ${eq(5, `${V('R')} = ${V('L')} − ${V('F')}`)}
-  <p>A base ${V('L')}${sub(2026)} é de R$ ${mi(FS.base26)} milhões, da 8ª revisão da receita daquele ano. Acima dela, o Rioprevidência fica com 70% de cada real adicional de receita líquida; abaixo, com tudo. No cenário desta leitura, a receita líquida é de R$ ${bil(r.rio + r.dest.fserj)} bilhões, ${r.dest.fserj > 0 ? `acima da base, e o FSERJ recebe R$ ${mi(r.dest.fserj, 0)} milhões` : 'abaixo da base, e não há aporte ao FSERJ'}.</p>
+  <p>A base ${V('L')}${sub(2026)} é de R$ ${mi(FS.base26)} milhões, da 10ª revisão da receita daquele ano. Acima dela, o Rioprevidência fica com 70% de cada real adicional de receita líquida; abaixo, com tudo. No cenário desta leitura, a receita líquida é de R$ ${bil(r.rio + r.dest.fserj)} bilhões, ${r.dest.fserj > 0 ? `acima da base, e o FSERJ recebe R$ ${mi(r.dest.fserj, 0)} milhões` : 'abaixo da base, e não há aporte ao FSERJ'}.</p>
   ${tab(`Tabela 3. Da receita bruta à receita do Rioprevidência no ${on ? 'cenário ' + on.nome : 'cenário escolhido'}, em R$ bilhões${loa ? ' (valores oficiais extraídos da legislação orçamentária de 2027)' : ''}`, ['Linha', 'Valor'],
     [['Receita bruta de R&amp;PE do Estado', bil(r.bruta)], ...dest.map(([n, k]) => [n, bil(-r.dest[k])]), ['Receita líquida, antes do FSERJ', bil(r.rio + r.dest.fserj)], ['FSERJ', bil(-r.dest.fserj)]],
     ['R&amp;PE destinada ao Rioprevidência', bil(r.rio)])}
@@ -899,7 +923,7 @@ function renderArtigo() {
     MM.prod.map((m, i) => [m, MM.cx[i] + '/27', ['fev/27', 'fev/27', 'mai/27', 'mai/27', 'mai/27', 'ago/27', 'ago/27', 'ago/27', 'nov/27', 'nov/27', 'nov/27', 'fev/28'][i]]))}
   <p>A participação especial de outubro de 2026, paga em fevereiro de 2027, entra com o valor fixo da previsão; a de outubro de 2027 fica para fevereiro de 2028.</p>
   <p>Cada parâmetro tem um valor previsto e um valor realizado. O previsto parte do cenário da calculadora: no perfil da Revisão, cada mês mantém a proporção da trajetória dessa previsão, e o resultado do ano coincide com o da guia Calculadora; no valor constante, todos os meses recebem as médias do cenário. O realizado, quando preenchido, substitui o previsto do mês. Na receita, o valor realizado substitui a receita calculada para o mês de caixa, pois o preço de referência da ANP não acompanha exatamente o Brent.</p>
-  <p>Na despesa, os benefícios entram em 13 parcelas, com a 13ª em dezembro, e os encargos de antecipação em 12 parcelas iguais; as duas distribuições são hipóteses. As contribuições seguem a estimativa mensal de receita para 2027. O FSERJ é calculado sobre o ano e descontado da receita prevista de dezembro. A guia mostra ainda o Brent de equilíbrio nos meses em aberto: o Brent constante, nos meses de produção sem valor realizado, que zera o resultado do ano. No fim da guia, a conta do ano refaz com os valores mensais o caminho da receita bruta ao resultado: a receita bruta e cada destinação obrigatória respondem a cada mês de produção pela mesma forma da equação 11, com coeficientes medidos no mesmo recálculo.</p>
+  <p>Na despesa, os benefícios entram em 13 parcelas, com a 13ª em dezembro, e os encargos de antecipação em 12 parcelas iguais; as duas distribuições são hipóteses. As contribuições seguem a estimativa mensal de receita para 2027. O FSERJ é calculado sobre o ano e descontado da receita prevista de dezembro. A guia mostra ainda o Brent de equilíbrio nos meses em aberto: o Brent constante, nos meses de produção sem valor realizado, que zera o resultado do ano. No fim da guia, a conta do ano refaz com os valores mensais o caminho da receita bruta ao resultado: a receita bruta e cada destinação obrigatória respondem a cada mês de produção pela mesma forma da equação 11, com coeficientes medidos no mesmo recálculo. Por fim, a guia compara o projetado no ano com os valores oficiais da LOA 2027.</p>
 
   <h3>9. Limites</h3>
   <ul>
@@ -911,11 +935,135 @@ function renderArtigo() {
   </ul>
 
   <h3>Fontes</h3>
-  <p>Previsão de R&amp;PE do Estado do Rio de Janeiro para 2027 e receitas e despesas previdenciárias de 14 de dezembro de 2026 (totais do ano e estimativa mensal das contribuições). Previsão de R&amp;PE de 2026, 8ª revisão, para a base do FSERJ. Valores oficiais do cenário PLOA extraídos da legislação orçamentária de 2027.</p>
+  <p>Previsão de R&amp;PE do Estado do Rio de Janeiro para 2027 e receitas e despesas previdenciárias de 14 de dezembro de 2026 (totais do ano e estimativa mensal das contribuições). Previsão de R&amp;PE de 2026, 10ª revisão, para a base do FSERJ. Valores oficiais do cenário PLOA extraídos da legislação orçamentária de 2027.</p>
 
   <h3>Como citar</h3>
   <p class="cit">MARTINS, Rodrigo; TOLEDO, Sarah. <b>Fronteira de Equilíbrio Previdenciário</b>: calculadora do Brent de equilíbrio do Rioprevidência. Versão 1.0.0. Rio de Janeiro, 2026.</p>`;
 }
+// Relatório em PDF (A4), a partir do artigo da guia Metodologia. O gerador de PDF (pdfmake) é carregado só no primeiro uso.
+const emQuadro = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+// Unidade responsável pelo relatório, do nível mais alto ao mais baixo
+const ORG = ['Governo do Estado do Rio de Janeiro', 'Secretaria de Estado de Fazenda', 'Coordenadoria de Projeções de Receitas Não-Tributárias e de Royalties e Participações Especiais (COOPRRP)'];
+const PDFM = 'https://cdn.jsdelivr.net/npm/pdfmake@0.3.15/build/';
+let pdfmP = null;
+const carregaScript = src => new Promise((ok, falha) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => falha(new Error(src)); document.head.append(s); });
+const carregaPdfmake = () => pdfmP || (pdfmP = (window.pdfMake && window.pdfMake.vfs ? Promise.resolve() : carregaScript(PDFM + 'pdfmake.min.js').then(() => carregaScript(PDFM + 'vfs_fonts.js')))
+  .then(() => window.pdfMake).catch(e => { pdfmP = null; throw e; }));
+function figFronteira(q, p, b, c, on) {
+  const W = 640, H = 380, m = {l: 56, r: 16, t: 30, b: 44}, x0 = m.l, x1 = W - m.r, y0 = m.t, y1 = H - m.b, X = [40, 130], Y = [4, 7];
+  const sx = v => x0 + (v - X[0]) / (X[1] - X[0]) * (x1 - x0), sy = v => y1 - (v - Y[0]) / (Y[1] - Y[0]) * (y1 - y0);
+  const cs = Array.from({length: 49}, (_, i) => Y[0] + i * (Y[1] - Y[0]) / 48), at = (k, cc) => brentAt(k, cc, q, p);
+  const curve = k => cs.map(cc => [Math.min(4000, Math.max(-4000, sx(k === -Infinity ? -900 : k === Infinity ? 900 : at(k, cc)))), sy(cc)]);
+  const pts = a => a.map(t => t[0].toFixed(1) + ',' + t[1].toFixed(1)).join(' ');
+  const band = (ka, kb, col, op) => `<polygon points="${pts(curve(ka).concat(curve(kb).reverse()))}" fill="${col}" fill-opacity="${op}"/>`;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" font-family="Calibri, Carlito, Arial, sans-serif"><defs><clipPath id="rc"><rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}"/></clipPath></defs>`;
+  s += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#fff" stroke="#999" stroke-width=".6"/><g clip-path="url(#rc)">`;
+  s += band(-Infinity, -10, '#dc3c3d', .54) + band(-10, -5, '#dc3c3d', .34) + band(-5, 0, '#dc3c3d', .16) + band(0, 5, '#257de0', .16) + band(5, 10, '#257de0', .34) + band(10, Infinity, '#257de0', .54);
+  for (const k of [-10, -5, 5, 10, 15, 20]) s += `<polyline points="${pts(curve(k))}" fill="none" stroke="#fff" stroke-width="1" stroke-opacity=".8"/>`;
+  s += `<polyline points="${pts(curve(0))}" fill="none" stroke="#000" stroke-width="2.2"/>`;
+  for (const ps of PRESETS) if (!(on && on.k === ps.k)) s += `<circle cx="${sx(ps.b).toFixed(1)}" cy="${sy(ps.c).toFixed(1)}" r="4" fill="#fff" stroke="#333" stroke-width="1.3"/><text x="${(sx(ps.b) + 7).toFixed(1)}" y="${(sy(ps.c) + 13).toFixed(1)}" font-size="10.5" fill="#333">${ps.nome}</text>`;
+  s += `<circle cx="${sx(b).toFixed(1)}" cy="${sy(c).toFixed(1)}" r="6" fill="#000" stroke="#fff" stroke-width="2"/><text x="${(sx(b) + 9).toFixed(1)}" y="${(sy(c) - 8).toFixed(1)}" font-size="11.5" font-weight="700">${on ? on.nome : 'Cenário escolhido'}</text></g>`;
+  s += `<g font-size="10.5" fill="#333">`;
+  for (let v = X[0]; v <= X[1]; v += 10) s += `<line x1="${sx(v)}" x2="${sx(v)}" y1="${y1}" y2="${y1 + 4}" stroke="#666"/><text x="${sx(v)}" y="${y1 + 17}" text-anchor="middle">${v}</text>`;
+  for (let v = Y[0]; v <= Y[1] + 1e-9; v += .5) s += `<line x1="${x0 - 4}" x2="${x0}" y1="${sy(v)}" y2="${sy(v)}" stroke="#666"/><text x="${x0 - 7}" y="${sy(v) + 4}" text-anchor="end">${f2.format(v)}</text>`;
+  s += `<text x="${(x0 + x1) / 2}" y="${H - 6}" text-anchor="middle">Brent médio (US$ por barril)</text><text transform="translate(13 ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle">Câmbio médio (R$ por US$)</text>`;
+  let last = -99;
+  for (const k of [-10, -5, 0, 5, 10, 15, 20]) { const x = sx(at(k, Y[1]));
+    if (x > x0 + 6 && x < x1 - 6 && x - last > 24) { last = x; s += `<text x="${x.toFixed(1)}" y="${y0 - 7}" text-anchor="middle"${k === 0 ? ' font-weight="700" fill="#000"' : ''}>${k === 0 ? '0' : (k < 0 ? '−' : '+') + Math.abs(k)}</text>`; } }
+  return s + '</g></svg>';
+}
+async function svgPNG(svg, W, H) {
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('width="100%"', `width="${W}" height="${H}"`)); await img.decode();
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(img, 0, 0, W, H);
+  return cv.toDataURL('image/png');
+}
+// Conversão do artigo (HTML da guia) para o formato do pdfmake
+const pInl = (node, st = {}) => { const out = [];
+  for (const n of node.childNodes) {
+    if (n.nodeType === 3) { const t = n.textContent.replace(/\s+/g, ' '); if (t) out.push({text: t, ...st}); continue; }
+    if (n.nodeType !== 1) continue;
+    const t = n.tagName, s = {...st};
+    if (t === 'BR') { out.push({text: '\n', ...st}); continue; }
+    if (t === 'B' || t === 'STRONG') s.bold = true; if (t === 'I' || t === 'EM') s.italics = true; if (t === 'SUB') s.sub = true; if (t === 'SUP') s.sup = true;
+    out.push(...pInl(n, s)); }
+  return out; };
+const LIN = {hLineWidth: () => .5, vLineWidth: () => .5, hLineColor: () => '#777777', vLineColor: () => '#777777', paddingLeft: () => 4, paddingRight: () => 4, paddingTop: () => 2, paddingBottom: () => 2};
+const pTab = t => { const head = t.tHead ? t.tHead.rows.length : 0;
+  const body = [...t.rows].map((tr, i) => [...tr.cells].map((td, j) => ({text: pInl(td), alignment: j ? 'right' : 'left', fontSize: 9.5,
+    bold: i < head || tr.parentElement.tagName === 'TFOOT' || tr.classList.contains('on'), fillColor: i < head ? '#EEEEEE' : tr.classList.contains('on') ? '#E6EEF7' : null})));
+  return {table: {headerRows: head, dontBreakRows: true, widths: ['*', ...Array(body[0].length - 1).fill('auto')], body}, layout: LIN}; };
+const pEq = el => { const [a, b] = el.children;
+  return {table: {widths: ['*', 'auto'], body: [[{text: pInl(a)}, {text: pInl(b), color: '#444444', fontSize: 9.5}]]}, unbreakable: true, margin: [0, 3, 0, 3],
+    layout: {hLineWidth: () => 0, vLineWidth: i => i === 0 ? 2 : 0, vLineColor: () => '#888888', fillColor: () => '#F3F3F3', paddingLeft: () => 8, paddingRight: () => 8, paddingTop: () => 3, paddingBottom: () => 3}}; };
+function pBlocos(root) { const out = [], ch = [...root.children];
+  for (let i = 0; i < ch.length; i++) {
+    const el = ch[i], t = el.tagName, cl = el.classList;
+    if (t === 'H2' || t === 'H3') out.push({text: pInl(el), style: 'h2', headlineLevel: 1});
+    else if (t === 'P' && cl.contains('cap') && ch[i + 1] && ch[i + 1].classList.contains('at-box')) { out.push({stack: [{text: pInl(el), style: 'cap'}, pTab(ch[i + 1].querySelector('table'))], unbreakable: true, margin: [0, 0, 0, 4]}); i++; }
+    else if (t === 'P' && cl.contains('cap')) out.push({text: pInl(el), style: 'cap'});
+    else if (t === 'P') out.push({text: pInl(el), style: 'p', ...(/^Palavras-chave/.test(el.textContent) ? {alignment: 'left'} : {})});
+    else if (t === 'DIV' && cl.contains('abs')) out.push({table: {widths: ['*'], body: [[{stack: pBlocos(el)}]]}, margin: [0, 6, 0, 6],
+      layout: {hLineWidth: () => .6, vLineWidth: () => .6, hLineColor: () => '#888888', vLineColor: () => '#888888', paddingLeft: () => 8, paddingRight: () => 8, paddingTop: () => 3, paddingBottom: () => 3}});
+    else if (t === 'DIV' && cl.contains('eq')) out.push(pEq(el));
+    else if (t === 'DIV' && cl.contains('at-box')) out.push(pTab(el.querySelector('table')));
+    else if (t === 'UL') out.push({ul: [...el.children].map(li => ({text: pInl(li), style: 'p'})), margin: [0, 2, 0, 4]});
+  }
+  return out; }
+async function docRelatorio() {
+  const sv = state.view; state.view = 'metodologia'; renderArtigo(); state.view = sv;
+  const {b, c, q} = state, p = state.prem, r = R(b, c), on = presetOn(), loa = !!r.loa;
+  const dt = new Date(), data = dt.toLocaleDateString('pt-BR', {day: 'numeric', month: 'long', year: 'numeric'}), dataC = dt.toLocaleDateString('pt-BR');
+  const cen = on ? on.nome : 'Cenário escolhido', fd = d => nf(d, d), br = (v, d = 2) => neg(v, fd(d));
+  const semQ = Math.abs(q - 1) < 1e-9, prod = semQ ? 'Conforme a previsão' : `${br(Math.abs(q - 1) * 100, 0)}% ${q < 1 ? 'abaixo' : 'acima'} da prevista`;
+  const corpo = document.createElement('div'); corpo.innerHTML = $('art').innerHTML; corpo.querySelectorAll('.kick, .art-t, .by').forEach(e => e.remove());
+  const quadro = [['Cenário', cen + (loa ? ' (receita oficial extraída da legislação orçamentária de 2027)' : '')], ['Brent médio', 'US$ ' + br(b) + ' por barril'], ['Câmbio médio', 'R$ ' + br(c) + ' por US$'],
+    ['Preço do barril em reais', 'R$ ' + br(b * c)], ['Produção de petróleo e gás', prod], ['Premissas da necessidade de aporte', altered() ? 'Alteradas em relação ao padrão (Tabela 1)' : 'Padrão (Tabela 1)'],
+    ['Receita bruta de R&PE do Estado', 'R$ ' + bi(r.bruta) + ' bilhões'], ['R&PE destinada ao Rioprevidência', 'R$ ' + bi(r.rio) + ' bilhões'], ['Necessidade de aporte', 'R$ ' + bi(r.need) + ' bilhões'],
+    ['Resultado', (r.res >= 0 ? 'Excedente financeiro de R$ ' : 'Insuficiência financeira de R$ ') + bi(Math.abs(r.res)) + ' bilhões'], ['Cobertura da necessidade', f1.format(r.cob * 100) + '%'],
+    ['Brent de equilíbrio', 'US$ ' + br(r.brentEq)], ['Câmbio de equilíbrio', Number.isFinite(r.cambioEq) ? 'R$ ' + br(r.cambioEq) : 'Sem equilíbrio no Brent do cenário'],
+    ['Produção de equilíbrio', `${br(Math.abs(r.prodEq - 1) * 100, 1)}% ${r.prodEq < 1 ? 'abaixo' : 'acima'} da prevista`]];
+  const ident = [['Unidade', 'Coordenadoria de Projeções de Receitas Não-Tributárias e de Royalties e Participações Especiais (COOPRRP), Secretaria de Estado de Fazenda do Rio de Janeiro (SEFAZ-RJ)'],
+    ['Assunto', 'Brent de equilíbrio do Rioprevidência em 2027: método e resultado no cenário ' + cen], ['Autoria', 'Rodrigo Martins e Sarah Toledo'], ['Data de emissão', data],
+    ['Ferramenta', 'Calculadora Fronteira de Equilíbrio Previdenciário, versão 1.0.0']];
+  const kv = rows => ({table: {widths: ['40%', '*'], body: rows.map(([k, v]) => [{text: k, bold: true, fillColor: '#F0F0F0'}, {text: v}])}, layout: LIN, fontSize: 10, margin: [0, 2, 0, 8]});
+  const png = await svgPNG(figFronteira(q, p, b, c, on), 1920, 1140), titulo = 'Fronteira de Equilíbrio Previdenciário: o Brent de equilíbrio do Rioprevidência em 2027';
+  const nota = {fontSize: 8, color: '#555555'};
+  const doc = {pageSize: 'A4', pageMargins: [71, 68, 57, 62],
+    info: {title: 'Relatório técnico - ' + titulo, author: 'Rodrigo Martins e Sarah Toledo', subject: 'Cenário ' + cen, creator: 'Calculadora Fronteira de Equilíbrio Previdenciário'},
+    header: () => ({columns: [{text: 'Fronteira de Equilíbrio Previdenciário · Relatório técnico', ...nota}, {text: 'SEFAZ-RJ · COOPRRP', alignment: 'right', ...nota}], margin: [71, 34, 57, 0]}),
+    footer: (pg, n) => ({columns: [{text: `Emitido em ${dataC} · cenário ${cen}`, ...nota}, {text: `Página ${pg} de ${n}`, alignment: 'right', ...nota}], margin: [71, 24, 57, 0]}),
+    defaultStyle: {font: 'Roboto', fontSize: 10.5, lineHeight: 1.2},
+    styles: {org: {fontSize: 10, bold: true, alignment: 'center', lineHeight: 1.15}, tipo: {fontSize: 12.5, bold: true, alignment: 'center', characterSpacing: .5, margin: [0, 14, 0, 2]},
+      titulo: {fontSize: 14, bold: true, alignment: 'center', margin: [0, 0, 0, 12]}, h2: {fontSize: 11.5, bold: true, margin: [0, 12, 0, 4]}, p: {alignment: 'justify', margin: [0, 3, 0, 3]},
+      cap: {fontSize: 9.5, bold: true, margin: [0, 8, 0, 3]}, leg: {fontSize: 9.5, alignment: 'justify', margin: [0, 3, 0, 8]}},
+    pageBreakBefore: (no, nos) => no.headlineLevel === 1 && nos.getFollowingNodesOnPage().length === 0,
+    content: [{text: ORG.map(s => s.toUpperCase()).join('\n'), style: 'org'}, {text: 'RELATÓRIO TÉCNICO', style: 'tipo'}, {text: titulo, style: 'titulo'}, kv(ident),
+      {text: 'Quadro-resumo do cenário', style: 'h2', headlineLevel: 1}, kv(quadro),
+      {stack: [{image: png, width: 467, margin: [0, 6, 0, 2]}, {text: [{text: 'Figura 1. ', bold: true}, `Fronteira de Equilíbrio Previdenciário em 2027 (linha preta), com ${semQ ? 'a produção da previsão' : 'produção ' + prod.toLowerCase()} e as premissas da Tabela 1. As faixas indicam o resultado em R$ bilhões: em vermelho, insuficiência financeira; em azul, excedente financeiro. O ponto preto é o cenário ${cen}${loa ? ', desenhado pelo modelo' : ''}; os círculos, os demais cenários de referência.`], style: 'leg'}], unbreakable: true},
+      ...pBlocos(corpo),
+      {stack: [{text: `Rio de Janeiro, ${data}.`, margin: [0, 0, 0, 10]}, {text: 'Rodrigo Martins', bold: true}, {text: 'Sarah Toledo', bold: true}, {text: 'Pesquisadores criadores da calculadora'}], unbreakable: true, margin: [0, 20, 0, 0]}]};
+  return {doc, nome: `Relatório técnico - Fronteira de Equilíbrio - ${cen}.pdf`};
+}
+async function salvarPDF() {
+  const btn = $('btn-rpt'), msg = t => { $('rpt-msg').textContent = t; };
+  btn.disabled = true; msg('Gerando o PDF…');
+  try {
+    let pm;
+    try { pm = await carregaPdfmake(); } catch (e) { msg('O gerador de PDF não carregou. Verificar a conexão com a internet e tentar de novo.'); return; }
+    const {doc, nome} = await docRelatorio(), blob = await pm.createPdf(doc).getBlob();
+    if (emQuadro) {
+      const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+      if (!dl) { msg('Neste visualizador não é possível salvar arquivos. Abrir a página no navegador, pelo endereço do GitHub Pages ou pelo arquivo salvo, para gerar o PDF.'); return; }
+      try { await dl.save({filename: nome, data: blob}); msg('PDF salvo. Para o SEI-RJ, incluir como documento externo.'); }
+      catch (e) { msg(e && e.code === 'declined' ? 'Download cancelado.' : e && e.code === 'rate_limited' ? 'Aguardar um instante e tentar de novo.' : 'O PDF não pôde ser salvo neste visualizador.'); }
+    } else {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.append(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 10000); msg('PDF salvo. Para o SEI-RJ, incluir como documento externo.');
+    }
+  } catch (e) { msg('Não foi possível gerar o PDF.'); }
+  finally { btn.disabled = false; }
+}
+{ $('btn-rpt').textContent = 'Salvar relatório em PDF'; $('btn-rpt').addEventListener('click', salvarPDF); }
 function refresh() { renderNumbers(); drawMap(); drawTable(); renderMensal(); renderArtigo(); }
 const snap = (v, ref) => Math.abs(v - ref) < .005 ? ref : v;   // valores com duas casas na tela: 88,39 e 5,54 são as médias mensais da Revisão, usadas sem arredondar
 function set(ch, from) {
@@ -1115,7 +1263,8 @@ function renderMensal() {
   $('m-beq-v').textContent = mr.beq > 0 ? 'US$ ' + f2.format(mr.beq) : '—';
   $('m-beq-s').textContent = !n ? 'Todos os meses de produção têm Brent realizado.' : `Brent constante que zera o resultado do ano, ${n === 1 ? 'no mês de produção' : `nos ${n} meses de produção`} sem valor realizado.`;
   const on = presetOn(), v = pct();
-  $('m-cen').textContent = `${on ? 'Cenário ' + on.nome : 'Valores escolhidos na guia Calculadora'}: Brent médio de US$ ${f2.format(state.b)}, câmbio médio de R$ ${f2.format(state.c)} e produção ${v ? pctTxt() + '% sobre a previsão' : 'conforme a previsão'}.`;
+  $('m-cen-v').textContent = on ? on.nome : 'Escolhido na guia Calculadora';
+  $('m-cen').textContent = `Brent médio de US$ ${f2.format(state.b)}, câmbio médio de R$ ${f2.format(state.c)} e produção ${v ? pctTxt() + '% sobre a previsão' : 'conforme a previsão'}.`;
   $('m-perf-txt').textContent = mr.loa ? 'No cenário PLOA, o previsto segue a trajetória mensal e a receita oficiais; valores alterados ou realizados deslocam essa receita pelas respostas do modelo.' : ms.perfil === 'const' ? 'Todos os meses recebem o Brent e o câmbio médios do cenário.' : 'Cada mês mantém a proporção da trajetória da Revisão; sem alterações nos meses, o resultado do ano é o mesmo da guia Calculadora.';
   for (const o of document.querySelectorAll('#v-mensal .seg button')) { o.disabled = mr.loa; o.setAttribute('aria-pressed', !mr.loa && o.dataset.perfil === ms.perfil); }
   if (state.view !== 'mensal') return;
@@ -1138,6 +1287,27 @@ function renderMensal() {
     $('y-real-row').hidden = !mr.nRec; $('y-real').textContent = sgn(c.dif / 1e9, f2); $('y-rio').textContent = bi(mr.rec);
     $('y-benef').textContent = bi(mr.ben); $('y-contrib').textContent = '−' + bi(mr.con); $('y-enc').textContent = '+' + bi(mr.enc);
     $('y-pasep-row').hidden = !(p.pasep > 0); $('y-pasep').textContent = '+' + bi(p.pasep); $('y-need').textContent = bi(mr.need); $('y-res').textContent = sgn(mr.res / 1e9, f2); }
+  { // projeção em relação à LOA: valores oficiais no ano e por mês de caixa; necessidade da LOA pelas premissas padrão ao câmbio do PLOA
+    const c = mr.conta, ks = [['PASEP', 'pasep'], ['Municípios', 'mun'], ['FECAM', 'fecam'], ['FISED', 'fised'], ['FSERJ', 'fserj'], ['FUNPDEC', 'funpdec']];
+    const needL = n0(DEF) + DEF.enc * LOA.c / DEF.cenc, resL = LOA.rio - needL, vincL = LOA.bruta - LOA.rio, vincP = sum(ks.map(([, k]) => c[k]));
+    const z = (v, f, d) => Math.abs(v) < d ? f.format(0) : sgn(v, f);
+    const pc = (p, l) => Math.abs(l) > 1e-9 ? z((p / l - 1) * 100, f1, .05) + '%' : '—';
+    const cor = (d, bom, lim) => bom == null || Math.abs(d) < lim ? '' : ((d > 0) === bom ? ' pos' : ' neg');
+    const lin = (nome, l, p, o = {}) => { const d = p - l, fv = o.fv || (v => neg(v / 1e9, f2)), fd = o.fd || (v => z(v / 1e9, f2, .005));
+      return `<tr${o.cl ? ` class="${o.cl}"` : ''}><th scope="row" class="st">${nome}</th><td>${fv(l)}</td><td>${fv(p)}</td><td class="g${cor(d, o.bom, o.lim || 5e6)}">${fd(d)}</td><td>${o.pc === false ? '—' : pc(p, l)}</td></tr>`; };
+    const bP = sum(mr.P.b) / 12, cP = sum(mr.P.c) / 12, qP = (sum(mr.P.q) / 12 - 1) * 100;
+    $('mt-loa').innerHTML = `<thead><tr><th class="st" scope="col">Linha</th><th scope="col">LOA</th><th scope="col">Projetado</th><th class="g" scope="col">Diferença</th><th scope="col">Diferença (%)</th></tr></thead><tbody>`
+      + lin('Brent médio (US$ por barril)', LOA.b, bP, {cl: 'par', fv: v => f2.format(v), fd: v => z(v, f2, .005), lim: 1e9})
+      + lin('Câmbio médio (R$ por US$)', LOA.c, cP, {cl: 'par', fv: v => f2.format(v), fd: v => z(v, f2, .005), lim: 1e9})
+      + lin('Produção (% sobre a previsão)', 0, qP, {cl: 'par', fv: v => z(v, f01, .05) + '%', fd: v => z(v, f01, .05) + ' p.p.', pc: false, lim: 1e9})
+      + lin('Receita bruta de R&amp;PE do Estado', LOA.bruta, c.bruta)
+      + lin('Destinações obrigatórias', vincL, vincP, {cl: 'sub'})
+      + ks.map(([n, k]) => lin(n, LOA.dest[k], c[k], {cl: 'det'})).join('')
+      + (mr.nRec ? lin('Realizado menos previsto, nos meses preenchidos', 0, c.dif, {cl: 'sub', pc: false}) : '')
+      + lin('R&amp;PE do Rioprevidência', LOA.rio, mr.rec, {cl: 'tot', bom: true})
+      + lin('Necessidade de aporte', needL, mr.need, {bom: false})
+      + lin('Resultado', resL, mr.res, {cl: 'tot', bom: true, fv: v => sgn(v / 1e9, f2), pc: false}) + '</tbody>'; }
+
   $('m-fserj').textContent = mr.rows[11].recR != null ? 'Dezembro com receita realizada: o FSERJ já está no valor informado.' : mr.fserj > 0 ? `FSERJ previsto no ano: R$ ${mi0(mr.fserj)} milhões, descontados da receita prevista de dezembro.` : 'FSERJ previsto no ano: sem aporte, porque a receita líquida do Rioprevidência não supera a de 2026.';
   drawMensalChart(mr);
 }

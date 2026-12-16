@@ -374,6 +374,37 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <span><i class="k-re"></i>Realizado preenchido</span>
   </div>
 </section>
+<section class="card led" id="m-conta" aria-label="Conta do ano">
+  <h2>Conta do ano</h2>
+  <p class="unit">Valores em R$ bilhões, somados os 12 meses de caixa</p>
+  <p class="unit" id="y-loa" hidden>Receita bruta, destinações obrigatórias e R&amp;PE do Rioprevidência: valores oficiais extraídos da legislação orçamentária de 2027; valores alterados ou realizados deslocam esses valores pelas respostas do modelo.</p>
+  <div class="eq">
+    <table class="num">
+      <tbody>
+        <tr><th scope="row">Receita bruta de R&amp;PE do Estado</th><td id="y-bruta"></td></tr>
+        <tr class="sub"><th scope="row">Destinações obrigatórias</th><td id="y-vinc"></td></tr>
+        <tr class="det"><th scope="row">PASEP</th><td id="y-d-pasep"></td></tr>
+        <tr class="det"><th scope="row">Municípios</th><td id="y-d-mun"></td></tr>
+        <tr class="det"><th scope="row">FECAM</th><td id="y-d-fecam"></td></tr>
+        <tr class="det"><th scope="row">FISED</th><td id="y-d-fised"></td></tr>
+        <tr class="det"><th scope="row">FSERJ</th><td id="y-d-fserj"></td></tr>
+        <tr class="det"><th scope="row">FUNPDEC</th><td id="y-d-funpdec"></td></tr>
+        <tr class="sub" id="y-real-row" hidden><th scope="row">Receita realizada menos prevista, nos meses preenchidos</th><td id="y-real"></td></tr>
+        <tr class="tot"><th scope="row">R&amp;PE do Rioprevidência</th><td id="y-rio"></td></tr>
+      </tbody>
+    </table>
+    <table class="num">
+      <tbody>
+        <tr><th scope="row">Aposentadorias e pensões</th><td id="y-benef"></td></tr>
+        <tr class="sub"><th scope="row">Contribuições patronal e do servidor</th><td id="y-contrib"></td></tr>
+        <tr class="sub"><th scope="row">Encargos de antecipação de royalties</th><td id="y-enc"></td></tr>
+        <tr class="sub" id="y-pasep-row" hidden><th scope="row">PASEP</th><td id="y-pasep"></td></tr>
+        <tr class="tot"><th scope="row">Necessidade de aporte</th><td id="y-need"></td></tr>
+      </tbody>
+    </table>
+    <div class="eq-res"><span>Resultado</span><b class="num" id="y-res"></b><small>R&amp;PE do Rioprevidência menos necessidade de aporte</small></div>
+  </div>
+</section>
 <section class="notes" aria-label="Método da calculadora mensal">
   <h2>Método da calculadora mensal</h2>
   <ul>
@@ -382,6 +413,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <li>Realizado: o valor do campo Realizado substitui o previsto do mês. Na receita, o valor realizado substitui a receita calculada para o mês de caixa, pois o preço de referência da ANP não acompanha exatamente o Brent.</li>
     <li>Despesa por mês: benefícios em 13 parcelas, com a 13ª em dezembro (hipótese); contribuições conforme a estimativa mensal de receita para 2027; encargos da antecipação em 12 parcelas iguais (hipótese), na proporção do câmbio médio dos meses. Os totais do ano seguem a guia Premissas.</li>
     <li>FSERJ: calculado sobre o ano, pela regra da guia Premissas, e descontado da receita prevista de dezembro.</li>
+    <li>Conta do ano: a receita bruta e as destinações obrigatórias são somadas pela resposta a cada mês de produção, medida na mesma previsão de R&amp;PE. Com receita realizada, uma linha mostra a diferença entre o realizado e o previsto nos meses preenchidos.</li>
     <li>Brent de equilíbrio nos meses em aberto: Brent constante, nos meses de produção sem valor realizado, que zera o resultado do ano, mantidos o câmbio e a produção de cada mês.</li>
     <li>Produção: variação do mês aplicada por igual a petróleo e gás, sobre a previsão do modelo.</li>
     <li>Cenário PLOA: o previsto usa a trajetória mensal de Brent e câmbio e a receita mensal oficiais, extraídas da legislação orçamentária de 2027. Valores alterados ou realizados deslocam essa receita pelas respostas do modelo.</li>
@@ -498,94 +530,25 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
 .art .at tfoot td{font-weight:600;border-top:2px solid var(--ink);border-bottom:0}
 .art ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
 .art .cit{font-size:14.5px}
+.art-bar .presets{container-type:inline-size;max-width:640px}
+.art-bar .pre-txt{min-height:0;margin-top:8px}
+.art .at tr.on td{background:color-mix(in srgb,var(--brand-2) 18%,var(--surface));font-weight:600}
 @media (max-width:560px){.art{padding:22px 14px 28px}.art h2.art-t{font-size:23px}.art-in{font-size:15px}}
 </style>
 <div class="view" id="v-metodologia" role="tabpanel" aria-labelledby="tab-metodologia" hidden>
-<article class="card art" aria-label="Metodologia da calculadora"><div class="art-in">
-  <p class="kick">Metodologia</p>
-  <h2 class="art-t">Fronteira de Equilíbrio Previdenciário: o Brent de equilíbrio do Rioprevidência em 2027</h2>
-  <p class="by">Rodrigo Martins e Sarah Toledo · versão 1.0.0 · dezembro de 2026</p>
-  <div class="abs"><p><b>Resumo.</b> A previdência dos servidores do Estado do Rio de Janeiro é financiada, em grande parte, pela receita de royalties e participação especial (R&amp;PE) destinada ao Rioprevidência, que depende do preço do petróleo, do câmbio e da produção. Este texto descreve o método da calculadora: a necessidade de aporte da previdência, a resposta da receita ao Brent, ao câmbio e à produção, as destinações obrigatórias, e as fórmulas do Brent, do câmbio e da produção de equilíbrio. O conjunto de pares de Brent e câmbio em que receita e necessidade se igualam é a Fronteira de Equilíbrio Previdenciário. Com as premissas de 2027, o Brent de equilíbrio é 388,55 dividido pelo câmbio, mais 2,34, em US$ por barril: US$ 72,52 ao câmbio de R$ 5,54.</p>
-  <p><b>Palavras-chave:</b> previdência estadual; royalties; participação especial; Brent de equilíbrio; câmbio; Rioprevidência.</p></div>
-
-  <h3>1. Objeto</h3>
-  <p>A pergunta da calculadora é direta: para um Brent médio, um câmbio médio e um nível de produção, a receita de R&amp;PE destinada ao Rioprevidência cobre a necessidade de aporte da previdência estadual em 2027? A resposta é o resultado do ano, <i>S</i>, a receita menos a necessidade. Resultado positivo é excedente financeiro; negativo, insuficiência financeira, a ser coberta por outras fontes do Tesouro.</p>
-  <p>O Brent de equilíbrio é o preço que zera esse resultado, dados o câmbio e a produção. Como a receita depende do preço do barril em reais, e não do Brent ou do câmbio isoladamente, o equilíbrio não é um ponto, mas uma curva no plano Brent × câmbio: a Fronteira de Equilíbrio Previdenciário, desenhada no mapa da guia Calculadora.</p>
-  <p>Brent (<i>B</i>) e câmbio (<i>c</i>) são médias de novembro de 2026 a outubro de 2027, os meses de produção que geram a receita de caixa de 2027. O fator de produção (<i>q</i>) vale 1 na previsão; <i>q</i> = 0,90 representa produção 10% abaixo da prevista.</p>
-
-  <h3>2. Necessidade de aporte</h3>
-  <p>A necessidade de aporte soma os benefícios, desconta as contribuições e acrescenta os encargos da antecipação de royalties. Os encargos são indexados ao dólar e, por isso, variam na proporção do câmbio do cenário:</p>
-  <div class="eq"><span><i>N</i>(<i>c</i>) = <i>N</i><sub>0</sub> + <i>E</i> · <i>c</i> / <i>c</i><sub>E</sub></span><span class="n">(1)</span></div>
-  <p class="cap">Tabela 1. Componentes da necessidade de aporte em 2027, em R$ milhões</p><div class="at-box"><table class="at"><thead><tr><th>Componente</th><th>Valor</th></tr></thead><tbody><tr><td>Aposentadorias</td><td>24.599,5</td></tr><tr><td>Pensionistas</td><td>7.868,6</td></tr><tr><td>Contribuição patronal</td><td>−4.415,8</td></tr><tr><td>Contribuição do servidor</td><td>−5.281,5</td></tr><tr><td><i>N</i><sub>0</sub>, benefícios menos contribuições</td><td>22.770,7</td></tr><tr><td><i>E</i>, encargos de antecipação ao câmbio de R$ 5,20</td><td>757,5</td></tr><tr><td>PASEP</td><td>0,0</td></tr></tbody><tfoot><tr><td>Necessidade ao câmbio de R$ 5,20</td><td>23.528,2</td></tr></tfoot></table></div>
-  <p>O PASEP entra com zero na necessidade porque já está descontado na receita de R&amp;PE. Os encargos são o valor da legislação orçamentária, tomado ao câmbio de R$ 5,20 do cenário PLOA (hipótese). Todos os componentes podem ser alterados na guia Premissas.</p>
-
-  <h3>3. Receita de R&amp;PE</h3>
-  <p>A receita vem do modelo de previsão de R&amp;PE do Estado, que calcula royalties e participação especial campo a campo e mês a mês, com as alíquotas, as deduções e as destinações legais. A calculadora não refaz esse cálculo a cada cenário: usa a resposta do modelo ao Brent, ao câmbio e à produção, que é afim no preço do barril em reais e proporcional à produção. A receita líquida do Rioprevidência, antes do FSERJ, é</p>
-  <div class="eq"><span><i>L</i>(<i>B</i>, <i>c</i>, <i>q</i>) = <i>K</i><sub>0</sub> + <i>q</i> · (<i>K</i><sub>1</sub> + β · <i>B</i> · <i>c</i> / <i>c</i><sub>0</sub>)</span><span class="n">(2)</span></div>
-  <p>e a receita bruta do Estado tem a mesma forma, com coeficientes próprios:</p>
-  <div class="eq"><span><i>T</i>(<i>B</i>, <i>c</i>, <i>q</i>) = <i>T</i><sub>0</sub> + <i>q</i> · (<i>T</i><sub>1</sub> + β<sub>T</sub> · <i>B</i> · <i>c</i> / <i>c</i><sub>0</sub>)</span><span class="n">(3)</span></div>
-  <p><i>K</i><sub>0</sub> reúne as parcelas que não variam com a produção nem com o preço; <i>K</i><sub>1</sub>, as que acompanham a produção, mas não o Brent e o câmbio; β é a resposta a cada dólar de Brent, medida ao câmbio da calibração, <i>c</i><sub>0</sub>.</p>
-  <p class="cap">Tabela 2. Coeficientes da receita, em R$ milhões</p><div class="at-box"><table class="at"><thead><tr><th>Coeficiente</th><th>Rioprevidência</th><th>Receita bruta</th></tr></thead><tbody><tr><td>Parcela fixa (K<sub>0</sub>, T<sub>0</sub>)</td><td>−4.526,7</td><td>−5.062,7</td></tr><tr><td>Parcela proporcional à produção (K<sub>1</sub>, T<sub>1</sub>)</td><td>3.087,0</td><td>3.657,4</td></tr><tr><td>Resposta por US$ 1 de Brent ao câmbio de R$ 5,54 (β, β<sub>T</sub>)</td><td>345,0</td><td>409,1</td></tr></tbody></table></div>
-  <p>Os coeficientes foram obtidos pelo recálculo do modelo de previsão em cenários com Brent de US$ 50 a US$ 125, câmbio de R$ 4,40 a R$ 6,80 e produção até 30% abaixo ou acima da prevista; em todos, a fórmula reproduziu o modelo sem resíduo. A previsão usada na calibração é a última revisão da receita, o cenário Revisão, com Brent médio de US$ 88,39 e câmbio médio de R$ 5,54. Os câmbios aparecem com duas casas decimais; o da Revisão é a média mensal da previsão e entra no cálculo sem arredondamento.</p>
-  <p>No calendário de caixa, os royalties são creditados dois meses após a produção. A participação especial é trimestral, paga em fevereiro, maio, agosto e novembro, e a de fevereiro refere-se a outubro, novembro e dezembro do ano anterior.</p>
-
-  <h3>4. Destinações obrigatórias e FSERJ</h3>
-  <p>Entre a receita bruta e a receita do Rioprevidência ficam as destinações obrigatórias: PASEP, municípios, FECAM, FISED e FUNPDEC, cada uma calculada pela mesma previsão e também afim no preço do barril em reais. O FUNPDEC, de 2% do valor vinculado ao FISED, tem linha própria, e o valor do FECAM já está sem ele.</p>
-  <p>O Fundo Soberano (FSERJ) segue outra regra: recebe 30% do ganho, em relação a 2026, da receita líquida do Rioprevidência antes da securitização, isto é, a receita bruta menos as cinco destinações acima. Sem ganho, não há aporte. O aporte sai da receita do Rioprevidência:</p>
-  <div class="eq"><span><i>F</i> = 0,30 · max(0, <i>L</i> − <i>L</i><sub>2026</sub>)</span><span class="n">(4)</span></div>
-  <div class="eq"><span><i>R</i> = <i>L</i> − <i>F</i></span><span class="n">(5)</span></div>
-  <p>A base <i>L</i><sub>2026</sub> é de R$ 26.468,6 milhões, da 8ª revisão da receita daquele ano. Acima dela, o Rioprevidência fica com 70% de cada real adicional de receita líquida; abaixo, com tudo.</p>
-  <p class="cap">Tabela 3. Da receita bruta à receita do Rioprevidência no cenário Revisão, em R$ bilhões</p><div class="at-box"><table class="at"><thead><tr><th>Linha</th><th>Valor</th></tr></thead><tbody><tr><td>Receita bruta de R&amp;PE do Estado</td><td>34,76</td></tr><tr><td>PASEP</td><td>−0,35</td></tr><tr><td>Municípios</td><td>−2,45</td></tr><tr><td>FECAM</td><td>−1,60</td></tr><tr><td>FISED</td><td>−1,29</td></tr><tr><td>FUNPDEC</td><td>−0,02</td></tr><tr><td>Receita líquida, antes do FSERJ</td><td>29,05</td></tr><tr><td>FSERJ</td><td>−0,78</td></tr></tbody><tfoot><tr><td>R&amp;PE destinada ao Rioprevidência</td><td>28,28</td></tr></tfoot></table></div>
-
-  <h3>5. Resultado e pontos de equilíbrio</h3>
-  <p>O resultado do ano é a receita do Rioprevidência menos a necessidade de aporte, e a cobertura é a razão entre as duas:</p>
-  <div class="eq"><span><i>S</i> = <i>R</i> − <i>N</i></span><span class="n">(6)</span></div>
-  <p>Igualar <i>S</i> a zero e isolar cada variável dá os três pontos de equilíbrio. Na fronteira, com as premissas padrão, a receita líquida fica abaixo da base de 2026 e não há aporte ao FSERJ, de modo que <i>R</i> = <i>L</i>:</p>
-  <div class="eq"><span><i>B</i>*(<i>c</i>, <i>q</i>) = <i>c</i><sub>0</sub> · (<i>N</i><sub>0</sub> − <i>K</i><sub>0</sub> − <i>q</i> · <i>K</i><sub>1</sub>) / (<i>q</i> · β · <i>c</i>) + (<i>c</i><sub>0</sub> / <i>c</i><sub>E</sub>) · <i>E</i> / (<i>q</i> · β)</span><span class="n">(7)</span></div>
-  <div class="eq"><span><i>c</i>*(<i>B</i>, <i>q</i>) = (<i>N</i><sub>0</sub> − <i>K</i><sub>0</sub> − <i>q</i> · <i>K</i><sub>1</sub>) / (<i>q</i> · β · <i>B</i> / <i>c</i><sub>0</sub> − <i>E</i> / <i>c</i><sub>E</sub>)</span><span class="n">(8)</span></div>
-  <div class="eq"><span><i>q</i>*(<i>B</i>, <i>c</i>) = (<i>N</i>(<i>c</i>) − <i>K</i><sub>0</sub>) / (<i>K</i><sub>1</sub> + β · <i>B</i> · <i>c</i> / <i>c</i><sub>0</sub>)</span><span class="n">(9)</span></div>
-  <p>Com a produção da previsão (<i>q</i> = 1) e os valores das Tabelas 1 e 2, a equação 7 se reduz à fronteira de 2027:</p>
-  <div class="eq"><span><i>B</i>*(<i>c</i>) = 388,55 / <i>c</i> + 2,34</span><span class="n">(10)</span></div>
-  <p>O primeiro termo é a hipérbole do preço do barril em reais: quanto mais alto o câmbio, menor o Brent necessário. O segundo, de US$ 2,34, vem dos encargos de antecipação, que sobem com o dólar e por isso não se diluem com a desvalorização do real.</p>
-  <p class="cap">Tabela 4. Pontos da Fronteira de Equilíbrio Previdenciário em 2027</p><div class="at-box"><table class="at"><thead><tr><th>Câmbio (R$ por US$)</th><th>Brent de equilíbrio (US$)</th><th>Barril em reais</th></tr></thead><tbody><tr><td>4,60</td><td>86,80</td><td>399,30</td></tr><tr><td>4,85</td><td>82,45</td><td>399,88</td></tr><tr><td>5,20</td><td>77,06</td><td>400,70</td></tr><tr><td>5,54</td><td>72,52</td><td>401,49</td></tr><tr><td>5,85</td><td>68,76</td><td>402,22</td></tr><tr><td>6,20</td><td>65,01</td><td>403,04</td></tr></tbody></table></div>
-  <p>Quando o equilíbrio cai acima da base de 2026, o que ocorre com necessidade de aporte mais alta, a receita já vem reduzida pelo FSERJ, <i>R</i> = 0,70 · <i>L</i> + 0,30 · <i>L</i><sub>2026</sub>, e a calculadora resolve as três equações com essa expressão.</p>
-
-  <h3>6. Sensibilidades</h3>
-  <p>As derivadas do resultado dão o efeito de cada variável. Abaixo da base de 2026, vale a resposta integral do modelo; acima, 70% dela. O efeito do câmbio já desconta o aumento dos encargos de antecipação.</p>
-  <p class="cap">Tabela 5. Efeito sobre o resultado do ano, em R$ milhões</p><div class="at-box"><table class="at"><thead><tr><th>Variação</th><th>Em torno do PLOA, sem aporte ao FSERJ</th><th>Em torno da Revisão, com aporte ao FSERJ</th></tr></thead><tbody><tr><td>US$ 1 no Brent</td><td>324</td><td>241</td></tr><tr><td>R$ 0,10 no câmbio</td><td>494</td><td>371</td></tr><tr><td>1% na produção</td><td>295</td><td>235</td></tr></tbody></table></div>
-  <p>No cenário Revisão, a folga até o equilíbrio equivale a uma queda de 18,0% no Brent, de US$ 88,39 para US$ 72,52, ou a uma produção 16,3% abaixo da prevista.</p>
-
-  <h3>7. Cenários de referência</h3>
-  <p>A página abre no cenário Revisão. O PLOA traz as premissas do projeto de lei orçamentária, com o barril em reais 13% abaixo da Revisão; o pessimista fica cerca de 31% abaixo e o otimista, cerca de 20% acima. Em todos, a produção segue a previsão do modelo.</p>
-  <p class="cap">Tabela 6. Cenários de referência</p><div class="at-box"><table class="at"><thead><tr><th>Cenário</th><th>Brent (US$)</th><th>Câmbio (R$)</th><th>Barril em reais</th><th>Resultado (R$ bilhões)</th><th>Cobertura</th><th>Brent de equilíbrio (US$)</th></tr></thead><tbody><tr><td>Pessimista</td><td>70,00</td><td>4,85</td><td>339,50</td><td>−3,76</td><td>84,0%</td><td>82,45</td></tr><tr><td>PLOA</td><td>81,58</td><td>5,20</td><td>424,22</td><td>1,07</td><td>104,5%</td><td>78,29</td></tr><tr><td>Revisão</td><td>88,39</td><td>5,54</td><td>489,37</td><td>4,70</td><td>119,9%</td><td>72,52</td></tr><tr><td>Otimista</td><td>100,00</td><td>5,85</td><td>585,00</td><td>8,83</td><td>137,4%</td><td>68,76</td></tr></tbody></table></div>
-  <p>No cenário PLOA, a receita bruta (R$ 29,55 bilhões), as destinações obrigatórias e a receita do Rioprevidência (R$ 24,60 bilhões) são os valores oficiais extraídos da legislação orçamentária de 2027, no ano e por mês de caixa. Os pontos de equilíbrio partem desses valores, com as respostas do modelo. Nos demais cenários, a receita é calculada pelo modelo.</p>
-
-  <h3>8. Calculadora mensal</h3>
-  <p>A guia Calculadora mensal abre o ano em meses. A receita do Rioprevidência em cada mês de caixa <i>k</i> soma uma parte fixa e a resposta a cada mês de produção <i>i</i>; a necessidade do mês segue a mesma conta do ano:</p>
-  <div class="eq"><span><i>R</i><sub>k</sub> = <i>A</i><sub>k</sub> + Σ<sub>i</sub> <i>q</i><sub>i</sub> · (<i>H</i><sub>ik</sub> + <i>G</i><sub>ik</sub> · <i>B</i><sub>i</sub> · <i>c</i><sub>i</sub>)</span><span class="n">(11)</span></div>
-  <div class="eq"><span><i>N</i><sub>k</sub> = benefícios<sub>k</sub> − contribuições<sub>k</sub> + encargos<sub>k</sub></span><span class="n">(12)</span></div>
-  <div class="eq"><span><i>S</i> = Σ<sub>k</sub> (<i>R</i><sub>k</sub> − <i>N</i><sub>k</sub>)</span><span class="n">(13)</span></div>
-  <p>Os coeficientes <i>A</i>, <i>H</i> e <i>G</i> vêm do mesmo recálculo do modelo de previsão, com um mês de produção alterado de cada vez. Em trajetórias com Brent, câmbio e produção diferentes em cada mês, a soma reproduziu o modelo mês a mês sem resíduo.</p>
-  <p class="cap">Tabela 7. Mês de produção e mês de entrada no caixa</p><div class="at-box"><table class="at"><thead><tr><th>Produção</th><th>Royalties</th><th>Participação especial</th></tr></thead><tbody><tr><td>nov/26</td><td>jan/27</td><td>fev/27</td></tr><tr><td>dez/26</td><td>fev/27</td><td>fev/27</td></tr><tr><td>jan/27</td><td>mar/27</td><td>mai/27</td></tr><tr><td>fev/27</td><td>abr/27</td><td>mai/27</td></tr><tr><td>mar/27</td><td>mai/27</td><td>mai/27</td></tr><tr><td>abr/27</td><td>jun/27</td><td>ago/27</td></tr><tr><td>mai/27</td><td>jul/27</td><td>ago/27</td></tr><tr><td>jun/27</td><td>ago/27</td><td>ago/27</td></tr><tr><td>jul/27</td><td>set/27</td><td>nov/27</td></tr><tr><td>ago/27</td><td>out/27</td><td>nov/27</td></tr><tr><td>set/27</td><td>nov/27</td><td>nov/27</td></tr><tr><td>out/27</td><td>dez/27</td><td>fev/28</td></tr></tbody></table></div>
-  <p>A participação especial de outubro de 2026, paga em fevereiro de 2027, entra com o valor fixo da previsão; a de outubro de 2027 fica para fevereiro de 2028.</p>
-  <p>Cada parâmetro tem um valor previsto e um valor realizado. O previsto parte do cenário da calculadora: no perfil da Revisão, cada mês mantém a proporção da trajetória dessa previsão, e o resultado do ano coincide com o da guia Calculadora; no valor constante, todos os meses recebem as médias do cenário. O realizado, quando preenchido, substitui o previsto do mês. Na receita, o valor realizado substitui a receita calculada para o mês de caixa, pois o preço de referência da ANP não acompanha exatamente o Brent.</p>
-  <p>Na despesa, os benefícios entram em 13 parcelas, com a 13ª em dezembro, e os encargos de antecipação em 12 parcelas iguais; as duas distribuições são hipóteses. As contribuições seguem a estimativa mensal de receita para 2027. O FSERJ é calculado sobre o ano e descontado da receita prevista de dezembro. A guia mostra ainda o Brent de equilíbrio nos meses em aberto: o Brent constante, nos meses de produção sem valor realizado, que zera o resultado do ano.</p>
-
-  <h3>9. Limites</h3>
-  <ul>
-    <li>Alíquotas efetivas e deduções de participação especial ficam fixas. Para preços ou volumes muito distantes da previsão usada na calibração, a receita real se comportaria de forma menos regular.</li>
-    <li>A variação de produção é aplicada por igual a petróleo e gás, em todos os campos e meses, sobre a previsão do modelo, que já traz redutor de 3% no petróleo e de 5% no gás sobre o PAP. O efeito sobre a participação especial tende a ser maior do que o mostrado.</li>
-    <li>A guia Calculadora mantém o perfil mensal de preços da previsão usada na calibração. Um cenário com outra distribuição ao longo dos meses dá receita diferente para a mesma média.</li>
-    <li>A distribuição mensal de benefícios e encargos é hipótese, não cronograma de caixa.</li>
-    <li>A fronteira indica onde está o equilíbrio, não a probabilidade de cruzá-lo.</li>
-  </ul>
-
-  <h3>Fontes</h3>
-  <p>Previsão de R&amp;PE do Estado do Rio de Janeiro para 2027 e receitas e despesas previdenciárias de 14 de dezembro de 2026 (totais do ano e estimativa mensal das contribuições). Previsão de R&amp;PE de 2026, 8ª revisão, para a base do FSERJ. Valores oficiais do cenário PLOA extraídos da legislação orçamentária de 2027.</p>
-
-  <h3>Como citar</h3>
-  <p class="cit">MARTINS, Rodrigo; TOLEDO, Sarah. <b>Fronteira de Equilíbrio Previdenciário</b>: calculadora do Brent de equilíbrio do Rioprevidência. Versão 1.0.0. Rio de Janeiro, 2026.</p>
-</div></article>
+<section class="card art-bar" aria-label="Cenário da leitura">
+  <div class="presets">
+    <span class="cap" id="apre-cap">Cenário da leitura</span>
+    <div class="pre-row" role="group" aria-labelledby="apre-cap">
+      <button class="pre" type="button" data-k="pessimista" aria-pressed="false">Pessimista</button>
+      <button class="pre" type="button" data-k="ploa" aria-pressed="false">PLOA</button>
+      <button class="pre" type="button" data-k="base" aria-pressed="true">Revisão</button>
+      <button class="pre" type="button" data-k="otimista" aria-pressed="false">Otimista</button>
+    </div>
+    <p class="pre-txt" id="art-cen" aria-live="polite"></p>
+  </div>
+</section>
+<article class="card art" aria-label="Metodologia da calculadora"><div class="art-in" id="art"></div></article>
 </div>
 </main>
 
@@ -836,7 +799,124 @@ for (const btn of document.querySelectorAll('#v-tabela .seg button')) btn.addEve
 
 // ---------- controles do cenário ----------
 const bN = $('brent-num'), bR = $('brent-range'), cN = $('cambio-num'), cR = $('cambio-range'), qN = $('prod-num'), qR = $('prod-range');
-function refresh() { renderNumbers(); drawMap(); drawTable(); renderMensal(); }
+// Guia Metodologia: o artigo é montado a partir do cenário, da produção e das premissas escolhidos.
+function renderArtigo() {
+  if (state.view !== 'metodologia') return;
+  const {b, c, q} = state, p = state.prem, r = R(b, c), on = presetOn(), nome = on ? on.nome : 'escolhido';
+  const fd = d => nf(d, d), br = (v, d = 2) => neg(v, fd(d)), mi = (v, d = 1) => br(v / 1e6, d), bil = v => br(v / 1e9, 2), pc = (v, d = 1) => br(v * 100, d) + '%';
+  const V = s => `<i>${s}</i>`, sub = s => `<sub>${s}</sub>`;
+  const eq = (n, h) => `<div class="eq"><span>${h}</span><span class="n">(${n})</span></div>`;
+  const tab = (cap, head, rows, foot, on) => `<p class="cap">${cap}</p><div class="at-box"><table class="at"><thead><tr>${head.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${
+    rows.map((x, i) => `<tr${on === i ? ' class="on"' : ''}>${x.map(y => `<td>${y}</td>`).join('')}</tr>`).join('')}</tbody>${foot ? `<tfoot><tr>${foot.map(y => `<td>${y}</td>`).join('')}</tr></tfoot>` : ''}</table></div>`;
+  const prodTxt = x => Math.abs(x - 1) < 1e-9 ? 'a produção da previsão' : `produção ${br(Math.abs(x - 1) * 100, 0)}% ${x < 1 ? 'abaixo' : 'acima'} da prevista`;
+  const N0 = n0(p), E = p.enc, cE = p.cenc, alt = altered(), loa = !!r.loa;
+  // fronteira pelo modelo, no ramo em que cai o equilíbrio ao câmbio do cenário
+  const [r0, r1] = ramos(0), coef = R_ => ({A: M.C0 * (N0 - R_.K0 - q * R_.K1) / (q * R_.BETA), Bc: (M.C0 / cE) * E / (q * R_.BETA)});
+  const bm = calc(b, c, q, p), comFs = fsBase(bm.brentEq * c / M.C0, q) > FS.base26, F = coef(comFs ? r1 : r0);
+  const f = r.dest.fserj > 0 ? 1 - FS.aliq : 1, px = b * c / M.C0;
+  const sB = f * q * M.BETA * c / M.C0, sC = (f * q * M.BETA * b / M.C0 - E / cE) * .1, sQ = f * (M.K1 + M.BETA * px) / 100;
+  const cens = PRESETS.map(s => { let x = calc(s.b, s.c, q, p); if (ehLoa(s.b, s.c, q)) x = comLoa(x, s.b, s.c, q, p); return {s, x}; });
+  if (!on) cens.push({s: {nome: 'Cenário escolhido', b, c}, x: r});
+  const pxR = M.B0 * M.C0, cs = [4.6, 4.85, 5.2, 5.85, 6.2].filter(x => Math.abs(x - c) > .005).concat(c).sort((x, y) => x - y);
+  const ok = r.res >= 0, dB = r.brentEq / b - 1;
+  const dest = [['PASEP', 'pasep'], ['Municípios', 'mun'], ['FECAM', 'fecam'], ['FISED', 'fised'], ['FUNPDEC', 'funpdec']];
+  const cen = `${on ? 'cenário ' + on.nome : 'cenário escolhido'}: Brent de US$ ${br(b)}, câmbio de R$ ${br(c)} e ${prodTxt(q)}${alt ? ', com as premissas alteradas na guia Premissas' : ''}`;
+  $('art-cen').innerHTML = `Leitura no ${cen}. Os números do texto e das tabelas acompanham o cenário, a produção e as premissas escolhidos.`;
+  $('art').innerHTML = `
+  <p class="kick">Metodologia</p>
+  <h2 class="art-t">Fronteira de Equilíbrio Previdenciário: o Brent de equilíbrio do Rioprevidência em 2027</h2>
+  <p class="by">Rodrigo Martins e Sarah Toledo · versão 1.0.0 · dezembro de 2026</p>
+  <div class="abs"><p><b>Resumo.</b> A previdência dos servidores do Estado do Rio de Janeiro é financiada, em grande parte, pela receita de royalties e participação especial (R&amp;PE) destinada ao Rioprevidência, que depende do preço do petróleo, do câmbio e da produção. Este texto descreve o método da calculadora: a necessidade de aporte da previdência, a resposta da receita ao Brent, ao câmbio e à produção, as destinações obrigatórias, e as fórmulas do Brent, do câmbio e da produção de equilíbrio. O conjunto de pares de Brent e câmbio em que receita e necessidade se igualam é a Fronteira de Equilíbrio Previdenciário. No ${cen}, o resultado de 2027 é ${ok ? 'um excedente' : 'uma insuficiência'} de R$ ${bil(Math.abs(r.res))} bilhões, e o Brent de equilíbrio é de US$ ${br(r.brentEq)} ao câmbio de R$ ${br(c)}${loa ? '' : `; pela fronteira, ${br(F.A)} dividido pelo câmbio, mais ${br(F.Bc)}, em US$ por barril`}.</p>
+  <p><b>Palavras-chave:</b> previdência estadual; royalties; participação especial; Brent de equilíbrio; câmbio; Rioprevidência.</p></div>
+
+  <h3>1. Objeto</h3>
+  <p>A pergunta da calculadora é direta: para um Brent médio, um câmbio médio e um nível de produção, a receita de R&amp;PE destinada ao Rioprevidência cobre a necessidade de aporte da previdência estadual em 2027? A resposta é o resultado do ano, ${V('S')}, a receita menos a necessidade. Resultado positivo é excedente financeiro; negativo, insuficiência financeira, a ser coberta por outras fontes do Tesouro.</p>
+  <p>O Brent de equilíbrio é o preço que zera esse resultado, dados o câmbio e a produção. Como a receita depende do preço do barril em reais, e não do Brent ou do câmbio isoladamente, o equilíbrio não é um ponto, mas uma curva no plano Brent × câmbio: a Fronteira de Equilíbrio Previdenciário, desenhada no mapa da guia Calculadora.</p>
+  <p>Brent (${V('B')}) e câmbio (${V('c')}) são médias de novembro de 2026 a outubro de 2027, os meses de produção que geram a receita de caixa de 2027. O fator de produção (${V('q')}) vale 1 na previsão; no cenário desta leitura, ${V('q')} = ${br(q)}.</p>
+
+  <h3>2. Necessidade de aporte</h3>
+  <p>A necessidade de aporte soma os benefícios, desconta as contribuições e acrescenta os encargos da antecipação de royalties. Os encargos são indexados ao dólar e, por isso, variam na proporção do câmbio do cenário:</p>
+  ${eq(1, `${V('N')}(${V('c')}) = ${V('N')}${sub(0)} + ${V('E')} · ${V('c')} / ${V('c')}${sub('E')}`)}
+  ${tab(`Tabela 1. Componentes da necessidade de aporte em 2027, em R$ milhões${alt ? ', com as premissas alteradas' : ''}`, ['Componente', 'Valor'], [
+    ['Aposentadorias', mi(p.apos)], ['Pensionistas', mi(p.pens)], ['Contribuição patronal', mi(-p.patronal)], ['Contribuição do servidor', mi(-p.servidor)], ['PASEP', mi(p.pasep)],
+    [`${V('N')}${sub(0)}, benefícios menos contribuições, mais PASEP`, mi(N0)], [`${V('E')}, encargos de antecipação ao câmbio de R$ ${br(cE)}`, mi(E)], [`Encargos ao câmbio do cenário, R$ ${br(c)}`, mi(r.enc)]],
+    [`Necessidade ao câmbio do cenário`, mi(r.need)])}
+  <p>${p.pasep > 0 ? `O PASEP entra com R$ ${mi(p.pasep)} milhões, conforme a guia Premissas.` : 'O PASEP entra com zero na necessidade porque já está descontado na receita de R&amp;PE.'} Os encargos padrão são o valor da legislação orçamentária, tomado ao câmbio de R$ 5,20 do cenário PLOA (hipótese). Todos os componentes podem ser alterados na guia Premissas.</p>
+
+  <h3>3. Receita de R&amp;PE</h3>
+  <p>A receita vem do modelo de previsão de R&amp;PE do Estado, que calcula royalties e participação especial campo a campo e mês a mês, com as alíquotas, as deduções e as destinações legais. A calculadora não refaz esse cálculo a cada cenário: usa a resposta do modelo ao Brent, ao câmbio e à produção, que é afim no preço do barril em reais e proporcional à produção. A receita líquida do Rioprevidência, antes do FSERJ, é</p>
+  ${eq(2, `${V('L')}(${V('B')}, ${V('c')}, ${V('q')}) = ${V('K')}${sub(0)} + ${V('q')} · (${V('K')}${sub(1)} + β · ${V('B')} · ${V('c')} / ${V('c')}${sub(0)})`)}
+  <p>e a receita bruta do Estado tem a mesma forma, com coeficientes próprios:</p>
+  ${eq(3, `${V('T')}(${V('B')}, ${V('c')}, ${V('q')}) = ${V('T')}${sub(0)} + ${V('q')} · (${V('T')}${sub(1)} + β${sub('T')} · ${V('B')} · ${V('c')} / ${V('c')}${sub(0)})`)}
+  <p>${V('K')}${sub(0)} reúne as parcelas que não variam com a produção nem com o preço; ${V('K')}${sub(1)}, as que acompanham a produção, mas não o Brent e o câmbio; β é a resposta a cada dólar de Brent, medida ao câmbio da calibração, ${V('c')}${sub(0)}.</p>
+  ${tab('Tabela 2. Coeficientes da receita, em R$ milhões', ['Coeficiente', 'Rioprevidência', 'Receita bruta'], [
+    [`Parcela fixa (K${sub(0)}, T${sub(0)})`, mi(M.K0), mi(M.T0)], [`Parcela proporcional à produção (K${sub(1)}, T${sub(1)})`, mi(M.K1), mi(M.T1)], [`Resposta por US$ 1 de Brent ao câmbio de R$ ${br(M.C0)} (β, β${sub('T')})`, mi(M.BETA), mi(M.BETA_T)]])}
+  <p>Os coeficientes foram obtidos pelo recálculo do modelo de previsão em cenários com Brent de US$ 50 a US$ 125, câmbio de R$ 4,40 a R$ 6,80 e produção até 30% abaixo ou acima da prevista; em todos, a fórmula reproduziu o modelo sem resíduo. A previsão usada na calibração é a última revisão da receita, o cenário Revisão, com Brent médio de US$ ${br(M.B0)} e câmbio médio de R$ ${br(M.C0)}. Os câmbios aparecem com duas casas decimais; o da Revisão é a média mensal da previsão e entra no cálculo sem arredondamento.</p>
+  <p>No calendário de caixa, os royalties são creditados dois meses após a produção. A participação especial é trimestral, paga em fevereiro, maio, agosto e novembro, e a de fevereiro refere-se a outubro, novembro e dezembro do ano anterior.</p>
+
+  <h3>4. Destinações obrigatórias e FSERJ</h3>
+  <p>Entre a receita bruta e a receita do Rioprevidência ficam as destinações obrigatórias: PASEP, municípios, FECAM, FISED e FUNPDEC, cada uma calculada pela mesma previsão e também afim no preço do barril em reais. O FUNPDEC, de 2% do valor vinculado ao FISED, tem linha própria, e o valor do FECAM já está sem ele.</p>
+  <p>O Fundo Soberano (FSERJ) segue outra regra: recebe 30% do ganho, em relação a 2026, da receita líquida do Rioprevidência antes da securitização, isto é, a receita bruta menos as cinco destinações acima. Sem ganho, não há aporte. O aporte sai da receita do Rioprevidência:</p>
+  ${eq(4, `${V('F')} = 0,30 · max(0, ${V('L')} − ${V('L')}${sub(2026)})`)}
+  ${eq(5, `${V('R')} = ${V('L')} − ${V('F')}`)}
+  <p>A base ${V('L')}${sub(2026)} é de R$ ${mi(FS.base26)} milhões, da 8ª revisão da receita daquele ano. Acima dela, o Rioprevidência fica com 70% de cada real adicional de receita líquida; abaixo, com tudo. No cenário desta leitura, a receita líquida é de R$ ${bil(r.rio + r.dest.fserj)} bilhões, ${r.dest.fserj > 0 ? `acima da base, e o FSERJ recebe R$ ${mi(r.dest.fserj, 0)} milhões` : 'abaixo da base, e não há aporte ao FSERJ'}.</p>
+  ${tab(`Tabela 3. Da receita bruta à receita do Rioprevidência no ${on ? 'cenário ' + on.nome : 'cenário escolhido'}, em R$ bilhões${loa ? ' (valores oficiais extraídos da legislação orçamentária de 2027)' : ''}`, ['Linha', 'Valor'],
+    [['Receita bruta de R&amp;PE do Estado', bil(r.bruta)], ...dest.map(([n, k]) => [n, bil(-r.dest[k])]), ['Receita líquida, antes do FSERJ', bil(r.rio + r.dest.fserj)], ['FSERJ', bil(-r.dest.fserj)]],
+    ['R&amp;PE destinada ao Rioprevidência', bil(r.rio)])}
+
+  <h3>5. Resultado e pontos de equilíbrio</h3>
+  <p>O resultado do ano é a receita do Rioprevidência menos a necessidade de aporte, e a cobertura é a razão entre as duas:</p>
+  ${eq(6, `${V('S')} = ${V('R')} − ${V('N')}`)}
+  <p>Igualar ${V('S')} a zero e isolar cada variável dá os três pontos de equilíbrio. Sem aporte ao FSERJ, ${V('R')} = ${V('L')}, e:</p>
+  ${eq(7, `${V('B')}*(${V('c')}, ${V('q')}) = ${V('c')}${sub(0)} · (${V('N')}${sub(0)} − ${V('K')}${sub(0)} − ${V('q')} · ${V('K')}${sub(1)}) / (${V('q')} · β · ${V('c')}) + (${V('c')}${sub(0)} / ${V('c')}${sub('E')}) · ${V('E')} / (${V('q')} · β)`)}
+  ${eq(8, `${V('c')}*(${V('B')}, ${V('q')}) = (${V('N')}${sub(0)} − ${V('K')}${sub(0)} − ${V('q')} · ${V('K')}${sub(1)}) / (${V('q')} · β · ${V('B')} / ${V('c')}${sub(0)} − ${V('E')} / ${V('c')}${sub('E')})`)}
+  ${eq(9, `${V('q')}*(${V('B')}, ${V('c')}) = (${V('N')}(${V('c')}) − ${V('K')}${sub(0)}) / (${V('K')}${sub(1)} + β · ${V('B')} · ${V('c')} / ${V('c')}${sub(0)})`)}
+  <p>Com aporte, a receita já vem reduzida pelo FSERJ, ${V('R')} = 0,70 · ${V('L')} + 0,30 · ${V('L')}${sub(2026)}, e as mesmas equações valem com ${V('K')}${sub(0)}, ${V('K')}${sub(1)} e β multiplicados por 0,70 e ${V('K')}${sub(0)} acrescido de 0,30 · ${V('L')}${sub(2026)}. Com ${prodTxt(q)} (${V('q')} = ${br(q)}) e as premissas da Tabela 1, o equilíbrio ao câmbio do cenário cai ${comFs ? 'acima' : 'abaixo'} da base de 2026, ${comFs ? 'com' : 'sem'} aporte ao FSERJ, e a equação 7 se reduz a:</p>
+  ${eq(10, `${V('B')}*(${V('c')}) = ${br(F.A)} / ${V('c')} + ${br(F.Bc)}`)}
+  <p>O primeiro termo é a hipérbole do preço do barril em reais: quanto mais alto o câmbio, menor o Brent necessário. O segundo, de US$ ${br(F.Bc)}, vem dos encargos de antecipação, que sobem com o dólar e por isso não se diluem com a desvalorização do real.${loa ? ` No cenário PLOA, que parte da receita oficial, o Brent de equilíbrio ao câmbio de R$ ${br(c)} é de US$ ${br(r.brentEq)}; pela fronteira do modelo, de US$ ${br(bm.brentEq)}.` : ''}</p>
+  ${tab(`Tabela 4. Pontos da Fronteira de Equilíbrio Previdenciário em 2027, com ${prodTxt(q)}`, ['Câmbio (R$ por US$)', 'Brent de equilíbrio (US$)', 'Barril em reais'],
+    cs.map(x => { const e = calc(b, x, q, p).brentEq; return [br(x), br(e), br(e * x)]; }), null, cs.indexOf(c))}
+
+  <h3>6. Sensibilidades</h3>
+  <p>As derivadas do resultado dão o efeito de cada variável. Sem aporte ao FSERJ, vale a resposta integral do modelo; com aporte, 70% dela. O efeito do câmbio já desconta o aumento dos encargos de antecipação. No cenário desta leitura, ${f < 1 ? 'há' : 'não há'} aporte ao FSERJ.</p>
+  ${tab(`Tabela 5. Efeito sobre o resultado do ano no ${on ? 'cenário ' + on.nome : 'cenário escolhido'}, em R$ milhões`, ['Variação', 'Efeito'], [['US$ 1 no Brent', mi(sB, 0)], ['R$ 0,10 no câmbio', mi(sC, 0)], ['1% na produção', mi(sQ, 0)]])}
+  <p>${ok ? `A folga até o equilíbrio equivale a uma queda de ${pc(-dB)} no Brent, de US$ ${br(b)} para US$ ${br(r.brentEq)}, ou a uma produção ${pc(1 - r.prodEq)} abaixo da prevista.`
+         : `Para zerar a insuficiência, seria preciso uma alta de ${pc(dB)} no Brent, de US$ ${br(b)} para US$ ${br(r.brentEq)}, ou uma produção ${pc(r.prodEq - 1)} acima da prevista.`}</p>
+
+  <h3>7. Cenários de referência</h3>
+  <p>A página abre no cenário Revisão. O PLOA traz as premissas do projeto de lei orçamentária, com o barril em reais ${pc(1 - LOA.b * LOA.c / pxR, 0)} abaixo da Revisão; o pessimista fica cerca de ${pc(1 - 70 * 4.85 / pxR, 0)} abaixo e o otimista, cerca de ${pc(100 * 5.85 / pxR - 1, 0)} acima. Na tabela, todos usam ${prodTxt(q)} e as premissas da Tabela 1${on ? '' : ', e a última linha é o cenário escolhido'}.</p>
+  ${tab('Tabela 6. Cenários de referência', ['Cenário', 'Brent (US$)', 'Câmbio (R$)', 'Barril em reais', 'Resultado (R$ bilhões)', 'Cobertura', 'Brent de equilíbrio (US$)'],
+    cens.map(({s, x}) => [s.nome, br(s.b), br(s.c), br(s.b * s.c), bil(x.res), pc(x.cob), br(x.brentEq)]), null, on ? PRESETS.indexOf(on) : cens.length - 1)}
+  <p>${Math.abs(q - 1) < 1e-9 ? `No cenário PLOA, a receita bruta (R$ ${bil(LOA.bruta)} bilhões), as destinações obrigatórias e a receita do Rioprevidência (R$ ${bil(LOA.rio)} bilhões) são os valores oficiais extraídos da legislação orçamentária de 2027, no ano e por mês de caixa. Os pontos de equilíbrio partem desses valores, com as respostas do modelo.` : 'Com a produção alterada, o cenário PLOA também é calculado pelo modelo; os valores oficiais extraídos da legislação orçamentária de 2027 valem para a produção da previsão.'} Nos demais cenários, a receita é calculada pelo modelo.</p>
+
+  <h3>8. Calculadora mensal</h3>
+  <p>A guia Calculadora mensal abre o ano em meses. A receita do Rioprevidência em cada mês de caixa ${V('k')} soma uma parte fixa e a resposta a cada mês de produção ${V('i')}; a necessidade do mês segue a mesma conta do ano:</p>
+  ${eq(11, `${V('R')}${sub('k')} = ${V('A')}${sub('k')} + Σ${sub('i')} ${V('q')}${sub('i')} · (${V('H')}${sub('ik')} + ${V('G')}${sub('ik')} · ${V('B')}${sub('i')} · ${V('c')}${sub('i')})`)}
+  ${eq(12, `${V('N')}${sub('k')} = benefícios${sub('k')} − contribuições${sub('k')} + encargos${sub('k')}`)}
+  ${eq(13, `${V('S')} = Σ${sub('k')} (${V('R')}${sub('k')} − ${V('N')}${sub('k')})`)}
+  <p>Os coeficientes ${V('A')}, ${V('H')} e ${V('G')} vêm do mesmo recálculo do modelo de previsão, com um mês de produção alterado de cada vez. Em trajetórias com Brent, câmbio e produção diferentes em cada mês, a soma reproduziu o modelo mês a mês sem resíduo.</p>
+  ${tab('Tabela 7. Mês de produção e mês de entrada no caixa', ['Produção', 'Royalties', 'Participação especial'],
+    MM.prod.map((m, i) => [m, MM.cx[i] + '/27', ['fev/27', 'fev/27', 'mai/27', 'mai/27', 'mai/27', 'ago/27', 'ago/27', 'ago/27', 'nov/27', 'nov/27', 'nov/27', 'fev/28'][i]]))}
+  <p>A participação especial de outubro de 2026, paga em fevereiro de 2027, entra com o valor fixo da previsão; a de outubro de 2027 fica para fevereiro de 2028.</p>
+  <p>Cada parâmetro tem um valor previsto e um valor realizado. O previsto parte do cenário da calculadora: no perfil da Revisão, cada mês mantém a proporção da trajetória dessa previsão, e o resultado do ano coincide com o da guia Calculadora; no valor constante, todos os meses recebem as médias do cenário. O realizado, quando preenchido, substitui o previsto do mês. Na receita, o valor realizado substitui a receita calculada para o mês de caixa, pois o preço de referência da ANP não acompanha exatamente o Brent.</p>
+  <p>Na despesa, os benefícios entram em 13 parcelas, com a 13ª em dezembro, e os encargos de antecipação em 12 parcelas iguais; as duas distribuições são hipóteses. As contribuições seguem a estimativa mensal de receita para 2027. O FSERJ é calculado sobre o ano e descontado da receita prevista de dezembro. A guia mostra ainda o Brent de equilíbrio nos meses em aberto: o Brent constante, nos meses de produção sem valor realizado, que zera o resultado do ano. No fim da guia, a conta do ano refaz com os valores mensais o caminho da receita bruta ao resultado: a receita bruta e cada destinação obrigatória respondem a cada mês de produção pela mesma forma da equação 11, com coeficientes medidos no mesmo recálculo.</p>
+
+  <h3>9. Limites</h3>
+  <ul>
+    <li>Alíquotas efetivas e deduções de participação especial ficam fixas. Para preços ou volumes muito distantes da previsão usada na calibração, a receita real se comportaria de forma menos regular.</li>
+    <li>A variação de produção é aplicada por igual a petróleo e gás, em todos os campos e meses, sobre a previsão do modelo, que já traz redutor de 3% no petróleo e de 5% no gás sobre o PAP. O efeito sobre a participação especial tende a ser maior do que o mostrado.</li>
+    <li>A guia Calculadora mantém o perfil mensal de preços da previsão usada na calibração. Um cenário com outra distribuição ao longo dos meses dá receita diferente para a mesma média.</li>
+    <li>A distribuição mensal de benefícios e encargos é hipótese, não cronograma de caixa.</li>
+    <li>A fronteira indica onde está o equilíbrio, não a probabilidade de cruzá-lo.</li>
+  </ul>
+
+  <h3>Fontes</h3>
+  <p>Previsão de R&amp;PE do Estado do Rio de Janeiro para 2027 e receitas e despesas previdenciárias de 14 de dezembro de 2026 (totais do ano e estimativa mensal das contribuições). Previsão de R&amp;PE de 2026, 8ª revisão, para a base do FSERJ. Valores oficiais do cenário PLOA extraídos da legislação orçamentária de 2027.</p>
+
+  <h3>Como citar</h3>
+  <p class="cit">MARTINS, Rodrigo; TOLEDO, Sarah. <b>Fronteira de Equilíbrio Previdenciário</b>: calculadora do Brent de equilíbrio do Rioprevidência. Versão 1.0.0. Rio de Janeiro, 2026.</p>`;
+}
+function refresh() { renderNumbers(); drawMap(); drawTable(); renderMensal(); renderArtigo(); }
 const snap = (v, ref) => Math.abs(v - ref) < .005 ? ref : v;   // valores com duas casas na tela: 88,39 e 5,54 são as médias mensais da Revisão, usadas sem arredondar
 function set(ch, from) {
   if (ch.b != null) state.b = snap(clamp(ch.b, XB[0], XB[1]), M.B0);
@@ -894,6 +974,15 @@ const CONM = [757631774, 757631774, 757631774, 757631774, 757631775, 757631775, 
 const CONT = CONM.reduce((a, v) => a + v, 0);
 const WBEN = k => (k === 11 ? 2 : 1) / 13;                     // benefícios em 13 parcelas, com a 13ª em dezembro
 const LOA_ADJ = (() => { const m = mesRec(LOA.bm, LOA.bm.map(() => LOA.c), LOA.bm.map(() => 1)); return LOA.rioM.map((v, k) => v - m[k]); })();   // receita oficial do PLOA menos a do modelo na mesma trajetória, por mês de caixa
+// Receita bruta e destinações no ano, pela resposta a cada mês de produção: a parte fixa, g R$ por real de preço do barril, h R$ que só acompanham a produção. FECAM já sem o FUNPDEC.
+const MD = {bruta: {a: -5062744919.442123, g: [6683862.493497325, 6757092.888984135, 6510353.596419987, 5650916.907439498, 6561480.6112243375, 6249014.399392037, 6591221.553550714, 6313619.398119562, 6313801.605012651, 6318766.243967785, 6174848.601788052, 3326268.3130588536], h: [334503711.4246206, 334989840.6188812, 327575810.2551675, 279977372.48364115, 326303451.28994894, 308644979.8287811, 323188316.99985886, 313968009.64758635, 311294458.8857503, 316273815.1177888, 310245116.1551089, 170460503.6253481]},
+            pasep: {a: -50627449.19441962, g: [66852.09297439693, 67584.63684770146, 65117.53886327812, 56521.59494358462, 65628.46511752649, 62503.72875685556, 65926.47489443759, 63149.777143595435, 63151.82355118123, 63201.43424366821, 61762.23650991158, 33277.13569575717], h: [3345744.823895596, 3350606.778205186, 3276481.627564393, 2800414.9548772834, 3263744.1014530733, 3087145.697507497, 3232604.471351769, 3140377.05392256, 3113652.9463097155, 3163453.080668688, 3103158.689295754, 1705350.642345503]},
+            mun: {a: -8.58306884765625e-06, g: [373730.11442790413, 379424.22013859235, 386207.4570719453, 342163.11571557674, 379237.4780379544, 376540.5705570514, 396557.0690106524, 376180.1755838828, 383620.5316032756, 382549.7395197608, 380885.79926545406, 399516.4630323879], h: [18758902.87160009, 18685419.57039523, 19004393.954573184, 16754233.681696594, 18650136.06936717, 18260046.46781826, 18975100.881955117, 18320953.500077963, 18585669.697357178, 18757523.090487868, 18557868.462343067, 19512408.55880785]},
+            fecam: {a: -249885689.93559948, g: [311668.27728814026, 315008.61848117935, 302500.65393348486, 262229.44042367354, 305361.46480964957, 290070.9983266941, 305983.8483968632, 293277.6843713355, 292922.4437209653, 293219.80757687235, 286198.6274931366, 144690.5597958288], h: [15596135.956845183, 15623947.06544629, 15242552.888806103, 13002920.877886383, 15196998.659946788, 14344452.21316269, 15027389.826932691, 14604181.7037669, 14459362.039420078, 14696760.84596809, 14408929.840199856, 7462989.382056592]},
+            fised: {a: -232254006.56534266, g: [260684.929444216, 263084.7418746991, 250828.46979915927, 216817.09594860591, 254225.54210163237, 240180.06641191148, 253506.7352421113, 243163.32770922402, 242347.28738206517, 242700.75171122985, 236224.7060913563, 103232.60834294547], h: [12973590.974469066, 12988349.783417612, 12601409.843160287, 10698165.674898535, 12589130.78471312, 11826585.706897736, 12406256.07505916, 12065577.678171098, 11906479.19010377, 12112874.952568188, 11861419.581553966, 5325757.80237449]},
+            funpdec: {a: -3251556.091914747, g: [3649.5890122189853, 3683.1863862457685, 3511.5985771882, 3035.439343280419, 3559.157589422824, 3362.520929766784, 3549.0942933895403, 3404.286587929116, 3392.862023348903, 3397.8105239572174, 3307.145885278962, 1445.2565168012447], h: [181630.27364258072, 181836.89696785645, 176419.7378042657, 149774.3194485926, 176247.83098600502, 165572.19989654399, 173687.58505082945, 168918.08749438706, 166690.70866145752, 169580.24933595234, 166059.87414176925, 74560.60923323967]}};
+const mesDest = (b, c, q) => Object.fromEntries(Object.entries(MD).map(([k, {a, g, h}]) => [k, g.reduce((s, gi, i) => s + q[i] * (h[i] + gi * b[i] * c[i]), a)]));
+const LOA_ADJD = (() => { const m = mesDest(LOA.bm, LOA.bm.map(() => LOA.c), LOA.bm.map(() => 1)); return Object.fromEntries(Object.keys(MD).map(k => [k, (k === 'bruta' ? LOA.bruta : LOA.dest[k]) - m[k]])); })();   // valores oficiais do PLOA menos os do modelo na mesma trajetória
 /*mensal-end*/
 const KEYM = 'rioprev-mensal-v1', IDX = [...Array(12).keys()], sum = a => a.reduce((x, v) => x + v, 0);
 const blank = () => ({b: {}, c: {}, q: {}, rec: {}, ben: {}, con: {}, enc: {}});
@@ -931,7 +1020,10 @@ function mensal() {
   // com necessidade acima da base de 2026, o equilíbrio cai na faixa em que o FSERJ recebe, e a receita precisa cobrir também o aporte
   const nec = tot('need'), alvo = nec > FS.base26 && rows[11].recR == null ? (nec - FS.aliq * FS.base26) / (1 - FS.aliq) : nec;
   const beq = aberto.length && der > 1 ? (alvo - nec - fixo) / der : NaN;
-  return {loa, def, P, rows, rec: tot('rec'), need: tot('need'), res: acc, ben: tot('ben'), con: tot('con'), enc: tot('enc'), calc: tot('calc'),
+  // conta do ano: receita bruta e destinações pelos meses de produção; no PLOA, valores oficiais deslocados pelas respostas do modelo
+  const md = mesDest(P.b, P.c, P.q), conta = Object.fromEntries(Object.keys(MD).map(k => [k, md[k] + (loa ? LOA_ADJD[k] : 0)])); conta.fserj = fserj;
+  conta.dif = sum(rows.map(r => r.recR != null ? r.recR - r.calc : 0));
+  return {conta, loa, def, P, rows, rec: tot('rec'), need: tot('need'), res: acc, ben: tot('ben'), con: tot('con'), enc: tot('enc'), calc: tot('calc'),
           nRec: rows.filter(r => r.recR != null).length, recReal: sum(rows.map(r => r.recR ?? 0)), aberto, beq, fserj};
 }
 
@@ -1040,6 +1132,12 @@ function renderMensal() {
   for (const key of ['ben', 'con', 'enc']) { const rv = IDX.map(k => realv(key, k)).filter(x => x != null);
     $('mc-t-' + key + 'P').textContent = mi0(sum(IDX.map(k => ms.prev[key][k] ?? mr.def[key][k]))); $('mc-t-' + key + 'R').textContent = rv.length ? mi0(sum(rv)) : '—'; }
   const tt = $('mc-t-res'); $('mc-t-need').textContent = mi0(mr.need); tt.textContent = mi0(mr.res); tt.className = mr.res < 0 ? 'neg' : 'pos';
+  { const c = mr.conta, p = state.prem, ks = ['pasep', 'mun', 'fecam', 'fised', 'fserj', 'funpdec'];
+    $('y-loa').hidden = !mr.loa; $('y-bruta').textContent = bi(c.bruta); $('y-vinc').textContent = neg(-sum(ks.map(k => c[k])) / 1e9, f2);
+    for (const k of ks) $('y-d-' + k).textContent = neg(-c[k] / 1e9, f2);
+    $('y-real-row').hidden = !mr.nRec; $('y-real').textContent = sgn(c.dif / 1e9, f2); $('y-rio').textContent = bi(mr.rec);
+    $('y-benef').textContent = bi(mr.ben); $('y-contrib').textContent = '−' + bi(mr.con); $('y-enc').textContent = '+' + bi(mr.enc);
+    $('y-pasep-row').hidden = !(p.pasep > 0); $('y-pasep').textContent = '+' + bi(p.pasep); $('y-need').textContent = bi(mr.need); $('y-res').textContent = sgn(mr.res / 1e9, f2); }
   $('m-fserj').textContent = mr.rows[11].recR != null ? 'Dezembro com receita realizada: o FSERJ já está no valor informado.' : mr.fserj > 0 ? `FSERJ previsto no ano: R$ ${mi0(mr.fserj)} milhões, descontados da receita prevista de dezembro.` : 'FSERJ previsto no ano: sem aporte, porque a receita líquida do Rioprevidência não supera a de 2026.';
   drawMensalChart(mr);
 }

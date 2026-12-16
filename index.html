@@ -989,8 +989,11 @@ const pInl = (node, st = {}) => { const out = [];
   return out; };
 const LIN = {hLineWidth: () => .5, vLineWidth: () => .5, hLineColor: () => '#777777', vLineColor: () => '#777777', paddingLeft: () => 4, paddingRight: () => 4, paddingTop: () => 2, paddingBottom: () => 2};
 const pTab = t => { const head = t.tHead ? t.tHead.rows.length : 0;
-  const body = [...t.rows].map((tr, i) => [...tr.cells].map((td, j) => ({text: pInl(td), alignment: j ? 'right' : 'left', fontSize: 9.5,
-    bold: i < head || tr.parentElement.tagName === 'TFOOT' || tr.classList.contains('on'), fillColor: i < head ? '#EEEEEE' : tr.classList.contains('on') ? '#E6EEF7' : null})));
+  const body = [...t.rows].map((tr, i) => [...tr.cells].map((td, j) => { const cl = tr.classList, cc = td.classList, cab = i < head, det = cl.contains('det');
+    const o = {text: pInl(td), alignment: j ? 'right' : 'left', fontSize: det ? 8.5 : 9.5, bold: cab || tr.parentElement.tagName === 'TFOOT' || cl.contains('on') || cl.contains('tot')};
+    const fill = cab ? '#EEEEEE' : cc.contains('pos') ? '#DCEBFB' : cc.contains('neg') ? '#FBE1E1' : cl.contains('on') ? '#E6EEF7' : null; if (fill) o.fillColor = fill;
+    if (det || cl.contains('par')) o.color = '#555555'; if (j === 0 && det) o.margin = [12, 0, 0, 0]; else if (j === 0 && cl.contains('sub')) o.margin = [6, 0, 0, 0];
+    return o; }));
   return {table: {headerRows: head, dontBreakRows: true, widths: ['*', ...Array(body[0].length - 1).fill('auto')], body}, layout: LIN}; };
 const pEq = el => { const [a, b] = el.children;
   return {table: {widths: ['*', 'auto'], body: [[{text: pInl(a)}, {text: pInl(b), color: '#444444', fontSize: 9.5}]]}, unbreakable: true, margin: [0, 3, 0, 3],
@@ -1016,8 +1019,11 @@ async function docRelatorio() {
   const cen = on ? on.nome : 'Cenário escolhido', fd = d => nf(d, d), br = (v, d = 2) => neg(v, fd(d));
   const semQ = Math.abs(q - 1) < 1e-9, prod = semQ ? 'Conforme a previsão' : `${br(Math.abs(q - 1) * 100, 0)}% ${q < 1 ? 'abaixo' : 'acima'} da prevista`;
   const corpo = document.createElement('div'); corpo.innerHTML = $('art').innerHTML; corpo.querySelectorAll('.kick, .art-t, .by').forEach(e => e.remove());
+  // no PDF, a Tabela 1 é a projeção em relação à LOA: as tabelas do artigo e as referências a elas sobem um número
+  const mais1 = t => t.replace(/Tabelas (\d+) e (\d+)/g, (m, x, y) => `Tabelas ${+x + 1} e ${+y + 1}`).replace(/Tabela (\d+)/g, (m, x) => `Tabela ${+x + 1}`);
+  { const w = document.createTreeWalker(corpo, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) n.nodeValue = mais1(n.nodeValue); }
   const quadro = [['Cenário', cen + (loa ? ' (receita oficial extraída da legislação orçamentária de 2027)' : '')], ['Brent médio', 'US$ ' + br(b) + ' por barril'], ['Câmbio médio', 'R$ ' + br(c) + ' por US$'],
-    ['Preço do barril em reais', 'R$ ' + br(b * c)], ['Produção de petróleo e gás', prod], ['Premissas da necessidade de aporte', altered() ? 'Alteradas em relação ao padrão (Tabela 1)' : 'Padrão (Tabela 1)'],
+    ['Preço do barril em reais', 'R$ ' + br(b * c)], ['Produção de petróleo e gás', prod], ['Premissas da necessidade de aporte', altered() ? 'Alteradas em relação ao padrão (Tabela 2)' : 'Padrão (Tabela 2)'],
     ['Receita bruta de R&PE do Estado', 'R$ ' + bi(r.bruta) + ' bilhões'], ['R&PE destinada ao Rioprevidência', 'R$ ' + bi(r.rio) + ' bilhões'], ['Necessidade de aporte', 'R$ ' + bi(r.need) + ' bilhões'],
     ['Resultado', (r.res >= 0 ? 'Excedente financeiro de R$ ' : 'Insuficiência financeira de R$ ') + bi(Math.abs(r.res)) + ' bilhões'], ['Cobertura da necessidade', f1.format(r.cob * 100) + '%'],
     ['Brent de equilíbrio', 'US$ ' + br(r.brentEq)], ['Câmbio de equilíbrio', Number.isFinite(r.cambioEq) ? 'R$ ' + br(r.cambioEq) : 'Sem equilíbrio no Brent do cenário'],
@@ -1026,6 +1032,7 @@ async function docRelatorio() {
     ['Assunto', 'Brent de equilíbrio do Rioprevidência em 2027: método e resultado no cenário ' + cen], ['Autoria', 'Rodrigo Martins e Sarah Toledo'], ['Data de emissão', data],
     ['Ferramenta', 'Calculadora Fronteira de Equilíbrio Previdenciário, versão 1.0.0']];
   const kv = rows => ({table: {widths: ['40%', '*'], body: rows.map(([k, v]) => [{text: k, bold: true, fillColor: '#F0F0F0'}, {text: v}])}, layout: LIN, fontSize: 10, margin: [0, 2, 0, 8]});
+  const mr = mensal(), tLoa = document.createElement('table'); tLoa.innerHTML = loaHTML(mr);
   const png = await svgPNG(figFronteira(q, p, b, c, on), 1920, 1140), titulo = 'Fronteira de Equilíbrio Previdenciário: o Brent de equilíbrio do Rioprevidência em 2027';
   const nota = {fontSize: 8, color: '#555555'};
   const doc = {pageSize: 'A4', pageMargins: [71, 68, 57, 62],
@@ -1039,7 +1046,11 @@ async function docRelatorio() {
     pageBreakBefore: (no, nos) => no.headlineLevel === 1 && nos.getFollowingNodesOnPage().length === 0,
     content: [{text: ORG.map(s => s.toUpperCase()).join('\n'), style: 'org'}, {text: 'RELATÓRIO TÉCNICO', style: 'tipo'}, {text: titulo, style: 'titulo'}, kv(ident),
       {text: 'Quadro-resumo do cenário', style: 'h2', headlineLevel: 1}, kv(quadro),
-      {stack: [{image: png, width: 467, margin: [0, 6, 0, 2]}, {text: [{text: 'Figura 1. ', bold: true}, `Fronteira de Equilíbrio Previdenciário em 2027 (linha preta), com ${semQ ? 'a produção da previsão' : 'produção ' + prod.toLowerCase()} e as premissas da Tabela 1. As faixas indicam o resultado em R$ bilhões: em vermelho, insuficiência financeira; em azul, excedente financeiro. O ponto preto é o cenário ${cen}${loa ? ', desenhado pelo modelo' : ''}; os círculos, os demais cenários de referência.`], style: 'leg'}], unbreakable: true},
+      {stack: [{image: png, width: 467, margin: [0, 6, 0, 2]}, {text: [{text: 'Figura 1. ', bold: true}, `Fronteira de Equilíbrio Previdenciário em 2027 (linha preta), com ${semQ ? 'a produção da previsão' : 'produção ' + prod.toLowerCase()} e as premissas da Tabela 2. As faixas indicam o resultado em R$ bilhões: em vermelho, insuficiência financeira; em azul, excedente financeiro. O ponto preto é o cenário ${cen}${loa ? ', desenhado pelo modelo' : ''}; os círculos, os demais cenários de referência.`], style: 'leg'}], unbreakable: true},
+      {text: 'Projeção em relação à LOA', style: 'h2', headlineLevel: 1},
+      {text: `Diferença entre o projetado e os valores oficiais da LOA 2027, extraídos da legislação orçamentária. O projetado é o da guia Calculadora mensal, no cenário ${cen}${mr.nRec ? `, com a receita realizada de ${mr.nRec} ${mr.nRec === 1 ? 'mês' : 'meses'}` : ''}. Em azul, diferença favorável ao Rioprevidência; em vermelho, desfavorável.`, style: 'p'},
+      {stack: [{text: 'Tabela 1. Projeção em relação à LOA 2027, no ano, em R$ bilhões, exceto Brent, câmbio e produção', style: 'cap'}, pTab(tLoa)], unbreakable: true},
+      {text: 'Na coluna LOA, a necessidade de aporte é a das premissas padrão ao câmbio de R$ 5,20 do PLOA; as demais linhas são os valores oficiais.', style: 'leg'},
       ...pBlocos(corpo),
       {stack: [{text: `Rio de Janeiro, ${data}.`, margin: [0, 0, 0, 10]}, {text: 'Rodrigo Martins', bold: true}, {text: 'Sarah Toledo', bold: true}, {text: 'Pesquisadores criadores da calculadora'}], unbreakable: true, margin: [0, 20, 0, 0]}]};
   return {doc, nome: `Relatório técnico - Fronteira de Equilíbrio - ${cen}.pdf`};
@@ -1251,6 +1262,28 @@ function drawMensalChart(mr) {
   sv.addEventListener('pointerleave', hide);
 }
 
+// Projeção em relação à LOA: valores oficiais no ano; necessidade da LOA pelas premissas padrão ao câmbio do PLOA. Usada na guia mensal e no relatório em PDF.
+function loaHTML(mr) {
+    const c = mr.conta, ks = [['PASEP', 'pasep'], ['Municípios', 'mun'], ['FECAM', 'fecam'], ['FISED', 'fised'], ['FSERJ', 'fserj'], ['FUNPDEC', 'funpdec']];
+    const needL = n0(DEF) + DEF.enc * LOA.c / DEF.cenc, resL = LOA.rio - needL, vincL = LOA.bruta - LOA.rio, vincP = sum(ks.map(([, k]) => c[k]));
+    const z = (v, f, d) => Math.abs(v) < d ? f.format(0) : sgn(v, f);
+    const pc = (p, l) => Math.abs(l) > 1e-9 ? z((p / l - 1) * 100, f1, .05) + '%' : '—';
+    const cor = (d, bom, lim) => bom == null || Math.abs(d) < lim ? '' : ((d > 0) === bom ? ' pos' : ' neg');
+    const lin = (nome, l, p, o = {}) => { const d = p - l, fv = o.fv || (v => neg(v / 1e9, f2)), fd = o.fd || (v => z(v / 1e9, f2, .005));
+      return `<tr${o.cl ? ` class="${o.cl}"` : ''}><th scope="row" class="st">${nome}</th><td>${fv(l)}</td><td>${fv(p)}</td><td class="g${cor(d, o.bom, o.lim || 5e6)}">${fd(d)}</td><td>${o.pc === false ? '—' : pc(p, l)}</td></tr>`; };
+    const bP = sum(mr.P.b) / 12, cP = sum(mr.P.c) / 12, qP = (sum(mr.P.q) / 12 - 1) * 100;
+    return `<thead><tr><th class="st" scope="col">Linha</th><th scope="col">LOA</th><th scope="col">Projetado</th><th class="g" scope="col">Diferença</th><th scope="col">Diferença (%)</th></tr></thead><tbody>`
+      + lin('Brent médio (US$ por barril)', LOA.b, bP, {cl: 'par', fv: v => f2.format(v), fd: v => z(v, f2, .005), lim: 1e9})
+      + lin('Câmbio médio (R$ por US$)', LOA.c, cP, {cl: 'par', fv: v => f2.format(v), fd: v => z(v, f2, .005), lim: 1e9})
+      + lin('Produção (% sobre a previsão)', 0, qP, {cl: 'par', fv: v => z(v, f01, .05) + '%', fd: v => z(v, f01, .05) + ' p.p.', pc: false, lim: 1e9})
+      + lin('Receita bruta de R&amp;PE do Estado', LOA.bruta, c.bruta)
+      + lin('Destinações obrigatórias', vincL, vincP, {cl: 'sub'})
+      + ks.map(([n, k]) => lin(n, LOA.dest[k], c[k], {cl: 'det'})).join('')
+      + (mr.nRec ? lin('Realizado menos previsto, nos meses preenchidos', 0, c.dif, {cl: 'sub', pc: false}) : '')
+      + lin('R&amp;PE do Rioprevidência', LOA.rio, mr.rec, {cl: 'tot', bom: true})
+      + lin('Necessidade de aporte', needL, mr.need, {bom: false})
+      + lin('Resultado', resL, mr.res, {cl: 'tot', bom: true, fv: v => sgn(v / 1e9, f2), pc: false}) + '</tbody>';
+}
 function renderMensal() {
   const mr = mensal(), pos = mr.res >= 0, cob = mr.need > 0 ? f1.format(mr.rec / mr.need * 100) + '%' : '—', n = mr.aberto.length;
   $('m-k-res').dataset.state = pos ? 'pos' : 'neg';
@@ -1287,26 +1320,7 @@ function renderMensal() {
     $('y-real-row').hidden = !mr.nRec; $('y-real').textContent = sgn(c.dif / 1e9, f2); $('y-rio').textContent = bi(mr.rec);
     $('y-benef').textContent = bi(mr.ben); $('y-contrib').textContent = '−' + bi(mr.con); $('y-enc').textContent = '+' + bi(mr.enc);
     $('y-pasep-row').hidden = !(p.pasep > 0); $('y-pasep').textContent = '+' + bi(p.pasep); $('y-need').textContent = bi(mr.need); $('y-res').textContent = sgn(mr.res / 1e9, f2); }
-  { // projeção em relação à LOA: valores oficiais no ano e por mês de caixa; necessidade da LOA pelas premissas padrão ao câmbio do PLOA
-    const c = mr.conta, ks = [['PASEP', 'pasep'], ['Municípios', 'mun'], ['FECAM', 'fecam'], ['FISED', 'fised'], ['FSERJ', 'fserj'], ['FUNPDEC', 'funpdec']];
-    const needL = n0(DEF) + DEF.enc * LOA.c / DEF.cenc, resL = LOA.rio - needL, vincL = LOA.bruta - LOA.rio, vincP = sum(ks.map(([, k]) => c[k]));
-    const z = (v, f, d) => Math.abs(v) < d ? f.format(0) : sgn(v, f);
-    const pc = (p, l) => Math.abs(l) > 1e-9 ? z((p / l - 1) * 100, f1, .05) + '%' : '—';
-    const cor = (d, bom, lim) => bom == null || Math.abs(d) < lim ? '' : ((d > 0) === bom ? ' pos' : ' neg');
-    const lin = (nome, l, p, o = {}) => { const d = p - l, fv = o.fv || (v => neg(v / 1e9, f2)), fd = o.fd || (v => z(v / 1e9, f2, .005));
-      return `<tr${o.cl ? ` class="${o.cl}"` : ''}><th scope="row" class="st">${nome}</th><td>${fv(l)}</td><td>${fv(p)}</td><td class="g${cor(d, o.bom, o.lim || 5e6)}">${fd(d)}</td><td>${o.pc === false ? '—' : pc(p, l)}</td></tr>`; };
-    const bP = sum(mr.P.b) / 12, cP = sum(mr.P.c) / 12, qP = (sum(mr.P.q) / 12 - 1) * 100;
-    $('mt-loa').innerHTML = `<thead><tr><th class="st" scope="col">Linha</th><th scope="col">LOA</th><th scope="col">Projetado</th><th class="g" scope="col">Diferença</th><th scope="col">Diferença (%)</th></tr></thead><tbody>`
-      + lin('Brent médio (US$ por barril)', LOA.b, bP, {cl: 'par', fv: v => f2.format(v), fd: v => z(v, f2, .005), lim: 1e9})
-      + lin('Câmbio médio (R$ por US$)', LOA.c, cP, {cl: 'par', fv: v => f2.format(v), fd: v => z(v, f2, .005), lim: 1e9})
-      + lin('Produção (% sobre a previsão)', 0, qP, {cl: 'par', fv: v => z(v, f01, .05) + '%', fd: v => z(v, f01, .05) + ' p.p.', pc: false, lim: 1e9})
-      + lin('Receita bruta de R&amp;PE do Estado', LOA.bruta, c.bruta)
-      + lin('Destinações obrigatórias', vincL, vincP, {cl: 'sub'})
-      + ks.map(([n, k]) => lin(n, LOA.dest[k], c[k], {cl: 'det'})).join('')
-      + (mr.nRec ? lin('Realizado menos previsto, nos meses preenchidos', 0, c.dif, {cl: 'sub', pc: false}) : '')
-      + lin('R&amp;PE do Rioprevidência', LOA.rio, mr.rec, {cl: 'tot', bom: true})
-      + lin('Necessidade de aporte', needL, mr.need, {bom: false})
-      + lin('Resultado', resL, mr.res, {cl: 'tot', bom: true, fv: v => sgn(v / 1e9, f2), pc: false}) + '</tbody>'; }
+  $('mt-loa').innerHTML = loaHTML(mr);
 
   $('m-fserj').textContent = mr.rows[11].recR != null ? 'Dezembro com receita realizada: o FSERJ já está no valor informado.' : mr.fserj > 0 ? `FSERJ previsto no ano: R$ ${mi0(mr.fserj)} milhões, descontados da receita prevista de dezembro.` : 'FSERJ previsto no ano: sem aporte, porque a receita líquida do Rioprevidência não supera a de 2026.';
   drawMensalChart(mr);

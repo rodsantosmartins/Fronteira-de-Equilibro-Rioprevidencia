@@ -547,7 +547,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
 .rpt{display:grid;gap:8px;align-content:start}
 .rpt .cap{font-weight:500}
 .rpt-btn{justify-self:start}
-.rpt #rpt-msg,.rpt .rpt-org{min-height:0}
+.rpt #rpt-msg{min-height:0}
 .art-bar .presets{container-type:inline-size;max-width:640px}
 .art-bar .pre-txt{min-height:0;margin-top:8px}
 .art .at tr.on td{background:color-mix(in srgb,var(--brand-2) 18%,var(--surface));font-weight:600}
@@ -566,9 +566,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <p class="pre-txt" id="art-cen" aria-live="polite"></p>
   </div>
   <div class="rpt">
-    <span class="cap">Relatório em PDF</span>
-    <p class="pre-txt rpt-org">Relatório da Coordenadoria de Projeções de Receitas Não-Tributárias e de Royalties e Participações Especiais (COOPRRP), da Secretaria de Estado de Fazenda (SEFAZ-RJ).</p>
-    <button class="btn rpt-btn" id="btn-rpt" type="button">Salvar relatório em PDF</button>
+    <button class="btn rpt-btn" id="btn-rpt" type="button">Salvar relatório</button>
     <p class="pre-txt" id="rpt-msg" aria-live="polite"></p>
   </div>
 </section>
@@ -1065,16 +1063,16 @@ async function salvarPDF() {
     if (emQuadro) {
       const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
       if (!dl) { msg('Neste visualizador não é possível salvar arquivos. Abrir a página no navegador, pelo endereço do GitHub Pages ou pelo arquivo salvo, para gerar o PDF.'); return; }
-      try { await dl.save({filename: nome, data: blob}); msg('PDF salvo. Para o SEI-RJ, incluir como documento externo.'); }
+      try { await dl.save({filename: nome, data: blob}); msg('PDF salvo.'); }
       catch (e) { msg(e && e.code === 'declined' ? 'Download cancelado.' : e && e.code === 'rate_limited' ? 'Aguardar um instante e tentar de novo.' : 'O PDF não pôde ser salvo neste visualizador.'); }
     } else {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.append(a); a.click();
-      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 10000); msg('PDF salvo. Para o SEI-RJ, incluir como documento externo.');
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 10000); msg('PDF salvo.');
     }
   } catch (e) { msg('Não foi possível gerar o PDF.'); }
   finally { btn.disabled = false; }
 }
-{ $('btn-rpt').textContent = 'Salvar relatório em PDF'; $('btn-rpt').addEventListener('click', salvarPDF); }
+{ $('btn-rpt').addEventListener('click', salvarPDF); }
 function refresh() { renderNumbers(); drawMap(); drawTable(); renderMensal(); renderArtigo(); }
 const snap = (v, ref) => Math.abs(v - ref) < .005 ? ref : v;   // valores com duas casas na tela: 88,39 e 5,54 são as médias mensais da Revisão, usadas sem arredondar
 function set(ch, from) {

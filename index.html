@@ -57,6 +57,7 @@ h2{font:600 13px/1.3 var(--f-body);letter-spacing:.06em;text-transform:uppercase
 <nav class="tabs" role="tablist" aria-label="Guias">
   <a href="#calculadora" role="tab" id="tab-calculadora" aria-controls="v-calculadora" aria-selected="true">Calculadora</a>
   <a href="#mensal" role="tab" id="tab-mensal" aria-controls="v-mensal" aria-selected="false">Calculadora mensal</a>
+  <a href="#prudencial" role="tab" id="tab-prudencial" aria-controls="v-prudencial" aria-selected="false">Piso prudencial</a>
   <a href="#tabela" role="tab" id="tab-tabela" aria-controls="v-tabela" aria-selected="false">Tabela de cenários</a>
   <a href="#premissas" role="tab" id="tab-premissas" aria-controls="v-premissas" aria-selected="false">Premissas</a>
   <a href="#metodologia" role="tab" id="tab-metodologia" aria-controls="v-metodologia" aria-selected="false">Metodologia</a>
@@ -86,8 +87,8 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
 .presets{display:grid;gap:8px;container-type:inline-size}
 .presets .cap{font-weight:500}
 .pre-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-@container (min-width:340px){.pre-row{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.pre{font:500 13px/1 var(--f-body);color:var(--head);background:transparent;border:1px solid var(--axis);border-radius:7px;padding:9px 2px;cursor:pointer;white-space:nowrap}
+@container (min-width:340px){.pre-row{grid-template-columns:repeat(4,auto)}}
+.pre{font:500 13px/1 var(--f-body);color:var(--head);background:transparent;border:1px solid var(--axis);border-radius:7px;padding:9px 6px;cursor:pointer;white-space:nowrap}
 .pre:hover{background:color-mix(in srgb,var(--brand-2) 20%,var(--surface))}
 .pre[aria-pressed=true]{background:var(--head);border-color:var(--head);color:var(--on-brand);font-weight:600}
 .pre-txt{color:var(--ink-2);font-size:12.5px;line-height:1.4;min-height:2.8em}
@@ -124,7 +125,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
   <div class="presets">
     <span class="cap" id="pre-cap">Cenários de referência</span>
     <div class="pre-row" role="group" aria-labelledby="pre-cap">
-      <button class="pre" type="button" data-k="pessimista" aria-pressed="false">Pessimista</button>
+      <button class="pre" type="button" data-k="prudencial" aria-pressed="false">Prudencial 80%</button>
       <button class="pre" type="button" data-k="ploa" aria-pressed="false">PLOA</button>
       <button class="pre" type="button" data-k="base" aria-pressed="true">Revisão</button>
       <button class="pre" type="button" data-k="otimista" aria-pressed="false">Otimista</button>
@@ -431,6 +432,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <li>Brent de equilíbrio nos meses em aberto: Brent constante, nos meses de produção sem valor realizado, que zera o resultado do ano, mantidos o câmbio e a produção de cada mês.</li>
     <li>Produção: variação do mês aplicada por igual a petróleo e gás, sobre a previsão do modelo.</li>
     <li>Cenário PLOA: o previsto usa a trajetória mensal de Brent e câmbio e a receita mensal oficiais, extraídas da legislação orçamentária de 2027. Valores alterados ou realizados deslocam essa receita pelas respostas do modelo.</li>
+    <li>Cenário Prudencial 80%: o previsto usa o Brent e o câmbio do piso prudencial em todos os meses de produção, sem a forma da trajetória da Revisão; o resultado do ano é o mesmo da guia Calculadora.</li>
     <li>Os valores digitados ficam guardados apenas neste navegador.</li>
   </ul>
 </section>
@@ -457,6 +459,48 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
 #tbl .eqcol{font-weight:600;color:var(--ink);border-left:2px solid var(--ink)}
 .tab-foot{color:var(--ink-2);font-size:12.5px;margin-top:10px}
 </style>
+<style>
+.pr-bar{display:flex;gap:2px;height:46px;border-radius:7px;overflow:hidden;margin-top:14px}
+.pr-seg{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;white-space:nowrap;font:600 14px/1 var(--f-body);color:var(--on-brand)}
+.pr-seg.s1{background:var(--head)}.pr-seg.s2{background:var(--sub)}.pr-seg.s3{background:var(--brand-2);color:var(--ink)}
+.pr-leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px;margin-top:12px}
+.pr-leg div{display:grid;grid-template-columns:14px 1fr;gap:2px 8px;align-items:start}
+.pr-leg i{width:14px;height:14px;border-radius:3px;margin-top:3px;background:var(--c)}
+.pr-leg b{font-weight:600}
+.pr-leg span{grid-column:2;color:var(--ink-2);font-size:12.5px;line-height:1.35}
+#pr-tab tr.det th,#pr-tab tr.det td{color:var(--ink-2);font-size:12.5px}
+#pr-tab tr.det th{padding-left:16px}
+#pr-tab tr.tot th,#pr-tab tr.tot td{font-weight:600;border-top:1.5px solid var(--ink)}
+#pr-tab th.st{white-space:normal;min-width:15em}
+#art .art-fig{margin:14px 0 10px}#art .art-fig svg{display:block;width:100%;height:auto;max-width:680px}#art .art-fig .leg{font-size:13px;color:var(--ink-2);margin-top:6px;max-width:680px}
+.pr-nota{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.pr-nota span{color:var(--ink-2);font-size:13px}
+</style>
+<div class="view" id="v-prudencial" role="tabpanel" aria-labelledby="tab-prudencial" hidden>
+<section class="card" aria-label="Receita estrutural e piso prudencial">
+  <h2>Receita estrutural e piso prudencial</h2>
+  <p class="mens-lead" id="pr-lead"></p>
+  <div class="pr-bar" id="pr-bar" role="img"></div>
+  <div class="pr-leg" id="pr-leg"></div>
+  <p class="pr-nota"><a class="more" href="#metodologia">Método completo na guia Metodologia (seção 9 e anexo), também na nota metodológica em PDF</a></p>
+</section>
+<div class="kpis">
+  <div class="kpi"><h3>Piso prudencial</h3><p class="k-v num" id="pr-k-piso"></p><p class="k-s" id="pr-k-piso-s"></p></div>
+  <div class="kpi"><h3>Receita estrutural</h3><p class="k-v num" id="pr-k-est"></p><p class="k-s" id="pr-k-est-s"></p></div>
+  <div class="kpi"><h3>Receita prevista na Revisão</h3><p class="k-v num" id="pr-k-rev"></p><p class="k-s" id="pr-k-rev-s"></p></div>
+  <div class="kpi" id="pr-k-res" data-state="neg"><h3>Resultado no piso prudencial</h3><p class="k-v num" id="pr-k-resv"></p><p class="k-s" id="pr-k-res-s"></p></div>
+</div>
+<section class="card" aria-label="Conta do ano por cenário">
+  <h2>Conta do ano por cenário</h2>
+  <p class="mens-lead" id="pr-tab-lead"></p>
+  <div class="mt-box"><table class="mt num" id="pr-tab"></table></div>
+</section>
+<section class="notes" aria-label="Método do piso prudencial">
+  <h2>Método e limites</h2>
+  <ul id="pr-notas"></ul>
+</section>
+</div>
+
 <div class="view" id="v-tabela" role="tabpanel" aria-labelledby="tab-tabela" hidden>
 <section class="card" aria-label="Tabela de cenários">
   <div class="tab-top">
@@ -511,7 +555,8 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <li id="n-rev">Brent e câmbio médios de nov/26 a out/27, os meses de produção que geram a receita de 2027. Cenário Revisão, em que a página abre: as premissas da última revisão da previsão de receita de R&amp;PE, com Brent de US$ 88,39 e câmbio de R$ 5,54, médias mensais que entram no cálculo sem arredondamento.</li>
     <li>Calendário da receita: os royalties entram no caixa dois meses após a produção; a PE é trimestral, paga em fevereiro, maio, agosto e novembro, e a de fevereiro refere-se a outubro, novembro e dezembro do ano anterior.</li>
     <li>No cenário PLOA, a receita bruta, as destinações obrigatórias e a receita do Rioprevidência são os valores oficiais extraídos da legislação orçamentária de 2027, e os pontos de equilíbrio partem deles, com as respostas do modelo. Nos demais cenários, a receita é calculada pelo modelo.</li>
-    <li id="n-cen">Cenários de referência: o PLOA traz as premissas do projeto de lei orçamentária (Brent de US$ 81,58 com câmbio de R$ 5,20). O pessimista tem o preço do barril em reais cerca de 31% abaixo do cenário Revisão (Brent de US$ 70 com câmbio de R$ 4,85) e o otimista, cerca de 20% acima (Brent de US$ 100 com câmbio de R$ 5,85). Nos três, a produção segue a previsão do modelo.</li>
+    <li>No cenário Prudencial 80%, o barril fica no piso prudencial da guia Piso prudencial em todos os meses de produção, e a receita sai da previsão nessa trajetória constante; os pontos de equilíbrio partem dela, com as respostas do modelo.</li>
+    <li id="n-cen">Cenários de referência: o PLOA traz as premissas do projeto de lei orçamentária (Brent de US$ 81,58 com câmbio de R$ 5,20). O Prudencial 80% põe o barril no piso prudencial em todos os meses de produção, cerca de 30% abaixo do cenário Revisão (Brent de US$ 62,02 com câmbio de R$ 5,54), e o otimista, cerca de 20% acima (Brent de US$ 100 com câmbio de R$ 5,85). Nos três, a produção segue a previsão do modelo.</li>
     <li>Receita calculada pela resposta do modelo de previsão de R&amp;PE ao Brent, ao câmbio e à produção, que é linear em cada um deles. Alíquotas efetivas e deduções de PE ficam fixas. A resposta foi medida na previsão de R&amp;PE da Revisão, mantido o perfil mensal dessa previsão; a guia Calculadora mensal permite alterar cada mês.</li>
     <li>Produção: variação aplicada por igual a petróleo e gás, em todos os campos e meses, sobre a previsão do modelo (que já traz redutor de 3% no petróleo e de 5% no gás sobre o PAP). Como a alíquota efetiva de PE fica fixa, o efeito de uma mudança de produção sobre a PE tende a ser maior do que o mostrado.</li>
     <li>Para preços ou volumes muito distantes dessa previsão, a PE real se comportaria de forma menos regular.</li>
@@ -548,7 +593,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
 @media (min-width:900px){.art-bar{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
 .rpt{display:grid;gap:8px;align-content:start}
 .rpt .cap{font-weight:500}
-.rpt-btn{justify-self:start}
+.rpt-bts{display:flex;flex-wrap:wrap;gap:8px}
 .rpt #rpt-msg{min-height:0}
 .art-bar .presets{container-type:inline-size;max-width:640px}
 .art-bar .pre-txt{min-height:0;margin-top:8px}
@@ -560,7 +605,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
   <div class="presets">
     <span class="cap" id="apre-cap">Cenário da leitura</span>
     <div class="pre-row" role="group" aria-labelledby="apre-cap">
-      <button class="pre" type="button" data-k="pessimista" aria-pressed="false">Pessimista</button>
+      <button class="pre" type="button" data-k="prudencial" aria-pressed="false">Prudencial 80%</button>
       <button class="pre" type="button" data-k="ploa" aria-pressed="false">PLOA</button>
       <button class="pre" type="button" data-k="base" aria-pressed="true">Revisão</button>
       <button class="pre" type="button" data-k="otimista" aria-pressed="false">Otimista</button>
@@ -568,7 +613,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <p class="pre-txt" id="art-cen" aria-live="polite"></p>
   </div>
   <div class="rpt">
-    <button class="btn rpt-btn" id="btn-rpt" type="button">Salvar relatório</button>
+    <div class="rpt-bts"><button class="btn" id="btn-rpt" type="button">Salvar nota metodológica</button><button class="btn" id="btn-rpt-g" type="button">Salvar relatório gerencial</button></div>
     <p class="pre-txt" id="rpt-msg" aria-live="polite"></p>
   </div>
 </section>
@@ -620,7 +665,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
 </div>
 </main>
 
-<script type="application/json" id="modelo-site">null</script>
+<script type="application/json" id="modelo-site">{"rev":{"M":{"K0":-4526726217.654812,"K1":3087137598.525173,"BETA":344993216.86632174,"T0":-5062744919.442064,"T1":3657425386.332332,"BETA_T":409127015.3496173,"C0":5.536541666666667,"B0":88.38833333333332},"DEST":{"pasep":[-50627449.19442061,36574253.86332347,4091270.153496171],"mun":[-1.7881393432617188e-7,222740336.22333035,25203775.855622545],"fecam":[-248492165.89620662,168830487.71215573,18869846.53459882],"fised":[-232254006.56534392,139355598.0473837,15655790.136841618],"fserj":[0,0,0],"funpdec":[-4645080.131306862,2787111.960947685,313115.80273683206]},"MM":{"A":[1642733.6690490246,502102115.36543274,0.00000286102294921875,0.0000026226043701171875,-1785635390.6103344,-7.152557373046875e-7,-2.384185791015625e-7,-1585596450.3514528,-0.000001430511474609375,-0.0000011920928955078125,-1659239225.727508,-4.76837158203125e-7],"E":[[0,0,2460392.1177072274,129264081.71900177],[0,1,3207036.9131812714,154391262.8864379],[1,1,5728461.369367515,284167292.1201763],[2,2,2561972.5213722684,132350199.91332674],[2,4,2940372.0418847846,144932096.88185024],[3,3,2273423.856850014,117294035.80372477],[3,4,2496865.2003316623,119284658.15892887],[4,4,5553622.269736591,276434793.6204343],[5,5,2485521.371610342,127296262.47195959],[5,7,2790987.8383682775,133672357.04263783],[6,6,2608984.2014555614,131944236.33668447],[6,7,2956874.8954058257,141436773.36895442],[7,7,5334596.707545766,265675467.15537357],[8,8,2526299.230856492,129575130.0205555],[8,10,2802222.9598343414,133495049.01232338],[9,9,2519765.7282518907,130777293.31427646],[9,10,2814086.07480415,136603974.3758664],[10,10,5206624.553161213,262155243.33593845],[11,11,2644268.3413610267,136387390.986722]],"b0":[95.66,95,93,92,91,90,89,87,85,83,81,79],"c0":[5.65,5.6,5.568,5.55,5.55,5.5033,5.515,5.5,5.5,5.5,5.5,5.5022]},"MD":{"bruta":{"a":-5062744919.442064,"g":[6683862.49349738,6757092.88898405,6510353.59642006,5650916.907439571,6561480.611224235,6249014.399392123,6591221.553550787,6313619.398119406,6313801.605012773,6318766.243967827,6174848.601788036,3326268.3130588755],"h":[334503711.4245968,334989840.61892176,327575810.25512624,279977372.48358727,326303451.2899909,308644979.8287153,323188316.9998324,313968009.6476517,311294458.8856573,316273815.1177952,310245116.1551161,170460503.62534094]},"pasep":{"a":-50627449.19442061,"g":[66838.62493497391,67570.92888984058,65103.53596420068,56509.169074395824,65614.80611224257,62490.14399392124,65912.21553550771,63136.19398119409,63138.016050127524,63187.662439677966,61748.48601787984,33262.683130588804],"h":[3345037.1142459325,3349898.4061892405,3275758.1025512572,2799773.724835884,3263034.5128998794,3086449.7982870825,3231883.169998344,3139680.096476525,3112944.5888565835,3162738.1511780303,3102451.161551349,1704605.0362533648]},"mun":{"a":-1.7881393432617188e-7,"g":[373592.0419293389,379284.04398454673,386064.774888991,342036.7054679657,379097.3708747362,376401.4597512015,396410.5632215063,376041.19792394096,383478.8051454544,382408.4086600781,380745.0831391806,399368.86391168996],"h":[18751972.49994886,18678516.3467409,18997372.887618005,16748043.923855782,18643245.88100317,18253300.3958745,18968090.63716185,18314184.92637053,18578803.325733483,18750593.22859156,18551012.361732394,19505199.80869931]},"fecam":{"a":-248492165.89620662,"g":[310104.16771147394,313430.11002993054,300995.6831146883,260928.53784798126,303836.1115570385,288629.9179282229,304462.80798541044,291818.70440507965,291468.359996674,291763.6030666069,284781.2792565855,144071.16414576996],"h":[15518294.410999537,15546016.966745883,15166944.42974785,12938731.88383729,15121463.875239015,14273492.698920935,14952952.29048279,14531788.23769781,14387923.164278515,14624083.596252516,14337761.32271117,7431034.835242413]},"fised":{"a":-232254006.56534392,"g":[260684.92944421637,263084.7418747012,250828.46979915997,216817.0959486043,254225.54210163237,240180.06641191352,253506.73524211076,243163.3277092251,242347.28738206613,242700.75171123256,236224.7060913563,103232.60834294683],"h":[12973590.974469326,12988349.783416748,12601409.84316016,10698165.674898945,12589130.784713417,11826585.70689676,12406256.075059004,12065577.678170294,11906479.190103665,12112874.952566847,11861419.581554413,5325757.802374117]},"funpdec":{"a":-4645080.131306862,"g":[5213.698588884325,5261.694837494021,5016.569395983205,4336.341918972094,5084.510842032655,4803.601328238254,5070.134704842196,4863.266554184486,4846.945747641317,4854.015034224645,4724.494121827118,2064.6521668589394],"h":[259471.8194893835,259766.99566833442,252028.19686320215,213963.31349797698,251782.61569426395,236531.71413793857,248125.1215011879,241311.5535634081,238129.58380207827,242257.49905133934,237228.39163109055,106515.15604748088]}},"ab":[true,true,true,true,true,true,true,true,true,true,true,true],"fx":[false,false,false,false,false,false,false,false,false,false,false,false],"ano":2027,"arq":"Previsao de producao 2027 AUDITADO 4 - com guia Calculadora.xlsx","quando":"2026-12-17T15:29:32.342Z","info":{"ano":2027,"abertos":12,"guia":true,"semFunpdec":false,"semProd":0,"celulas":7335,"residuo":0.0000133514404296875,"bruta":34756735475.28402,"rio":29053786830.989765,"dest":{"pasep":347567354.7528403,"mun":2450460077.8087144,"fecam":1588212607.2649143,"fised":1290890788.693909,"funpdec":25817815.773878176},"rioM":[1460697086.7743354,5721538222.674865,1459001058.820403,1278104257.1113446,4357367668.887637,1358367541.2664466,1412524996.8581245,4341498264.442973,1310620020.445964,1281050348.2612634,3787235806.30059,1285781559.145816],"rioPlan":29053786830.989765,"difMes":0,"fsPlan":{"valor":792058305.4216541,"base":26413592479.584248}}},"loa":null}</script>
 <script>
 (() => {
 // Cópia da página como chegou, antes de qualquer alteração na tela, só com os elementos próprios dela. Serve de base à página gerada na guia Atualização quando não dá para buscar o arquivo original.
@@ -687,12 +732,31 @@ const state = {b: BASE.b, c: BASE.c, q: 1, prem: {...DEF}, metric: 'res', view: 
 const pct = () => (state.q - 1) * 100;
 const pctTxt = () => { const v = Math.round(pct() * 10) / 10; return v === 0 ? '0' : sgn(v, f01); };
 const altered = () => Object.keys(DEF).some(k => Math.abs(state.prem[k] - DEF[k]) > 1e-6);
-const R = (b, c) => { const r = calc(b, c, state.q, state.prem); return ehLoa(b, c, state.q) ? comLoa(r, b, c, state.q, state.prem) : r; };
-const PRESETS = [{k: 'pessimista', nome: 'Pessimista', b: 70, c: 4.85}, {k: 'ploa', nome: 'PLOA', b: LOA.b, c: LOA.c},
+// Níveis de referência do barril em reais, a preços de nov/2026, pelo modelo de reversão à média do preço mensal (autorregressão de primeira ordem no logaritmo, jan/2003 a nov/2026):
+// est = média de longo prazo da média de 12 meses de produção (nov a out); piso = preço que essa média supera em 80% dos anos. Vigentes = média das quatro últimas estimativas trimestrais.
+// fat leva os níveis aos preços dos meses de produção de 2027 (IPCA esperado no Focus de 11/12/2026). val = validação fora da amostra: ano, piso e nível estrutural vigentes em agosto do ano anterior e preço médio realizado.
+const NIV = {ano: 2027, est: 411.7456972472123, piso: 334.4795492620526, fat: 1.026626959036717, ref: 'nov/2026', amostra: 'jan/2003 a nov/2026', meia: 8.917982474048054,
+             val: [[2015, 356.509, 414.962, 324.17], [2016, 345.793, 402.586, 249.348], [2017, 318.241, 384.25, 265.336], [2018, 304.464, 374.253, 395.516], [2019, 313.815, 381.655, 370.138],
+                   [2020, 317.074, 382.796, 313.035], [2021, 314.301, 378.703, 469.898], [2022, 318.293, 383.167, 631.824], [2023, 324.494, 401.472, 494.145], [2024, 326.066, 405.084, 475.914],
+                   [2025, 329.075, 407.296, 431.15], [2026, 330.839, 408.156, 478.207]]};
+const PRESETS = [{k: 'prudencial', nome: 'Prudencial 80%', b: NIV.piso * NIV.fat / M.C0, c: M.C0}, {k: 'ploa', nome: 'PLOA', b: LOA.b, c: LOA.c},
                  {k: 'base', nome: BASE.nome, b: BASE.b, c: BASE.c}, {k: 'otimista', nome: 'Otimista', b: 100, c: 5.85}];
 const presetTxt = s => { const d = (s.b * s.c / (BASE.b * BASE.c) - 1) * 100, rel = `com o barril em reais ${f0.format(Math.abs(d))}% ${d < 0 ? 'abaixo' : 'acima'} do cenário ${BASE.nome}`;
   return `${s.nome}: Brent de US$ ${f2.format(s.b)} e câmbio de R$ ${f2.format(s.c)}, ` + (s.k === 'base' ? 'as premissas da última revisão da previsão de receita.'
-    : s.k === 'ploa' ? `as premissas do projeto de lei orçamentária, com a receita oficial extraída da legislação; ${rel}.` : rel + '.'); };
+    : s.k === 'ploa' ? `as premissas do projeto de lei orçamentária, com a receita oficial extraída da legislação; ${rel}.`
+    : s.k === 'prudencial' ? `o barril no piso prudencial, preço que a média do ano supera em 80% dos anos, igual em todos os meses de produção, ${rel}.` : rel + '.'); };
+const preset = k => PRESETS.find(s => s.k === k);
+// Cenário Prudencial 80%: o barril no piso prudencial em todos os meses de produção em aberto, ao câmbio médio da Revisão. A receita sai da previsão nessa trajetória constante
+// (a mesma da guia Calculadora mensal com valor constante); os pontos de equilíbrio partem dela, com as respostas do modelo.
+const ehPru = (b, c, q) => { const s = preset('prudencial'); return Math.abs(b - s.b) < .005 && Math.abs(c - s.c) < .00005 && Math.abs(q - 1) < 1e-9; };
+const trajConst = (b, c) => ({b: MM.b0.map((v, i) => MM.ab[i] ? b : v), c: MM.c0.map((v, i) => MM.ab[i] ? c : v), q: IDX.map(() => 1)});
+const naTraj = t => { const d = mesDest(t.b, t.c, t.q), liq = sum(mesRec(t.b, t.c, t.q)), fserj = FS.aliq * Math.max(0, liq - FS.base26);
+  return {d, liq, fserj, rio: liq - fserj, dest: {pasep: d.pasep, mun: d.mun, fecam: d.fecam, fised: d.fised, fserj, funpdec: d.funpdec}}; };
+const comPru = (r, b, c, q, p) => { const t = naTraj(trajConst(b, c));
+  return {...r, pru: true, rio: t.rio, bruta: t.d.bruta, vinc: t.d.bruta - t.rio, dest: t.dest, res: t.rio - r.need, cob: r.need > 0 ? t.rio / r.need : NaN,
+          ...equilibrio(b, c, q, r.need, n0(p), p.enc / p.cenc, b * c / M.C0, t.liq - fsBase(b * c / M.C0, q))}; };
+const ajusta = (r, b, c, q, p) => ehLoa(b, c, q) ? comLoa(r, b, c, q, p) : ehPru(b, c, q) ? comPru(r, b, c, q, p) : r;
+const R = (b, c) => ajusta(calc(b, c, state.q, state.prem), b, c, state.q, state.prem);
 const presetOn = () => PRESETS.find(s => Math.abs(state.b - s.b) < .005 && Math.abs(state.c - s.c) < .00005 && Math.abs(state.q - 1) < 1e-9);
 
 function renderNumbers() {
@@ -703,7 +767,11 @@ function renderNumbers() {
   $('hero-val').textContent = 'R$ ' + bi(Math.abs(r.res));
   $('res-text').textContent = `Os royalties e a PE do Rioprevidência cobrem ${cob} da necessidade de aporte.` + (pos ? '' : ' O restante depende de outras fontes do Tesouro.');
   $('prem-chip').hidden = !altered();
-  $('res-loa').hidden = !r.loa; $('led-loa').hidden = !r.loa;
+  $('res-loa').hidden = $('led-loa').hidden = !(r.loa || r.pru);
+  $('res-loa').textContent = r.pru ? 'Cenário Prudencial 80%: o barril fica no piso prudencial em todos os meses de produção, e a receita segue essa trajetória constante. Nos demais cenários, exceto o PLOA, a receita mantém a forma da trajetória da Revisão.'
+    : 'Receita oficial do cenário PLOA, extraída da legislação orçamentária de 2027. Nos demais cenários, a receita é calculada pelo modelo.';
+  $('led-loa').textContent = r.pru ? 'Receita bruta, destinações obrigatórias e R&PE do Rioprevidência com o barril no piso prudencial em todos os meses de produção.'
+    : 'Receita bruta, destinações obrigatórias e R&PE do Rioprevidência: valores oficiais extraídos da legislação orçamentária de 2027.';
   $('meter-fill').style.width = clamp((r.cob || 0) / 2, 0, 1) * 100 + '%';
   $('meter').setAttribute('aria-label', `Cobertura de ${cob} da necessidade de aporte`);
   $('preco-reais').textContent = 'R$ ' + f2.format(b * c);
@@ -893,19 +961,20 @@ function renderArtigo() {
   const bm = calc(b, c, q, p), comFs = fsBase(bm.brentEq * c / M.C0, q) > FS.base26, F = coef(comFs ? r1 : r0);
   const f = r.dest.fserj > 0 ? 1 - FS.aliq : 1, px = b * c / M.C0;
   const sB = f * q * M.BETA * c / M.C0, sC = (f * q * M.BETA * b / M.C0 - E / cE) * .1, sQ = f * (M.K1 + M.BETA * px) / 100;
-  const cens = PRESETS.map(s => { let x = calc(s.b, s.c, q, p); if (ehLoa(s.b, s.c, q)) x = comLoa(x, s.b, s.c, q, p); return {s, x}; });
+  const cens = PRESETS.map(s => { const x = ajusta(calc(s.b, s.c, q, p), s.b, s.c, q, p); return {s, x}; });
   if (!on) cens.push({s: {nome: 'Cenário escolhido', b, c}, x: r});
   const pxR = M.B0 * M.C0, cs = [4.6, 4.85, 5.2, 5.85, 6.2].filter(x => Math.abs(x - c) > .005).concat(c).sort((x, y) => x - y);
   const ok = r.res >= 0, dB = r.brentEq / b - 1;
   const dest = [['PASEP', 'pasep'], ['Municípios', 'mun'], ['FECAM', 'fecam'], ['FISED', 'fised'], ['FUNPDEC', 'funpdec']];
+  const [rv, es, pi] = prudencial(p), VV = NIV.val, nP = VV.filter(v => v[3] >= v[1]).length, nE = VV.filter(v => v[3] >= v[2]).length, ano = MM.ano;   // receita estrutural e piso prudencial (seção 9)
   const cen = `${on ? 'cenário ' + on.nome : 'cenário escolhido'}: Brent de US$ ${br(b)}, câmbio de R$ ${br(c)} e ${prodTxt(q)}${alt ? ', com as premissas alteradas na guia Premissas' : ''}`;
   $('art-cen').innerHTML = `Leitura no ${cen}. Os números do texto e das tabelas acompanham o cenário, a produção e as premissas escolhidos.`;
   $('art').innerHTML = `
   <p class="kick">Metodologia</p>
   <h2 class="art-t">Fronteira de Equilíbrio Previdenciário: o Brent de equilíbrio do Rioprevidência em 2027</h2>
   <p class="by">Rodrigo Martins e Sarah Toledo · versão 1.0.0 · dezembro de 2026</p>
-  <div class="abs"><p><b>Resumo.</b> A previdência dos servidores do Estado do Rio de Janeiro é financiada, em grande parte, pela receita de royalties e participação especial (R&amp;PE) destinada ao Rioprevidência, que depende do preço do petróleo, do câmbio e da produção. Este texto descreve o método da calculadora: a necessidade de aporte da previdência, a resposta da receita ao Brent, ao câmbio e à produção, as destinações obrigatórias, e as fórmulas do Brent, do câmbio e da produção de equilíbrio. O conjunto de pares de Brent e câmbio em que receita e necessidade se igualam é a Fronteira de Equilíbrio Previdenciário. No ${cen}, o resultado de 2027 é ${ok ? 'um excedente' : 'uma insuficiência'} de R$ ${bil(Math.abs(r.res))} bilhões, e o Brent de equilíbrio é de US$ ${br(r.brentEq)} ao câmbio de R$ ${br(c)}${loa ? '' : `; pela fronteira, ${br(F.A)} dividido pelo câmbio, mais ${br(F.Bc)}, em US$ por barril`}.</p>
-  <p><b>Palavras-chave:</b> previdência estadual; royalties; participação especial; Brent de equilíbrio; câmbio; Rioprevidência.</p></div>
+  <div class="abs"><p><b>Resumo.</b> A previdência dos servidores do Estado do Rio de Janeiro é financiada, em grande parte, pela receita de royalties e participação especial (R&amp;PE) destinada ao Rioprevidência, que depende do preço do petróleo, do câmbio e da produção. Este texto descreve o método da calculadora: a necessidade de aporte da previdência, a resposta da receita ao Brent, ao câmbio e à produção, as destinações obrigatórias, e as fórmulas do Brent, do câmbio e da produção de equilíbrio. O conjunto de pares de Brent e câmbio em que receita e necessidade se igualam é a Fronteira de Equilíbrio Previdenciário. O texto descreve também a receita estrutural e o piso prudencial de R&amp;PE, base do cenário Prudencial 80%. No ${cen}, o resultado de 2027 é ${ok ? 'um excedente' : 'uma insuficiência'} de R$ ${bil(Math.abs(r.res))} bilhões, e o Brent de equilíbrio é de US$ ${br(r.brentEq)} ao câmbio de R$ ${br(c)}${loa ? '' : `; pela fronteira, ${br(F.A)} dividido pelo câmbio, mais ${br(F.Bc)}, em US$ por barril`}.</p>
+  <p><b>Palavras-chave:</b> previdência estadual; royalties; participação especial; Brent de equilíbrio; câmbio; piso prudencial; Rioprevidência.</p></div>
 
   <h3>1. Objeto</h3>
   <p>A pergunta da calculadora é direta: para um Brent médio, um câmbio médio e um nível de produção, a receita de R&amp;PE destinada ao Rioprevidência cobre a necessidade de aporte da previdência estadual em 2027? A resposta é o resultado do ano, ${V('S')}, a receita menos a necessidade. Resultado positivo é excedente financeiro; negativo, insuficiência financeira, a ser coberta por outras fontes do Tesouro.</p>
@@ -962,10 +1031,10 @@ function renderArtigo() {
          : `Para zerar a insuficiência, seria preciso uma alta de ${pc(dB)} no Brent, de US$ ${br(b)} para US$ ${br(r.brentEq)}, ou uma produção ${pc(r.prodEq - 1)} acima da prevista.`}</p>
 
   <h3>7. Cenários de referência</h3>
-  <p>A página abre no cenário Revisão. O PLOA traz as premissas do projeto de lei orçamentária, com o barril em reais ${pc(1 - LOA.b * LOA.c / pxR, 0)} abaixo da Revisão; o pessimista fica cerca de ${pc(1 - 70 * 4.85 / pxR, 0)} abaixo e o otimista, cerca de ${pc(100 * 5.85 / pxR - 1, 0)} acima. Na tabela, todos usam ${prodTxt(q)} e as premissas da Tabela 1${on ? '' : ', e a última linha é o cenário escolhido'}.</p>
+  <p>A página abre no cenário Revisão. O PLOA traz as premissas do projeto de lei orçamentária, com o barril em reais ${pc(1 - LOA.b * LOA.c / pxR, 0)} abaixo da Revisão; o Prudencial 80%, com o barril no piso prudencial em todos os meses de produção, fica cerca de ${pc(1 - preset('prudencial').b * preset('prudencial').c / pxR, 0)} abaixo e o otimista, cerca de ${pc(preset('otimista').b * preset('otimista').c / pxR - 1, 0)} acima. Na tabela, todos usam ${prodTxt(q)} e as premissas da Tabela 1${on ? '' : ', e a última linha é o cenário escolhido'}.</p>
   ${tab('Tabela 6. Cenários de referência', ['Cenário', 'Brent (US$)', 'Câmbio (R$)', 'Barril em reais', 'Resultado (R$ bilhões)', 'Cobertura', 'Brent de equilíbrio (US$)'],
     cens.map(({s, x}) => [s.nome, br(s.b), br(s.c), br(s.b * s.c), bil(x.res), pc(x.cob), br(x.brentEq)]), null, on ? PRESETS.indexOf(on) : cens.length - 1)}
-  <p>${Math.abs(q - 1) < 1e-9 ? `No cenário PLOA, a receita bruta (R$ ${bil(LOA.bruta)} bilhões), as destinações obrigatórias e a receita do Rioprevidência (R$ ${bil(LOA.rio)} bilhões) são os valores oficiais extraídos da legislação orçamentária de 2027, no ano e por mês de caixa. Os pontos de equilíbrio partem desses valores, com as respostas do modelo.` : 'Com a produção alterada, o cenário PLOA também é calculado pelo modelo; os valores oficiais extraídos da legislação orçamentária de 2027 valem para a produção da previsão.'} Nos demais cenários, a receita é calculada pelo modelo.</p>
+  <p>${Math.abs(q - 1) < 1e-9 ? `No cenário PLOA, a receita bruta (R$ ${bil(LOA.bruta)} bilhões), as destinações obrigatórias e a receita do Rioprevidência (R$ ${bil(LOA.rio)} bilhões) são os valores oficiais extraídos da legislação orçamentária de 2027, no ano e por mês de caixa. Os pontos de equilíbrio partem desses valores, com as respostas do modelo.` : 'Com a produção alterada, o cenário PLOA também é calculado pelo modelo; os valores oficiais extraídos da legislação orçamentária de 2027 valem para a produção da previsão.'}${Math.abs(q - 1) < 1e-9 ? ' No Prudencial 80%, a receita vem da previsão com o barril no piso prudencial em todos os meses de produção, sem a forma da trajetória da Revisão, e os pontos de equilíbrio partem dela.' : ''} Nos demais cenários, a receita é calculada pelo modelo.</p>
 
   <h3>8. Calculadora mensal</h3>
   <p>A guia Calculadora mensal abre o ano em meses. A receita do Rioprevidência em cada mês de caixa ${V('k')} soma uma parte fixa e a resposta a cada mês de produção ${V('i')}; a necessidade do mês segue a mesma conta do ano:</p>
@@ -979,22 +1048,52 @@ function renderArtigo() {
   <p>Cada parâmetro tem um valor previsto e um valor realizado. O previsto parte do cenário da calculadora: no perfil da Revisão, cada mês mantém a proporção da trajetória dessa previsão, e o resultado do ano coincide com o da guia Calculadora; no valor constante, todos os meses recebem as médias do cenário. O realizado, quando preenchido, substitui o previsto do mês. Na receita, o valor realizado substitui a receita calculada para o mês de caixa, pois o preço de referência da ANP não acompanha exatamente o Brent.</p>
   <p>Na despesa, os benefícios entram em 13 parcelas, com a 13ª em dezembro, e os encargos de antecipação em 12 parcelas iguais; as duas distribuições são hipóteses. As contribuições seguem a estimativa mensal de receita para 2027. O FSERJ é calculado sobre o ano e descontado da receita prevista de dezembro. A guia mostra ainda o Brent de equilíbrio nos meses em aberto: o Brent constante, nos meses de produção sem valor realizado, que zera o resultado do ano. No fim da guia, a conta do ano refaz com os valores mensais o caminho da receita bruta ao resultado: a receita bruta e cada destinação obrigatória respondem a cada mês de produção pela mesma forma da equação 11, com coeficientes medidos no mesmo recálculo. Por fim, a guia compara o projetado no ano com os valores oficiais da LOA 2027.</p>
 
-  <h3>9. Limites</h3>
+  <h3>9. Receita estrutural e piso prudencial</h3>
+  <p>O piso prudencial é a receita de R&amp;PE que se pode tomar como base para despesa de caráter continuado: a receita obtida com o preço do barril que a média anual supera em 80% dos anos. A receita estrutural, calculada pelo mesmo modelo com o preço médio de longo prazo, separa a parte conjuntural da receita prevista. O uso é gerencial: comparar a previsão vigente com esses dois níveis e dimensionar quanto da receita prevista pode sustentar compromissos permanentes. A Lei de Diretrizes Orçamentárias de 2027 (Lei nº 11.291/2026, art. 55) determina que a estimativa de royalties e participações especiais se apoie em indicadores conservadores de projeção; o piso prudencial é um critério objetivo para atender a essa diretriz.</p>
+  <p>Em ${ano}, dos R$ ${bil(rv.bruta)} bilhões de receita bruta prevista na Revisão, R$ ${bil(pi.bruta)} bilhões formam o piso prudencial; R$ ${bil(es.bruta - pi.bruta)} bilhões, a margem de prudência, distância entre o piso e a receita estrutural; e R$ ${bil(rv.bruta - es.bruta)} bilhões, a parcela conjuntural, do preço previsto ${rv.bruta >= es.bruta ? 'acima' : 'abaixo'} do nível de longo prazo. A margem de prudência é uma escolha de política; a parcela conjuntural, uma estimativa.</p>
+  ${tab(`Tabela 8. Camadas da receita bruta de R&amp;PE prevista para ${ano}`, ['Camada', 'R$ bilhões', '% da Revisão'], [['Piso prudencial', bil(pi.bruta), pc(pi.bruta / rv.bruta)],
+    ['Margem de prudência', bil(es.bruta - pi.bruta), pc((es.bruta - pi.bruta) / rv.bruta)], ['Parcela conjuntural', bil(rv.bruta - es.bruta), pc((rv.bruta - es.bruta) / rv.bruta)]], ['Receita prevista (Revisão)', bil(rv.bruta), '100,0%'])}
+  <p><b>Variável de referência.</b> O piso parte do preço do barril em reais (Brent × câmbio), mês a mês, a preços constantes de ${NIV.ref} pelo IPCA, de ${NIV.amostra} (287 meses), e não da receita. De 2013 a 2027, a base de volume implícita na receita de royalties passa de 100 para 325, e a participação especial cai de 1,76 para 0,70 vez os royalties; uma média da receita mistura essas mudanças com o ciclo de preço. O barril em reais já incorpora o risco cambial e a compensação parcial entre Brent e câmbio: nas médias anuais de 2004 a 2026, o desvio-padrão do logaritmo foi de 0,33 para o Brent em dólares, 0,43 para o câmbio e 0,22 para o barril em reais. O preço de cada ano é a média dos 12 meses de produção que geram a receita do ano de caixa, de novembro do ano anterior a outubro.</p>
+  <p><b>Modelo.</b> O preço real do barril volta ao nível de longo prazo: metade de um desvio se desfaz em cerca de ${br(NIV.meia, 0)} meses. O modelo é uma autorregressão de primeira ordem no logaritmo do preço mensal, estimada por mínimos quadrados ordinários, com nível de longo prazo do logaritmo ${V('μ')} = ${V('c')} / (1 − ${V('φ')}) (Tabela 9):</p>
+  ${eq(14, `ln ${V('P')}${sub('t')} = ${V('c')} + ${V('φ')} · ln ${V('P')}${sub('t−1')} + ${V('ε')}${sub('t')}`)}
+  ${tab('Tabela 9. Estimativas do modelo de reversão à média, de jan/2003 a nov/2026', ['Parâmetro', 'Estimativa'], [['Constante (<i>c</i>)', '0,4486'], ['Coeficiente (<i>φ</i>)', '0,9252'],
+    ['Desvio-padrão do resíduo (<i>σ</i>)', '0,0971'], ['Nível de longo prazo do logaritmo (<i>μ</i>)', '5,9982'], ['Meia-vida dos desvios', '8,9 meses'], ['Estatística de Dickey-Fuller', '−3,26']])}
+  <p>A estatística de Dickey-Fuller rejeita o passeio aleatório a 5% (valor crítico de −2,87). Com outros inícios da amostra, de 1999 a 2010, o piso varia entre 2,0% abaixo e 2,0% acima (Tabela A.1, no anexo).</p>
+  <p><b>Níveis.</b> Os dois níveis saem da distribuição de longo prazo da média de 12 meses do preço, obtida por simulação de 400 mil anos com o modelo estimado. O nível estrutural é a média dessa distribuição; como a receita é praticamente linear no preço do barril, a receita no preço médio é a receita média esperada. O piso prudencial é o percentil 20, o preço que a média anual supera em 80% dos anos. Os níveis vigentes, média das quatro últimas estimativas trimestrais, são R$ ${br(NIV.est, 1)} e R$ ${br(NIV.piso, 1)} por barril a preços de ${NIV.ref}; o fator ${br(NIV.fat, 4)}, do IPCA esperado no Focus, leva-os aos preços dos meses de produção de ${ano}: R$ ${br(es.px)} e R$ ${br(pi.px)}. Nos dois níveis, o mesmo barril entra em todos os meses de produção, ao câmbio médio da Revisão e com a produção da previsão (Tabela 10).</p>
+  ${tab(`Tabela 10. Conta do ano na Revisão, na receita estrutural e no piso prudencial, em R$ bilhões, exceto barril, Brent e cobertura${alt ? ', com as premissas da Tabela 1' : ''}`, ['', 'Revisão', 'Estrutural', 'Piso prudencial'], [
+    ['Barril em reais (R$)', ...[rv, es, pi].map(o => br(o.px))], ['Brent (US$)', ...[rv, es, pi].map(o => br(o.b))], ['Receita bruta de R&amp;PE', ...[rv, es, pi].map(o => bil(o.bruta))],
+    ['Destinações obrigatórias, exceto FSERJ', ...[rv, es, pi].map(o => bil(-o.vinc))], ['FSERJ', ...[rv, es, pi].map(o => bil(-o.fserj))], ['R&amp;PE destinada ao Rioprevidência', ...[rv, es, pi].map(o => bil(o.rio))],
+    ['Necessidade de aporte', ...[rv, es, pi].map(o => bil(o.need))], ['Resultado', ...[rv, es, pi].map(o => (o.res >= 0 ? '+' : '') + bil(o.res))], ['Cobertura', ...[rv, es, pi].map(o => pc(o.cob))]])}
+  <p>O cenário Prudencial 80% da guia Calculadora é o piso prudencial desta tabela, ao câmbio de R$ ${br(pi.c)}. O câmbio entra só na conversão para Brent: qualquer combinação de Brent e câmbio com o mesmo barril em reais dá a mesma receita.</p>
+  <p><b>Validação.</b> Fora da amostra, com os níveis vigentes em agosto do ano anterior, época de elaboração do projeto de lei orçamentária, o preço médio do ano superou o piso em ${nP} de ${VV.length} anos, de ${VV[0][0]} a ${VV[VV.length - 1][0]}, e o nível estrutural em ${nE} (Figura 1). Três falhas estão na queda iniciada no fim de 2014, que durou de 2015 a 2017; a quarta é 2020, ano da pandemia. Na amostra, de 2004 a 2026, a média anual ficou acima do piso vigente em 18 de 23 anos (78%). Com a reversão rápida, o modelo subestima quedas que duram vários anos; nesses episódios, o piso protege menos do que os 80% de referência.</p>
+  <div class="art-fig">${figValidacao(520, 250)}<p class="leg"><b>Figura 1.</b> Preço médio do ano (novembro a outubro) e níveis vigentes em agosto do ano anterior, de ${VV[0][0]} a ${VV[VV.length - 1][0]}, em R$ por barril a preços de ${NIV.ref}. Fontes: Brent da EIA (Ipeadata), câmbio e IPCA do BCB (SGS 3698 e 433).</p></div>
+  <p><b>Atualização.</b> Reestimar o modelo ao fim de fevereiro, maio, agosto e novembro, com toda a amostra desde janeiro de 2003, e adotar como vigentes as médias das quatro últimas estimativas trimestrais; assim, 90% das revisões do piso ficam abaixo de 1,4% (Tabela A.2, no anexo). Na elaboração do projeto de lei orçamentária, usar o nível vigente em agosto; nas revisões de receita, o mais recente. A cada atualização, refazer também o fator de preços do ano seguinte com o IPCA do Focus.</p>
+
+  <h3>10. Limites</h3>
   <ul>
     <li>Alíquotas efetivas e deduções de participação especial ficam fixas. Para preços ou volumes muito distantes da previsão usada na calibração, a receita real se comportaria de forma menos regular.</li>
     <li>A variação de produção é aplicada por igual a petróleo e gás, em todos os campos e meses, sobre a previsão do modelo, que já traz redutor de 3% no petróleo e de 5% no gás sobre o PAP. O efeito sobre a participação especial tende a ser maior do que o mostrado.</li>
     <li>A guia Calculadora mantém o perfil mensal de preços da previsão usada na calibração. Um cenário com outra distribuição ao longo dos meses dá receita diferente para a mesma média.</li>
     <li>A distribuição mensal de benefícios e encargos é hipótese, não cronograma de caixa.</li>
     <li>A fronteira indica onde está o equilíbrio, não a probabilidade de cruzá-lo.</li>
+    <li>O piso prudencial cobre só o risco de preço: desvios da produção em relação à prevista, deduções da participação especial, diferença entre o preço de referência da ANP e o Brent e a redistribuição de royalties em julgamento no STF (Lei nº 12.734/2012) ficam fora; com eles, a segurança efetiva fica abaixo de 80%.</li>
+    <li>O modelo de reversão à média subestima quedas longas de preço, como a de 2015 a 2017, e o fator de preços do ano depende do IPCA esperado no Focus.</li>
   </ul>
 
   <h3>Fontes</h3>
-  <p>Previsão de R&amp;PE do Estado do Rio de Janeiro para 2027 e receitas e despesas previdenciárias de 14 de dezembro de 2026 (totais do ano e estimativa mensal das contribuições). Previsão de R&amp;PE de 2026, 10ª revisão, para a base do FSERJ. Valores oficiais do cenário PLOA extraídos da legislação orçamentária de 2027.${txFontes().replace(/&/g, '&amp;')}</p>
+  <p>Previsão de R&amp;PE do Estado do Rio de Janeiro para 2027 e receitas e despesas previdenciárias de 14 de dezembro de 2026 (totais do ano e estimativa mensal das contribuições). Previsão de R&amp;PE de 2026, 10ª revisão, para a base do FSERJ. Valores oficiais do cenário PLOA extraídos da legislação orçamentária de 2027. Para o piso prudencial: Brent diário da EIA (série EIA366_PBRENT366 do Ipeadata), câmbio médio mensal de venda e IPCA do Banco Central (séries 3698 e 433 do SGS), expectativas do Focus de 11 de dezembro de 2026 e Lei nº 11.291/2026 (LDO 2027), art. 55.${txFontes().replace(/&/g, '&amp;')}</p>
 
   <h3>Como citar</h3>
-  <p class="cit">MARTINS, Rodrigo; TOLEDO, Sarah. <b>Fronteira de Equilíbrio Previdenciário</b>: calculadora do Brent de equilíbrio do Rioprevidência. Versão 1.0.0. Rio de Janeiro, 2026.</p>`;
+  <p class="cit">MARTINS, Rodrigo; TOLEDO, Sarah. <b>Fronteira de Equilíbrio Previdenciário</b>: calculadora do Brent de equilíbrio do Rioprevidência. Versão 1.0.0. Rio de Janeiro, 2026.</p>
+  <h3 class="anexo">Anexo. Robustez e estabilidade do piso prudencial</h3>
+  <p>A Tabela A.1 refaz a estimação com outros inícios da amostra, com dados até novembro de 2026. A amostra de 2010 rejeita o passeio aleatório só a 10% (valor crítico de −2,57); uma autorregressão de segunda ordem dá mediana de longo prazo de R$ 399 por barril, contra R$ 403 no modelo adotado.</p>
+  ${tab('Tabela A.1. Robustez ao início da amostra, em R$ por barril a preços de nov/2026', ['Amostra', 'Meses', '<i>φ</i>', 'Meia-vida (meses)', 'Dickey-Fuller', 'Preço médio de longo prazo', 'Piso de 80%'],
+    [['1999–2026', '335', '0,925', '8,8', '−4,56', '407,7', '330,3'], ['2003–2026 (adotada)', '287', '0,925', '8,9', '−3,26', '416,1', '337,2'], ['2005–2026', '263', '0,927', '9,2', '−3,08', '424,1', '342,7'], ['2010–2026', '203', '0,932', '9,8', '−2,62', '433,6', '344,1']], null, 1)}
+  <p>A Tabela A.2 compara regras de atualização pela revisão do piso entre duas atualizações seguidas, em módulo e a preços constantes, de 2013 a 2026. Com a média de quatro trimestres, o piso acompanha os ciclos longos sem seguir cada oscilação: entre agosto de 2014 e agosto de 2016, na queda do petróleo, caiu 10,7%; entre novembro de 2020 e novembro de 2022, na alta, subiu 4,0%.</p>
+  ${tab('Tabela A.2. Revisões do piso por regra de atualização', ['Regra de atualização', 'Revisão mediana', 'Maior revisão'],
+    [['Média das quatro últimas estimativas trimestrais (adotada)', '0,4%', '2,6% (nov/2016)'], ['Estimativa trimestral isolada', '0,5%', '8,9% (fev/2016)'], ['Estimativa anual, em agosto', '1,4%', '9,6% (ago/2016)']], null, 0)}`;
 }
-// Relatório em PDF (A4), a partir do artigo da guia Metodologia. O gerador de PDF (pdfmake) é carregado só no primeiro uso.
+// Relatório em PDF (A4), em duas versões: a técnica, com o artigo da guia Metodologia, e a gerencial, de uma página. O gerador de PDF (pdfmake) é carregado só no primeiro uso.
 const emQuadro = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 // Unidade responsável pelo relatório, do nível mais alto ao mais baixo
 const ORG = ['Governo do Estado do Rio de Janeiro', 'Secretaria de Estado de Fazenda', 'Coordenadoria de Projeções de Receitas Não-Tributárias e de Royalties e Participações Especiais (COOPRRP)'];
@@ -1003,33 +1102,79 @@ let pdfmP = null;
 const carregaScript = src => new Promise((ok, falha) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => falha(new Error(src)); document.head.append(s); });
 const carregaPdfmake = () => pdfmP || (pdfmP = (window.pdfMake && window.pdfMake.vfs ? Promise.resolve() : carregaScript(PDFM + 'pdfmake.min.js').then(() => carregaScript(PDFM + 'vfs_fonts.js')))
   .then(() => window.pdfMake).catch(e => { pdfmP = null; throw e; }));
-function figFronteira(q, p, b, c, on) {
-  const W = 640, H = 380, m = {l: 56, r: 16, t: 30, b: 44}, x0 = m.l, x1 = W - m.r, y0 = m.t, y1 = H - m.b, X = [40, 130], Y = [4, 7];
-  const sx = v => x0 + (v - X[0]) / (X[1] - X[0]) * (x1 - x0), sy = v => y1 - (v - Y[0]) / (Y[1] - Y[0]) * (y1 - y0);
-  const cs = Array.from({length: 49}, (_, i) => Y[0] + i * (Y[1] - Y[0]) / 48), at = (k, cc) => brentAt(k, cc, q, p);
-  const curve = k => cs.map(cc => [Math.min(4000, Math.max(-4000, sx(k === -Infinity ? -900 : k === Infinity ? 900 : at(k, cc)))), sy(cc)]);
-  const pts = a => a.map(t => t[0].toFixed(1) + ',' + t[1].toFixed(1)).join(' ');
-  const band = (ka, kb, col, op) => `<polygon points="${pts(curve(ka).concat(curve(kb).reverse()))}" fill="${col}" fill-opacity="${op}"/>`;
-  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" font-family="Calibri, Carlito, Arial, sans-serif"><defs><clipPath id="rc"><rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}"/></clipPath></defs>`;
-  s += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#fff" stroke="#999" stroke-width=".6"/><g clip-path="url(#rc)">`;
-  s += band(-Infinity, -10, '#dc3c3d', .54) + band(-10, -5, '#dc3c3d', .34) + band(-5, 0, '#dc3c3d', .16) + band(0, 5, '#257de0', .16) + band(5, 10, '#257de0', .34) + band(10, Infinity, '#257de0', .54);
-  for (const k of [-10, -5, 5, 10, 15, 20]) s += `<polyline points="${pts(curve(k))}" fill="none" stroke="#fff" stroke-width="1" stroke-opacity=".8"/>`;
-  s += `<polyline points="${pts(curve(0))}" fill="none" stroke="#000" stroke-width="2.2"/>`;
-  for (const ps of PRESETS) if (!(on && on.k === ps.k)) s += `<circle cx="${sx(ps.b).toFixed(1)}" cy="${sy(ps.c).toFixed(1)}" r="4" fill="#fff" stroke="#333" stroke-width="1.3"/><text x="${(sx(ps.b) + 7).toFixed(1)}" y="${(sy(ps.c) + 13).toFixed(1)}" font-size="10.5" fill="#333">${ps.nome}</text>`;
-  s += `<circle cx="${sx(b).toFixed(1)}" cy="${sy(c).toFixed(1)}" r="6" fill="#000" stroke="#fff" stroke-width="2"/><text x="${(sx(b) + 9).toFixed(1)}" y="${(sy(c) - 8).toFixed(1)}" font-size="11.5" font-weight="700">${on ? on.nome : 'Cenário escolhido'}</text></g>`;
-  s += `<g font-size="10.5" fill="#333">`;
-  for (let v = X[0]; v <= X[1]; v += 10) s += `<line x1="${sx(v)}" x2="${sx(v)}" y1="${y1}" y2="${y1 + 4}" stroke="#666"/><text x="${sx(v)}" y="${y1 + 17}" text-anchor="middle">${v}</text>`;
-  for (let v = Y[0]; v <= Y[1] + 1e-9; v += .5) s += `<line x1="${x0 - 4}" x2="${x0}" y1="${sy(v)}" y2="${sy(v)}" stroke="#666"/><text x="${x0 - 7}" y="${sy(v) + 4}" text-anchor="end">${f2.format(v)}</text>`;
-  s += `<text x="${(x0 + x1) / 2}" y="${H - 6}" text-anchor="middle">Brent médio (US$ por barril)</text><text transform="translate(13 ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle">Câmbio médio (R$ por US$)</text>`;
-  let last = -99;
-  for (const k of [-10, -5, 0, 5, 10, 15, 20]) { const x = sx(at(k, Y[1]));
-    if (x > x0 + 6 && x < x1 - 6 && x - last > 24) { last = x; s += `<text x="${x.toFixed(1)}" y="${y0 - 7}" text-anchor="middle"${k === 0 ? ' font-weight="700" fill="#000"' : ''}>${k === 0 ? '0' : (k < 0 ? '−' : '+') + Math.abs(k)}</text>`; } }
-  return s + '</g></svg>';
+// Cores do relatório: as da página, com tons mais claros para as faixas e para os fundos
+const COR = {azul: '#0a3a7a', tinta: '#0b2545', cinza: '#55657a', eixo: '#8496aa', linha: '#c5d0dc', claro: '#f1f5fa', pos: '#257de0', neg: '#dc3c3d', posF: '#dcebfb', negF: '#fbe1e1', dest: '#e6eef7'};
+const tom = (hex, t) => '#' + [1, 3, 5].map(i => Math.round(255 - (255 - parseInt(hex.slice(i, i + 2), 16)) * t).toString(16).padStart(2, '0')).join('');   // cor misturada ao branco
+// Figura da validação do piso: preço médio de cada ano e níveis vigentes em agosto do ano anterior, em desenho vetorial (tela e PDF)
+function figValidacao(W = 467, H = 232) {
+  const V = NIV.val, m = {l: 34, r: 8, t: 36, b: 22}, x0 = m.l, x1 = W - m.r, y0 = m.t, y1 = H - m.b, vmin = 200, vmax = Math.ceil(Math.max(...V.map(v => Math.max(v[2], v[3]))) / 100) * 100;
+  const band = (x1 - x0) / V.length, cx = i => x0 + band * (i + .5), y = v => y1 - (v - vmin) / (vmax - vmin) * (y1 - y0), w = band * .62, n = v => v.toFixed(1), fm = v => f1.format(v);
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Roboto, IBM Plex Sans, sans-serif" font-size="8" role="img" aria-label="Preço médio do ano e piso vigente, de ${V[0][0]} a ${V[V.length - 1][0]}">`;
+  for (let v = vmin; v <= vmax; v += 100) s += `<line x1="${x0}" x2="${x1}" y1="${n(y(v))}" y2="${n(y(v))}" stroke="${v === vmin ? COR.eixo : COR.linha}" stroke-width="${v === vmin ? .7 : .5}"/><text x="${x0 - 5}" y="${n(y(v) + 2.8)}" text-anchor="end" fill="${COR.cinza}">${v}</text>`;
+  V.forEach(([a, p, e, x], i) => { const X = cx(i), ok = x >= p;
+    s += `<text x="${n(X)}" y="${H - 8}" text-anchor="middle" fill="${COR.cinza}">${a}</text>`
+      + `<line x1="${n(X - w / 2)}" x2="${n(X + w / 2)}" y1="${n(y(e))}" y2="${n(y(e))}" stroke="${COR.eixo}" stroke-width="1.1" stroke-dasharray="3 2"/>`
+      + `<line x1="${n(X - w / 2)}" x2="${n(X + w / 2)}" y1="${n(y(p))}" y2="${n(y(p))}" stroke="${COR.tinta}" stroke-width="1.8"/>`
+      + `<circle cx="${n(X)}" cy="${n(y(x))}" r="3.6" fill="${ok ? COR.pos : COR.neg}" stroke="#ffffff" stroke-width=".8"/>`
+      + (ok ? '' : `<text x="${n(X)}" y="${n(y(x) + 12)}" text-anchor="middle" font-size="7.5" fill="${COR.tinta}">${fm(x)}</text>`); });
+  const lg = [[`<circle cx="4" cy="-2.6" r="3.2" fill="${COR.pos}"/>`, 'Preço médio acima do piso'], [`<circle cx="4" cy="-2.6" r="3.2" fill="${COR.neg}"/>`, 'abaixo do piso'],
+              [`<line x1="0" x2="13" y1="-2.6" y2="-2.6" stroke="${COR.tinta}" stroke-width="1.8"/>`, 'Piso vigente'], [`<line x1="0" x2="13" y1="-2.6" y2="-2.6" stroke="${COR.eixo}" stroke-width="1.1" stroke-dasharray="3 2"/>`, 'Nível estrutural vigente']];
+  let lx = 8; for (const [g, t] of lg) { s += `<g transform="translate(${n(lx)} 12)">${g}<text x="17" y="0" fill="${COR.tinta}">${t}</text></g>`; lx += 17 + t.length * 4.2 + 12; }
+  return s + `<text x="${x0 - 26}" y="26" font-size="7.5" fill="${COR.cinza}">R$ por barril, a preços de ${NIV.ref}</text></svg>`;
 }
-async function svgPNG(svg, W, H) {
-  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('width="100%"', `width="${W}" height="${H}"`)); await img.decode();
-  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(img, 0, 0, W, H);
-  return cv.toDataURL('image/png');
+// Figura da fronteira em desenho vetorial, com medidas em pontos: faixas de resultado, linha de equilíbrio, cenários de referência e a distância do cenário até o equilíbrio no mesmo câmbio.
+function figFronteira(q, p, b, c, on, loa, W = 467, H = 300) {
+  const m = {l: 42, r: 10, t: 32, b: 34}, x0 = m.l, x1 = W - m.r, y0 = m.t, y1 = H - m.b, X = XB, Y = YC, n = v => v.toFixed(1);
+  const sx = v => x0 + (v - X[0]) / (X[1] - X[0]) * (x1 - x0), sy = v => y1 - (v - Y[0]) / (Y[1] - Y[0]) * (y1 - y0);
+  const cs = Array.from({length: 61}, (_, i) => Y[0] + i * (Y[1] - Y[0]) / 60), at = (k, cc) => brentAt(k, cc, q, p);
+  const curve = k => cs.map(cc => [Math.min(3000, Math.max(-3000, sx(k === -Infinity ? -900 : k === Infinity ? 900 : at(k, cc)))), sy(cc)]);
+  const pts = a => a.map(t => n(t[0]) + ',' + n(t[1])).join(' '), band = (ka, kb, col) => `<polygon points="${pts(curve(ka).concat(curve(kb).reverse()))}" fill="${col}"/>`;
+  const larg = (t, fs, forte) => t.length * fs * (forte ? .56 : .52);                           // largura aproximada de um texto, para os rótulos não se sobreporem
+  const cx = [], fr = [], fora = (o, x, y, w, h) => x + w < o[0] || o[0] + o[2] < x || y + h < o[1] || o[1] + o[3] < y, ocupa = (x, y, w, h) => { cx.push([x, y, w, h]); };
+  const livre = (x, y, w, h, semFr) => x > x0 + 2 && x + w < x1 - 2 && y > y0 + 2 && y + h < y1 - 2 && cx.every(o => fora(o, x, y, w, h)) && (semFr || fr.every(o => fora(o, x, y, w, h)));   // fr: trechos da linha de equilíbrio
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Roboto" font-size="8"><defs><clipPath id="rc"><rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}"/></clipPath></defs>`;
+  s += '<g clip-path="url(#rc)">' + band(-Infinity, -10, tom(COR.neg, .5)) + band(-10, -5, tom(COR.neg, .3)) + band(-5, 0, tom(COR.neg, .14)) + band(0, 5, tom(COR.pos, .14)) + band(5, 10, tom(COR.pos, .3)) + band(10, Infinity, tom(COR.pos, .5));
+  for (const k of [-10, -5, 5, 10]) s += `<polyline points="${pts(curve(k))}" fill="none" stroke="#ffffff" stroke-width="1"/>`;
+  s += `<polyline points="${pts(curve(0))}" fill="none" stroke="${COR.tinta}" stroke-width="2.2" stroke-linejoin="round"/></g>`;
+  s += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="none" stroke="${COR.eixo}" stroke-width=".6"/><g fill="${COR.cinza}">`;
+  for (let v = X[0]; v <= X[1] + 1e-9; v += 10) s += `<line x1="${n(sx(v))}" x2="${n(sx(v))}" y1="${y1}" y2="${y1 + 3.5}" stroke="${COR.eixo}" stroke-width=".6"/><text x="${n(sx(v))}" y="${y1 + 13}" text-anchor="middle">${v}</text>`;
+  for (let v = Y[0]; v <= Y[1] + 1e-9; v += .5) s += `<line x1="${x0 - 3.5}" x2="${x0}" y1="${n(sy(v))}" y2="${n(sy(v))}" stroke="${COR.eixo}" stroke-width=".6"/><text x="${x0 - 6}" y="${n(sy(v) + 2.8)}" text-anchor="end">${f2.format(v)}</text>`;
+  s += `</g><g font-size="8.5" fill="${COR.tinta}" text-anchor="middle"><text x="${n((x0 + x1) / 2)}" y="${H - 6}">Brent médio (US$ por barril)</text><text transform="translate(9 ${n((y0 + y1) / 2)}) rotate(-90)">Câmbio médio (R$ por US$)</text></g>`;
+  // valor de cada linha de resultado, na borda de cima
+  let ult = -99; s += `<text x="${x0}" y="${y0 - 19}" font-size="7.5" fill="${COR.cinza}">Resultado do ano em cada linha, em R$ bilhões</text><g text-anchor="middle" fill="${COR.cinza}">`;
+  for (const k of [-10, -5, 0, 5, 10]) { const x = sx(at(k, Y[1])); if (!(x > x0 + 4 && x < x1 - 4 && x - ult > 16)) continue; ult = x;
+    s += `<line x1="${n(x)}" x2="${n(x)}" y1="${y0 - 3.5}" y2="${y0}" stroke="${k ? COR.eixo : COR.tinta}" stroke-width="${k ? .6 : 1.2}"/><text x="${n(x)}" y="${y0 - 6}"${k ? '' : ` font-weight="bold" fill="${COR.tinta}"`}>${k ? (k < 0 ? '−' : '+') + Math.abs(k) : '0'}</text>`; }
+  s += '</g>';
+  // cenários: pontos, distância até o equilíbrio e nomes
+  const refs = PRESETS.filter(ps => !(on && on.k === ps.k)), sel = {nome: on ? on.nome : 'Cenário escolhido', b, c}, dentro = o => o.b >= X[0] && o.b <= X[1] && o.c >= Y[0] && o.c <= Y[1];
+  for (const o of [...refs, sel]) if (dentro(o)) ocupa(sx(o.b) - 5, sy(o.c) - 5, 10, 10);
+  if (!loa) { const be = at(0, c), xa = sx(be), xb = sx(b), y = sy(c);
+    if (be > X[0] && be < X[1] && Math.abs(xb - xa) > 7) {
+      s += `<line x1="${n(xa)}" x2="${n(xb)}" y1="${n(y)}" y2="${n(y)}" stroke="${COR.tinta}" stroke-width=".9" stroke-dasharray="2.5 2"/><circle cx="${n(xa)}" cy="${n(y)}" r="2.6" fill="#ffffff" stroke="${COR.tinta}" stroke-width="1.2"/>`;
+      ocupa(Math.min(xa, xb), y - 3, Math.abs(xb - xa), 6);
+      { const c0 = curve(0); for (let i = 1; i < c0.length; i++) { const [ua, va] = c0[i - 1], [ub, vb] = c0[i]; fr.push([Math.min(ua, ub) - 2.5, Math.min(va, vb), Math.abs(ub - ua) + 5, Math.abs(vb - va)]); } }
+      const v = 'US$ ' + f2.format(Math.abs(b - be)), ops = [(b >= be ? 'folga de ' : 'faltam ') + v, v].flatMap(t => [[t, -4.5], [t, 10.5]]), xm = (xa + xb) / 2;
+      const topo = dy => y + dy - (dy < 0 ? 8.5 : 6.5), op = ops.find(([t, dy]) => Math.abs(xb - xa) > larg(t, 7.5) + 16 && livre(xm - larg(t, 7.5) / 2, topo(dy), larg(t, 7.5), 9));
+      if (op) { s += `<text x="${n(xm)}" y="${n(y + op[1])}" text-anchor="middle" font-size="7.5" fill="${COR.tinta}">${op[0]}</text>`; ocupa(xm - larg(op[0], 7.5) / 2, topo(op[1]), larg(op[0], 7.5), 9); } } }
+  if (!fr.length) { const c0 = curve(0); for (let i = 1; i < c0.length; i++) { const [ua, va] = c0[i - 1], [ub, vb] = c0[i]; fr.push([Math.min(ua, ub) - 2.5, Math.min(va, vb), Math.abs(ub - ua) + 5, Math.abs(vb - va)]); } }
+  const nome = (o, forte) => { const x = sx(o.b), y = sy(o.c), fs = forte ? 8.5 : 8, w = larg(o.nome, fs, forte), h = fs + 1;
+    const cand = forte ? [[x + 6, y - 6, 0], [x - 6, y - 6, 1], [x + 6, y + 12, 0], [x - 6, y + 12, 1], [x + 8, y + 3, 0], [x - 8, y + 3, 1]] : [[x + 7, y + 3, 0], [x - 7, y + 3, 1], [x + 6, y - 6, 0], [x + 6, y + 12, 0], [x - 6, y - 6, 1], [x - 6, y + 12, 1]];
+    const [tx, ty, fim] = cand.find(([tx, ty, fim]) => livre(fim ? tx - w : tx, ty - h + 1, w, h)) || cand[0];
+    ocupa(fim ? tx - w : tx, ty - h + 1, w, h);
+    return `<text x="${n(tx)}" y="${n(ty)}" font-size="${fs}"${fim ? ' text-anchor="end"' : ''}${forte ? ' font-weight="bold"' : ''} fill="${COR.tinta}">${o.nome}</text>`; };
+  let rot = dentro(sel) ? nome(sel, true) : '';
+  for (const o of refs) if (dentro(o)) { s += `<circle cx="${n(sx(o.b))}" cy="${n(sy(o.c))}" r="3.2" fill="#ffffff" stroke="${COR.tinta}" stroke-width="1.1"/>`; rot += nome(o, false); }
+  if (dentro(sel)) s += `<circle cx="${n(sx(b))}" cy="${n(sy(c))}" r="4.6" fill="${COR.tinta}" stroke="#ffffff" stroke-width="1.4"/>`;
+  s += rot;
+  // nomes das duas regiões e da linha de equilíbrio, onde houver espaço
+  const sinal = (bb, cc) => calc(bb, cc, q, p).res, reg = (t, x, y, fim) => { const w = larg(t, 8, true), bx = fim ? x - w : x; if (!livre(bx, y - 8, w, 10)) return;
+    s += `<text x="${n(x)}" y="${n(y)}"${fim ? ' text-anchor="end"' : ''} font-weight="bold" fill="${COR.tinta}">${t}</text>`; ocupa(bx, y - 8, w, 10); };
+  if (sinal(X[0] + 2, Y[0] + .1) < 0) reg('Insuficiência financeira', x0 + 7, y1 - 8, false);
+  if (sinal(X[1] - 2, Y[1] - .1) > 0) reg('Excedente financeiro', x1 - 7, y0 + 14, true);
+  { const t = 'Fronteira de equilíbrio', w = larg(t, 8);
+    for (const cc of [4.4, 4.7, 4.2, 5, 6.5, 6]) { const x = sx(at(0, cc)) + 8, y = sy(cc) + 3; if (!livre(x, y - 8, w, 10, true)) continue;
+      s += `<text x="${n(x)}" y="${n(y)}" font-style="italic" fill="${COR.tinta}">${t}</text>`; break; } }
+  return s + '</svg>';
 }
 // Conversão do artigo (HTML da guia) para o formato do pdfmake
 const pInl = (node, st = {}) => { const out = [];
@@ -1041,81 +1186,139 @@ const pInl = (node, st = {}) => { const out = [];
     if (t === 'B' || t === 'STRONG') s.bold = true; if (t === 'I' || t === 'EM') s.italics = true; if (t === 'SUB') s.sub = true; if (t === 'SUP') s.sup = true;
     out.push(...pInl(n, s)); }
   return out; };
-const LIN = {hLineWidth: () => .5, vLineWidth: () => .5, hLineColor: () => '#777777', vLineColor: () => '#777777', paddingLeft: () => 4, paddingRight: () => 4, paddingTop: () => 2, paddingBottom: () => 2};
-const pTab = t => { const head = t.tHead ? t.tHead.rows.length : 0;
+// Tabelas só com linhas horizontais: mais fortes em cima, sob o cabeçalho e embaixo
+const forte = (i, node) => i === 0 || i === node.table.body.length || (node.table.headerRows > 0 && i === node.table.headerRows);
+const LIN = {hLineWidth: (i, node) => forte(i, node) ? .9 : .4, vLineWidth: () => 0, hLineColor: (i, node) => forte(i, node) ? COR.tinta : COR.linha, paddingLeft: () => 5, paddingRight: () => 5, paddingTop: () => 2.2, paddingBottom: () => 2.2};
+const LINC = {...LIN, paddingTop: () => 2, paddingBottom: () => 2};
+const LINKV = {hLineWidth: () => .4, vLineWidth: () => 0, hLineColor: () => COR.linha, paddingLeft: i => i ? 8 : 0, paddingRight: () => 4, paddingTop: () => 3, paddingBottom: () => 3};
+const pTab = (t, fs = 9.5, layout = LIN) => { const head = t.tHead ? t.tHead.rows.length : 0;
   const body = [...t.rows].map((tr, i) => [...tr.cells].map((td, j) => { const cl = tr.classList, cc = td.classList, cab = i < head, det = cl.contains('det');
-    const o = {text: pInl(td), alignment: j ? 'right' : 'left', fontSize: det ? 8.5 : 9.5, bold: cab || tr.parentElement.tagName === 'TFOOT' || cl.contains('on') || cl.contains('tot')};
-    const fill = cab ? '#EEEEEE' : cc.contains('pos') ? '#DCEBFB' : cc.contains('neg') ? '#FBE1E1' : cl.contains('on') ? '#E6EEF7' : null; if (fill) o.fillColor = fill;
-    if (det || cl.contains('par')) o.color = '#555555'; if (j === 0 && det) o.margin = [12, 0, 0, 0]; else if (j === 0 && cl.contains('sub')) o.margin = [6, 0, 0, 0];
+    const o = {text: pInl(td), alignment: j ? 'right' : 'left', fontSize: det ? fs - 1 : cab ? fs - .5 : fs, bold: cab || tr.parentElement.tagName === 'TFOOT' || cl.contains('on') || cl.contains('tot')};
+    const fill = cc.contains('pos') ? COR.posF : cc.contains('neg') ? COR.negF : cl.contains('on') ? COR.dest : null; if (fill) o.fillColor = fill;
+    if (cab) o.color = COR.azul; else if (det || cl.contains('par')) o.color = COR.cinza; if (j === 0 && det) o.margin = [12, 0, 0, 0]; else if (j === 0 && cl.contains('sub')) o.margin = [6, 0, 0, 0];
     return o; }));
-  return {table: {headerRows: head, dontBreakRows: true, widths: ['*', ...Array(body[0].length - 1).fill('auto')], body}, layout: LIN}; };
+  return {table: {headerRows: head, dontBreakRows: true, widths: ['*', ...Array(body[0].length - 1).fill('auto')], body}, layout}; };
 const pEq = el => { const [a, b] = el.children;
-  return {table: {widths: ['*', 'auto'], body: [[{text: pInl(a)}, {text: pInl(b), color: '#444444', fontSize: 9.5}]]}, unbreakable: true, margin: [0, 3, 0, 3],
-    layout: {hLineWidth: () => 0, vLineWidth: i => i === 0 ? 2 : 0, vLineColor: () => '#888888', fillColor: () => '#F3F3F3', paddingLeft: () => 8, paddingRight: () => 8, paddingTop: () => 3, paddingBottom: () => 3}}; };
+  return {table: {widths: ['*', 'auto'], body: [[{text: pInl(a)}, {text: pInl(b), color: COR.cinza, fontSize: 9.5}]]}, unbreakable: true, margin: [0, 3, 0, 3],
+    layout: {hLineWidth: () => 0, vLineWidth: i => i === 0 ? 2 : 0, vLineColor: () => COR.azul, fillColor: () => COR.claro, paddingLeft: () => 9, paddingRight: () => 8, paddingTop: () => 3.5, paddingBottom: () => 3.5}}; };
+const caixa = (conteudo, margem = [0, 6, 0, 6]) => ({table: {widths: ['*'], body: [[conteudo]]}, margin: margem,
+  layout: {hLineWidth: () => 0, vLineWidth: i => i === 0 ? 2.5 : 0, vLineColor: () => COR.azul, fillColor: () => COR.claro, paddingLeft: () => 11, paddingRight: () => 10, paddingTop: () => 4, paddingBottom: () => 5}});
 function pBlocos(root) { const out = [], ch = [...root.children];
   for (let i = 0; i < ch.length; i++) {
     const el = ch[i], t = el.tagName, cl = el.classList;
-    if (t === 'H2' || t === 'H3') out.push({text: pInl(el), style: 'h2', headlineLevel: 1});
+    if (t === 'H2' || t === 'H3') out.push({text: pInl(el), style: 'h2', headlineLevel: 1, ...(cl.contains('anexo') ? {anexo: true, pageBreak: 'before'} : {})});
+    else if (t === 'DIV' && cl.contains('art-fig')) out.push({stack: [{svg: figValidacao(467, 232), width: 467, margin: [0, 6, 0, 2]}, {text: pInl(el.querySelector('.leg')), style: 'leg'}], unbreakable: true});
     else if (t === 'P' && cl.contains('cap') && ch[i + 1] && ch[i + 1].classList.contains('at-box')) { out.push({stack: [{text: pInl(el), style: 'cap'}, pTab(ch[i + 1].querySelector('table'))], unbreakable: true, margin: [0, 0, 0, 4]}); i++; }
     else if (t === 'P' && cl.contains('cap')) out.push({text: pInl(el), style: 'cap'});
     else if (t === 'P') out.push({text: pInl(el), style: 'p', ...(/^Palavras-chave/.test(el.textContent) ? {alignment: 'left'} : {})});
-    else if (t === 'DIV' && cl.contains('abs')) out.push({table: {widths: ['*'], body: [[{stack: pBlocos(el)}]]}, margin: [0, 6, 0, 6],
-      layout: {hLineWidth: () => .6, vLineWidth: () => .6, hLineColor: () => '#888888', vLineColor: () => '#888888', paddingLeft: () => 8, paddingRight: () => 8, paddingTop: () => 3, paddingBottom: () => 3}});
+    else if (t === 'DIV' && cl.contains('abs')) out.push(caixa({stack: pBlocos(el)}));
     else if (t === 'DIV' && cl.contains('eq')) out.push(pEq(el));
     else if (t === 'DIV' && cl.contains('at-box')) out.push(pTab(el.querySelector('table')));
     else if (t === 'UL') out.push({ul: [...el.children].map(li => ({text: pInl(li), style: 'p'})), margin: [0, 2, 0, 4]});
   }
   return out; }
-async function docRelatorio() {
-  const sv = state.view; state.view = 'metodologia'; renderArtigo(); state.view = sv;
-  const {b, c, q} = state, p = state.prem, r = R(b, c), on = presetOn(), loa = !!r.loa;
+// Quadro de números-chave: quatro caixas lado a lado, com um filete de cor em cima
+const quadros = itens => ({table: {widths: ['*', 7, '*', 7, '*', 7, '*'], body: [itens.flatMap((t, i) => [...(i ? [{text: '', border: [false, false, false, false]}] : []),
+  {stack: [{text: t.rot.toUpperCase(), fontSize: 6.8, bold: true, color: COR.cinza, characterSpacing: .3}, {text: t.val, fontSize: 15, bold: true, color: t.cor || COR.tinta, margin: [0, 2, 0, 1]}, {text: t.sub, fontSize: 7.8, color: COR.cinza, lineHeight: 1.1}],
+   fillColor: COR.claro, border: [false, true, false, false], borderColor: ['#ffffff', t.cor || COR.azul, '#ffffff', '#ffffff']}])]},
+  layout: {hLineWidth: i => i === 0 ? 2.2 : 0, vLineWidth: () => 0, paddingLeft: i => i % 2 ? 0 : 8, paddingRight: i => i % 2 ? 0 : 6, paddingTop: () => 6, paddingBottom: () => 6}, margin: [0, 4, 0, 8], unbreakable: true});
+const tabela = (cab, linhas, o = {}) => ({table: {headerRows: 1, dontBreakRows: true, widths: o.widths || ['*', ...Array(cab.length - 1).fill('auto')],
+  body: [cab.map((t, j) => ({text: t, bold: true, color: COR.azul, fontSize: (o.fs || 9) - .5, alignment: j ? 'right' : 'left'})), ...linhas.map(l => l.cels.map((v, j) => ({text: v, alignment: j ? 'right' : 'left', fontSize: o.fs || 9, bold: !!l.forte, ...(o.semQuebra && !j ? {noWrap: true} : {}),
+    ...(l.on ? {fillColor: COR.dest} : {}), ...(l.cor && l.cor[j] ? {fillColor: l.cor[j] > 0 ? COR.posF : COR.negF} : {}), ...(l.cinza ? {color: COR.cinza} : {})})))]}, layout: LINC});
+// Números comuns às duas versões
+function dadosRelatorio() {
+  const {b, c, q} = state, p = state.prem, r = R(b, c), on = presetOn(), loa = !!r.loa, cen = on ? on.nome : 'Cenário escolhido', fd = d => nf(d, d), br = (v, d = 2) => neg(v, fd(d));
   const dt = new Date(), data = dt.toLocaleDateString('pt-BR', {day: 'numeric', month: 'long', year: 'numeric'}), dataC = dt.toLocaleDateString('pt-BR');
-  const cen = on ? on.nome : 'Cenário escolhido', fd = d => nf(d, d), br = (v, d = 2) => neg(v, fd(d));
-  const semQ = Math.abs(q - 1) < 1e-9, prod = semQ ? 'Conforme a previsão' : `${br(Math.abs(q - 1) * 100, 0)}% ${q < 1 ? 'abaixo' : 'acima'} da prevista`;
+  const semQ = Math.abs(q - 1) < 1e-9, prod = semQ ? 'Conforme a previsão' : `${br(Math.abs(q - 1) * 100, 0)}% ${q < 1 ? 'abaixo' : 'acima'} da prevista`, ok = r.res >= 0, folga = b - r.brentEq, ab = abertos().length < 12 ? ' dos meses em aberto' : '';
+  const itens = [{rot: 'Resultado do ano', val: (ok ? '+' : '−') + 'R$ ' + bi(Math.abs(r.res)) + ' bi', sub: ok ? 'Excedente financeiro' : 'Insuficiência financeira', cor: ok ? COR.pos : COR.neg},
+    {rot: 'Cobertura', val: f1.format(r.cob * 100) + '%', sub: `Receita de R$ ${bi(r.rio)} bi; necessidade de R$ ${bi(r.need)} bi`},
+    {rot: 'Brent de equilíbrio', val: 'US$ ' + br(r.brentEq), sub: `Ao câmbio de R$ ${br(c)}${semQ ? '' : ', com a produção do cenário'}`},
+    {rot: ok ? 'Folga do Brent' : 'Brent que falta', val: 'US$ ' + br(Math.abs(folga)), sub: ok ? `Queda de ${f1.format(folga / b * 100)}% zera o resultado` : `Alta de ${f1.format(-folga / b * 100)}% zera o resultado`}];
+  return {b, c, q, p, r, on, loa, cen, cenTx: on ? 'cenário ' + on.nome : 'cenário escolhido', br, data, dataC, semQ, prod, ok, folga, ab, itens};
+}
+const cabecalho = (tipo, titulo, sub, curto) => [{text: (curto ? [ORG[0] + ' · ' + ORG[1], ORG[2].replace(/ \(.*\)$/, '')] : ORG).map(s => s.toUpperCase()).join('\n'), style: 'org', ...(curto ? {fontSize: 8.6} : {})}, {canvas: [{type: 'line', x1: 0, y1: 0, x2: 467, y2: 0, lineWidth: 1.6, lineColor: COR.azul}], margin: [0, curto ? 6 : 8, 0, 0]},
+  {text: tipo, style: 'tipo', ...(curto ? {margin: [0, 9, 0, 2]} : {})}, {text: titulo, style: 'titulo'}, ...(sub ? [{text: sub, style: 'subt'}] : [])];
+const ESTILOS = {org: {fontSize: 9.5, bold: true, alignment: 'center', lineHeight: 1.15, color: COR.tinta}, tipo: {fontSize: 10.5, bold: true, alignment: 'center', characterSpacing: 1.2, color: COR.azul, margin: [0, 13, 0, 3]},
+  titulo: {fontSize: 15, bold: true, alignment: 'center', color: COR.tinta, margin: [0, 0, 0, 4]}, subt: {fontSize: 9.5, alignment: 'center', color: COR.cinza, margin: [0, 0, 0, 6]},
+  h2: {fontSize: 11.5, bold: true, color: COR.azul, margin: [0, 11, 0, 4]}, p: {alignment: 'justify', margin: [0, 3, 0, 3]}, cap: {fontSize: 9.5, bold: true, color: COR.tinta, margin: [0, 8, 0, 3]}, leg: {fontSize: 9, alignment: 'justify', color: COR.cinza, margin: [0, 3, 0, 8]}};
+const moldura = (d, tipo, margens, entre = 1.2) => { const nota = {fontSize: 8, color: COR.cinza}, [me, , md] = margens;
+  return {pageSize: 'A4', pageMargins: margens, defaultStyle: {font: 'Roboto', fontSize: 10.5, lineHeight: entre, color: '#111111'}, styles: ESTILOS,
+    header: () => ({columns: [{text: 'Fronteira de Equilíbrio Previdenciário · ' + tipo, ...nota}, {text: 'SEFAZ-RJ · COOPRRP', alignment: 'right', ...nota}], margin: [me, 32, md, 0]}),
+    footer: (pg, n) => ({columns: [{text: `Emitido em ${d.dataC} · ${d.cenTx}`, ...nota}, {text: `Página ${pg} de ${n}`, alignment: 'right', ...nota}], margin: [me, Math.min(22, margens[3] - 24), md, 0]})}; };
+const legFig = (d, tab) => [{text: 'Figura 1. ', bold: true, color: COR.tinta}, `Fronteira de Equilíbrio Previdenciário em 2027 (linha escura), com ${d.semQ ? 'a produção da previsão' : 'produção ' + d.prod.toLowerCase()}${tab ? ' e as premissas da Tabela 2' : ''}. As demais linhas marcam o resultado do ano em R$ bilhões: em vermelho, insuficiência financeira; em azul, excedente financeiro. O ponto cheio é o ${d.cenTx}${d.loa ? ', desenhado pelo modelo' : ', ligado por linha tracejada ao ponto de equilíbrio no mesmo câmbio'}; os círculos, os demais cenários de referência.`];
+const TITULO = 'Fronteira de Equilíbrio Previdenciário: o Brent de equilíbrio do Rioprevidência em 2027';
+function docTecnico(entre = 1.2) {
+  const sv = state.view; state.view = 'metodologia'; renderArtigo(); state.view = sv;
+  const d = dadosRelatorio(), {b, c, q, p, r, on, loa, cen, br} = d;
   const corpo = document.createElement('div'); corpo.innerHTML = $('art').innerHTML; corpo.querySelectorAll('.kick, .art-t, .by').forEach(e => e.remove());
   // no PDF, a Tabela 1 é a projeção em relação à LOA: as tabelas do artigo e as referências a elas sobem um número
-  const mais1 = t => t.replace(/Tabelas (\d+) e (\d+)/g, (m, x, y) => `Tabelas ${+x + 1} e ${+y + 1}`).replace(/Tabela (\d+)/g, (m, x) => `Tabela ${+x + 1}`);
+  const mais1 = t => t.replace(/Tabelas (\d+) e (\d+)/g, (m, x, y) => `Tabelas ${+x + 1} e ${+y + 1}`).replace(/Tabela (\d+)/g, (m, x) => `Tabela ${+x + 1}`).replace(/Figura (\d+)/g, (m, x) => `Figura ${+x + 1}`);
   { const w = document.createTreeWalker(corpo, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) n.nodeValue = mais1(n.nodeValue); }
-  const quadro = [['Cenário', cen + (loa ? ' (receita oficial extraída da legislação orçamentária de 2027)' : '')], ['Brent médio' + (abertos().length < 12 ? ' dos meses em aberto' : ''), 'US$ ' + br(b) + ' por barril'], ['Câmbio médio' + (abertos().length < 12 ? ' dos meses em aberto' : ''), 'R$ ' + br(c) + ' por US$'],
-    ['Preço do barril em reais', 'R$ ' + br(b * c)], ['Produção de petróleo e gás', prod], ['Premissas da necessidade de aporte', altered() ? 'Alteradas em relação ao padrão (Tabela 2)' : 'Padrão (Tabela 2)'],
+  const quadro = [['Cenário', cen + (loa ? ' (receita oficial extraída da legislação orçamentária de 2027)' : '')], ['Brent médio' + d.ab, 'US$ ' + br(b) + ' por barril'], ['Câmbio médio' + d.ab, 'R$ ' + br(c) + ' por US$'],
+    ['Preço do barril em reais', 'R$ ' + br(b * c)], ['Produção de petróleo e gás', d.prod], ['Premissas da necessidade de aporte', altered() ? 'Alteradas em relação ao padrão (Tabela 2)' : 'Padrão (Tabela 2)'],
     ['Receita bruta de R&PE do Estado', 'R$ ' + bi(r.bruta) + ' bilhões'], ['R&PE destinada ao Rioprevidência', 'R$ ' + bi(r.rio) + ' bilhões'], ['Necessidade de aporte', 'R$ ' + bi(r.need) + ' bilhões'],
     ['Resultado', (r.res >= 0 ? 'Excedente financeiro de R$ ' : 'Insuficiência financeira de R$ ') + bi(Math.abs(r.res)) + ' bilhões'], ['Cobertura da necessidade', f1.format(r.cob * 100) + '%'],
     ['Brent de equilíbrio', 'US$ ' + br(r.brentEq)], ['Câmbio de equilíbrio', Number.isFinite(r.cambioEq) ? 'R$ ' + br(r.cambioEq) : 'Sem equilíbrio no Brent do cenário'],
     ['Produção de equilíbrio', `${br(Math.abs(r.prodEq - 1) * 100, 1)}% ${r.prodEq < 1 ? 'abaixo' : 'acima'} da prevista`]];
   const ident = [['Unidade', 'Coordenadoria de Projeções de Receitas Não-Tributárias e de Royalties e Participações Especiais (COOPRRP), Secretaria de Estado de Fazenda do Rio de Janeiro (SEFAZ-RJ)'],
-    ['Assunto', 'Brent de equilíbrio do Rioprevidência em 2027: método e resultado no cenário ' + cen], ['Autoria', 'Rodrigo Martins e Sarah Toledo'], ['Data de emissão', data],
+    ['Assunto', 'Brent de equilíbrio, receita estrutural e piso prudencial do Rioprevidência em 2027: método e resultado no ' + d.cenTx], ['Autoria', 'Rodrigo Martins e Sarah Toledo'], ['Data de emissão', d.data],
     ['Ferramenta', 'Calculadora Fronteira de Equilíbrio Previdenciário, versão 1.0.0'], ...(emUso().rev && !TESTE ? [['Previsão de R&PE', 'Revisão lida em ' + diaDe(emUso().rev.quando)]] : [])];
-  const kv = rows => ({table: {widths: ['40%', '*'], body: rows.map(([k, v]) => [{text: k, bold: true, fillColor: '#F0F0F0'}, {text: v}])}, layout: LIN, fontSize: 10, margin: [0, 2, 0, 8]});
+  const kv = rows => ({table: {widths: ['36%', '*'], body: rows.map(([k, v]) => [{text: k, bold: true, color: COR.cinza, fontSize: 9.5}, {text: v, fontSize: 10}])}, layout: LINKV, margin: [0, 2, 0, 8]});
   const mr = mensal(), tLoa = document.createElement('table'); tLoa.innerHTML = loaHTML(mr);
-  const png = await svgPNG(figFronteira(q, p, b, c, on), 1920, 1140), titulo = 'Fronteira de Equilíbrio Previdenciário: o Brent de equilíbrio do Rioprevidência em 2027';
-  const nota = {fontSize: 8, color: '#555555'};
-  const doc = {pageSize: 'A4', pageMargins: [71, 68, 57, 62],
-    info: {title: 'Relatório técnico - ' + titulo, author: 'Rodrigo Martins e Sarah Toledo', subject: 'Cenário ' + cen, creator: 'Calculadora Fronteira de Equilíbrio Previdenciário'},
-    header: () => ({columns: [{text: 'Fronteira de Equilíbrio Previdenciário · Relatório técnico', ...nota}, {text: 'SEFAZ-RJ · COOPRRP', alignment: 'right', ...nota}], margin: [71, 34, 57, 0]}),
-    footer: (pg, n) => ({columns: [{text: `Emitido em ${dataC} · cenário ${cen}`, ...nota}, {text: `Página ${pg} de ${n}`, alignment: 'right', ...nota}], margin: [71, 24, 57, 0]}),
-    defaultStyle: {font: 'Roboto', fontSize: 10.5, lineHeight: 1.2},
-    styles: {org: {fontSize: 10, bold: true, alignment: 'center', lineHeight: 1.15}, tipo: {fontSize: 12.5, bold: true, alignment: 'center', characterSpacing: .5, margin: [0, 14, 0, 2]},
-      titulo: {fontSize: 14, bold: true, alignment: 'center', margin: [0, 0, 0, 12]}, h2: {fontSize: 11.5, bold: true, margin: [0, 12, 0, 4]}, p: {alignment: 'justify', margin: [0, 3, 0, 3]},
-      cap: {fontSize: 9.5, bold: true, margin: [0, 8, 0, 3]}, leg: {fontSize: 9.5, alignment: 'justify', margin: [0, 3, 0, 8]}},
+  const blocos = pBlocos(corpo), ia = blocos.findIndex(x => x.anexo), anexo = ia < 0 ? [] : blocos.splice(ia), fim = blocos.splice(-2);                       // o fecho acompanha a seção Como citar, para não ficar sozinho numa página
+  const doc = {...moldura(d, 'Nota metodológica', [71, 68, 57, 62], entre),
+    info: {title: 'Nota metodológica - ' + TITULO, author: 'Rodrigo Martins e Sarah Toledo', subject: 'Cenário ' + cen, creator: 'Calculadora Fronteira de Equilíbrio Previdenciário'},
     pageBreakBefore: (no, nos) => no.headlineLevel === 1 && nos.getFollowingNodesOnPage().length === 0,
-    content: [{text: ORG.map(s => s.toUpperCase()).join('\n'), style: 'org'}, {text: 'RELATÓRIO TÉCNICO', style: 'tipo'}, {text: titulo, style: 'titulo'}, kv(ident),
-      {text: 'Quadro-resumo do cenário', style: 'h2', headlineLevel: 1}, kv(quadro),
-      {stack: [{image: png, width: 467, margin: [0, 6, 0, 2]}, {text: [{text: 'Figura 1. ', bold: true}, `Fronteira de Equilíbrio Previdenciário em 2027 (linha preta), com ${semQ ? 'a produção da previsão' : 'produção ' + prod.toLowerCase()} e as premissas da Tabela 2. As faixas indicam o resultado em R$ bilhões: em vermelho, insuficiência financeira; em azul, excedente financeiro. O ponto preto é o cenário ${cen}${loa ? ', desenhado pelo modelo' : ''}; os círculos, os demais cenários de referência.`], style: 'leg'}], unbreakable: true},
+    content: [...cabecalho('NOTA METODOLÓGICA', TITULO), kv(ident),
+      {text: 'Quadro-resumo do cenário', style: 'h2', headlineLevel: 1}, quadros(d.itens), kv(quadro),
+      {stack: [{svg: figFronteira(q, p, b, c, on, loa, 467, 244), width: 467, margin: [0, 8, 0, 2]}, {text: legFig(d, true), style: 'leg'}], unbreakable: true},
       {text: 'Projeção em relação à LOA', style: 'h2', headlineLevel: 1},
-      {text: `Diferença entre o projetado e os valores oficiais da LOA 2027, extraídos da legislação orçamentária. O projetado é o da guia Calculadora mensal, no cenário ${cen}${mr.nRec ? `, com a receita realizada de ${mr.nRec} ${mr.nRec === 1 ? 'mês' : 'meses'}` : ''}. Em azul, diferença favorável ao Rioprevidência; em vermelho, desfavorável.`, style: 'p'},
-      {stack: [{text: 'Tabela 1. Projeção em relação à LOA 2027, no ano, em R$ bilhões, exceto Brent, câmbio e produção', style: 'cap'}, pTab(tLoa)], unbreakable: true},
-      {text: `Na coluna LOA, a necessidade de aporte é a das premissas padrão ao câmbio de R$ ${f2.format(LOA.c)} do PLOA; as demais linhas são os valores oficiais.`, style: 'leg'},
-      ...pBlocos(corpo),
-      {stack: [{text: `Rio de Janeiro, ${data}.`, margin: [0, 0, 0, 10]}, {text: 'Rodrigo Martins', bold: true}, {text: 'Sarah Toledo', bold: true}, {text: 'Pesquisadores criadores da calculadora'}], unbreakable: true, margin: [0, 20, 0, 0]}]};
-  return {doc, nome: `Relatório técnico - Fronteira de Equilíbrio - ${cen}.pdf`};
+      {text: `Diferença entre o projetado e os valores oficiais da LOA 2027, extraídos da legislação orçamentária. O projetado é o da guia Calculadora mensal, no ${d.cenTx}${mr.nRec ? `, com a receita realizada de ${mr.nRec} ${mr.nRec === 1 ? 'mês' : 'meses'}` : ''}. Em azul, diferença favorável ao Rioprevidência; em vermelho, desfavorável. Na coluna LOA, a necessidade de aporte é a das premissas padrão ao câmbio de R$ ${f2.format(LOA.c)} do PLOA; as demais linhas são os valores oficiais.`, style: 'p'},
+      {stack: [{text: 'Tabela 1. Projeção em relação à LOA 2027, no ano, em R$ bilhões, exceto Brent, câmbio e produção', style: 'cap'}, pTab(tLoa, 9.5, LINC)], unbreakable: true},
+      ...blocos,
+      {stack: [...fim, {text: `Rio de Janeiro, ${d.data}.`, margin: [0, 16, 0, 8]}, {text: 'Rodrigo Martins', bold: true}, {text: 'Sarah Toledo', bold: true}, {text: 'Pesquisadores criadores da calculadora', color: COR.cinza}], unbreakable: true}, ...anexo]};
+  return {doc, nome: `Nota metodológica - Fronteira de Equilíbrio - ${cen}.pdf`};
 }
-async function salvarPDF() {
-  const btn = $('btn-rpt'), msg = t => { $('rpt-msg').textContent = t; };
-  btn.disabled = true; msg('Gerando o PDF…');
+// Versão gerencial: uma página com a síntese, os números-chave, a fronteira, os cenários de referência, a conta do ano diante da LOA e as sensibilidades.
+function docGerencial(altFig = 204) {
+  const d = dadosRelatorio(), {b, c, q, p, r, on, loa, cen, br, ok} = d, bil = v => neg(v / 1e9, f2), mi = v => neg(v / 1e6, f0);
+  const cens = PRESETS.map(s => { const x = ajusta(calc(s.b, s.c, q, p), s.b, s.c, q, p); return {s, x, on: !!on && on.k === s.k}; });
+  if (!on) cens.push({s: {nome: 'Cenário escolhido', b, c}, x: r, on: true});
+  const fs = r.dest.fserj > 0 ? 1 - FS.aliq : 1, px = b * c / M.C0, sB = fs * q * M.BETA * c / M.C0, sC = (fs * q * M.BETA * b / M.C0 - p.enc / p.cenc) * .1, sQ = fs * (M.K1 + M.BETA * px) / 100;
+  const needL = n0(DEF) + DEF.enc * LOA.c / DEF.cenc, resL = LOA.rio - needL, dif = (a, l) => { const v = (a - l) / 1e9; return Math.abs(v) < .005 ? f2.format(0) : sgn(v, f2); }, cd = (a, l, bom) => Math.abs(a - l) < 5e6 ? 0 : (a > l) === bom ? 1 : -1;
+  const sintese = `No ${d.cenTx} (Brent de US$ ${br(b)}, câmbio de R$ ${br(c)} e ${d.semQ ? 'a produção da previsão' : 'produção ' + d.prod.toLowerCase()}), a receita de royalties e participação especial do Rioprevidência cobre ${f1.format(r.cob * 100)}% da necessidade de aporte da previdência em 2027: `
+    + (ok ? `excedente financeiro de R$ ${bi(r.res)} bilhões.` : `insuficiência financeira de R$ ${bi(-r.res)} bilhões, a ser coberta por outras fontes do Tesouro.`)
+    + ` O resultado zera com o Brent a US$ ${br(r.brentEq)}, ${f1.format(Math.abs(d.folga) / b * 100)}% ${ok ? 'abaixo' : 'acima'} do cenário.` + (loa ? ' A receita deste cenário é a oficial, extraída da legislação orçamentária de 2027.' : '');
+  const doc = {...moldura(d, 'Relatório gerencial', [71, 52, 57, 40]),
+    info: {title: 'Relatório gerencial - ' + TITULO, author: 'Rodrigo Martins e Sarah Toledo', subject: 'Cenário ' + cen, creator: 'Calculadora Fronteira de Equilíbrio Previdenciário'},
+    content: [...cabecalho('RELATÓRIO GERENCIAL · ' + d.cenTx.toUpperCase(), 'Brent de equilíbrio do Rioprevidência em 2027', null, true),
+      caixa({text: sintese, fontSize: 9.6, alignment: 'justify', lineHeight: 1.2}, [0, 4, 0, 5]), quadros(d.itens),
+      {svg: figFronteira(q, p, b, c, on, loa, 467, altFig), width: 467, margin: [0, 0, 0, 1]},
+      {text: [{text: 'Figura 1. ', bold: true, color: COR.tinta}, `Fronteira de Equilíbrio Previdenciário em 2027 (linha escura). Em vermelho, insuficiência financeira; em azul, excedente financeiro. Ponto cheio: ${d.cenTx}; círculos: ${on ? 'demais ' : ''}cenários de referência.`], style: 'leg', fontSize: 8.3, margin: [0, 2, 0, 2]},
+      {text: 'Tabela 1. Cenários de referência, em R$ bilhões, exceto Brent, câmbio e cobertura', style: 'cap', fontSize: 9, margin: [0, 4, 0, 3]},
+      tabela(['Cenário', 'Brent (US$)', 'Câmbio (R$)', 'Receita do Rioprevidência', 'Necessidade de aporte', 'Resultado', 'Cobertura', 'Brent de equilíbrio (US$)'],
+        cens.map(({s, x, on: sel}) => ({cels: [s.nome, br(s.b), br(s.c), bil(x.rio), bil(x.need), sgn(x.res / 1e9, f2), f1.format(x.cob * 100) + '%', br(x.brentEq)], on: sel, forte: sel, cor: sel ? null : [0, 0, 0, 0, 0, x.res >= 0 ? 1 : -1]})), {fs: 8.6, widths: ['auto', '*', '*', 62, 58, '*', '*', 62], semQuebra: true}),
+      {columns: [{width: 262, stack: [{text: 'Tabela 2. Conta do ano no cenário e na LOA 2027, em R$ bilhões', style: 'cap', fontSize: 9, margin: [0, 8, 0, 3]},
+          tabela(['Linha', 'Cenário', 'LOA', 'Diferença'], [{cels: ['Receita bruta de R&PE do Estado', bil(r.bruta), bil(LOA.bruta), dif(r.bruta, LOA.bruta)]}, {cels: ['Destinações obrigatórias', bil(r.vinc), bil(LOA.bruta - LOA.rio), dif(r.vinc, LOA.bruta - LOA.rio)], cinza: true},
+            {cels: ['R&PE do Rioprevidência', bil(r.rio), bil(LOA.rio), dif(r.rio, LOA.rio)], forte: true, cor: [0, 0, 0, cd(r.rio, LOA.rio, true)]}, {cels: ['Necessidade de aporte', bil(r.need), bil(needL), dif(r.need, needL)], cor: [0, 0, 0, cd(r.need, needL, false)]},
+            {cels: ['Resultado', sgn(r.res / 1e9, f2), sgn(resL / 1e9, f2), dif(r.res, resL)], forte: true, cor: [0, 0, 0, cd(r.res, resL, true)]}], {fs: 8.6})]},
+        {width: '*', stack: [{text: 'Tabela 3. Efeito no resultado, em R$ milhões', style: 'cap', fontSize: 9, margin: [0, 8, 0, 3]},
+          tabela(['Variação', 'Efeito'], [{cels: ['US$ 1 no Brent', mi(sB)]}, {cels: ['R$ 0,10 no câmbio', mi(sC)]}, {cels: ['1% na produção', mi(sQ)]}], {fs: 8.6}),
+          {text: fs < 1 ? 'Com 30% de cada ganho destinado ao FSERJ.' : 'Sem aporte ao FSERJ neste cenário.', fontSize: 7.8, color: COR.cinza, margin: [0, 4, 0, 0]}]}], columnGap: 16},
+      {text: [{text: 'Método e fontes. ', bold: true}, `Receita pelo modelo de previsão de R&PE do Estado${abertos().length < 12 ? ', com os meses já realizados' : ''}; na coluna LOA, receita oficial extraída da legislação orçamentária de 2027.${txFontes()} Método completo, premissas e limites no nota metodológica da calculadora.`], fontSize: 7.8, color: COR.cinza, alignment: 'justify', margin: [0, 7, 0, 0]},
+      {text: [`Rio de Janeiro, ${d.data}. `, {text: 'Rodrigo Martins e Sarah Toledo', bold: true}, ', pesquisadores criadores da calculadora.'], fontSize: 8.8, margin: [0, 6, 0, 0]}]};
+  return {doc, nome: `Relatório gerencial - Fronteira de Equilíbrio - ${cen}.pdf`};
+}
+async function salvarPDF(tipo) {
+  const bts = [$('btn-rpt'), $('btn-rpt-g')], msg = t => { $('rpt-msg').textContent = t; };
+  for (const x of bts) x.disabled = true; msg('Gerando o PDF…');
   try {
     let pm;
     try { pm = await carregaPdfmake(); } catch (e) { msg('O gerador de PDF não carregou. Verificar a conexão com a internet e tentar de novo.'); return; }
-    const {doc, nome} = await docRelatorio(), blob = await pm.createPdf(doc).getBlob();
+    let {doc, nome} = tipo === 'gerencial' ? docGerencial() : docTecnico(), blob = await pm.createPdf(doc).getBlob();
+    const pags = async x => ((await x.text()).match(/\/Type\s*\/Page(?![s\w])/g) || []).length;
+    if (tipo === 'gerencial') for (let alt = 194; alt >= 144 && await pags(blob) > 1; alt -= 10) blob = await pm.createPdf(docGerencial(alt).doc).getBlob();      // gerencial: uma página; se passar, a figura é refeita mais baixa
+    else { const n0 = await pags(blob); for (const entre of [1.17, 1.14]) { const outro = await pm.createPdf(docTecnico(entre).doc).getBlob(); if (await pags(outro) < n0) { blob = outro; break; } } }   // técnico: entrelinha um pouco menor se isso poupar a última página
     if (emQuadro) {
       const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
       if (!dl) { msg('Neste visualizador não é possível salvar arquivos. Abrir a página no navegador, pelo endereço do GitHub Pages ou pelo arquivo salvo, para gerar o PDF.'); return; }
@@ -1126,10 +1329,10 @@ async function salvarPDF() {
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 10000); msg('PDF salvo.');
     }
   } catch (e) { msg('Não foi possível gerar o PDF.'); }
-  finally { btn.disabled = false; }
+  finally { for (const x of bts) x.disabled = false; }
 }
-{ $('btn-rpt').addEventListener('click', salvarPDF); }
-function refresh() { renderNumbers(); drawMap(); drawTable(); renderMensal(); renderArtigo(); }
+{ $('btn-rpt').addEventListener('click', () => salvarPDF('tecnico')); $('btn-rpt-g').addEventListener('click', () => salvarPDF('gerencial')); }
+function refresh() { renderNumbers(); drawMap(); drawTable(); renderMensal(); renderPrudencial(); renderArtigo(); }
 const snap = (v, ref) => Math.abs(v - ref) < .005 ? ref : v;   // valores com duas casas na tela: 88,39 e 5,54 são as médias mensais da Revisão, usadas sem arredondar
 function set(ch, from) {
   if (ch.b != null) state.b = ch.exato ? clamp(ch.b, XB[0], XB[1]) : snap(clamp(ch.b, XB[0], XB[1]), M.B0);
@@ -1214,7 +1417,7 @@ const AA = (d = 0) => String((MM.ano + d) % 100).padStart(2, '0');
 const PEM = i => (i < 2 ? 'fev/' : i < 5 ? 'mai/' : i < 8 ? 'ago/' : i < 11 ? 'nov/' : 'fev/') + AA(i < 11 ? 0 : 1);   // mês de caixa da PE de cada mês de produção
 
 function mensal() {
-  const {b, c, q, prem: p} = state, flat = ms.perfil === 'const', loa = ehLoa(b, c, q), adj = k => loa ? LOA_ADJ[k] : 0;   // no cenário PLOA: trajetória e receita oficiais; o que for alterado desloca a receita pelas respostas do modelo
+  const {b, c, q, prem: p} = state, loa = ehLoa(b, c, q), pru = !loa && ehPru(b, c, q), flat = pru || ms.perfil === 'const', adj = k => loa ? LOA_ADJ[k] : 0;   // no cenário PLOA: trajetória e receita oficiais; o que for alterado desloca a receita pelas respostas do modelo
   const def = loa ? {b: LOA.bm.slice(), c: LOA.cm.slice(), q: IDX.map(() => 1)}
     : {b: MM.b0.map((v, i) => !MM.ab[i] ? v : flat ? b : v * b / M.B0), c: MM.c0.map((v, i) => !MM.ab[i] ? v : flat ? c : v * c / M.C0), q: IDX.map(() => q)}, P = {};   // mês já realizado na previsão fica com o valor dela
   for (const k of ['b', 'c', 'q']) P[k] = IDX.map(i => realv(k, i) ?? ms.prev[k][i] ?? def[k][i]);
@@ -1240,7 +1443,7 @@ function mensal() {
   // conta do ano: receita bruta e destinações pelos meses de produção; no PLOA, valores oficiais deslocados pelas respostas do modelo
   const md = mesDest(P.b, P.c, P.q), conta = Object.fromEntries(Object.keys(MD).map(k => [k, md[k] + (loa ? LOA_ADJD[k] : 0)])); conta.fserj = fserj;
   conta.dif = sum(rows.map(r => r.recR != null ? r.recR - r.calc : 0));
-  return {conta, loa, def, P, rows, rec: tot('rec'), need: tot('need'), res: acc, ben: tot('ben'), con: tot('con'), enc: tot('enc'), calc: tot('calc'),
+  return {conta, loa, pru, def, P, rows, rec: tot('rec'), need: tot('need'), res: acc, ben: tot('ben'), con: tot('con'), enc: tot('enc'), calc: tot('calc'),
           nRec: rows.filter(r => r.recR != null).length, recReal: sum(rows.map(r => r.recR ?? 0)), aberto, beq, fserj};
 }
 
@@ -1356,8 +1559,9 @@ function renderMensal() {
   const on = presetOn(), v = pct();
   $('m-cen-v').textContent = on ? on.nome : 'Escolhido na guia Calculadora';
   $('m-cen').textContent = `Brent médio de US$ ${f2.format(state.b)}, câmbio médio de R$ ${f2.format(state.c)} e produção ${v ? pctTxt() + '% sobre a previsão' : 'conforme a previsão'}.`;
-  $('m-perf-txt').textContent = mr.loa ? 'No cenário PLOA, o previsto segue a trajetória mensal e a receita oficiais; valores alterados ou realizados deslocam essa receita pelas respostas do modelo.' : ms.perfil === 'const' ? 'Todos os meses recebem o Brent e o câmbio médios do cenário.' : 'Cada mês mantém a proporção da trajetória da Revisão; sem alterações nos meses, o resultado do ano é o mesmo da guia Calculadora.';
-  for (const o of document.querySelectorAll('#v-mensal .seg button')) { o.disabled = mr.loa; o.setAttribute('aria-pressed', !mr.loa && o.dataset.perfil === ms.perfil); }
+  $('m-perf-txt').textContent = mr.loa ? 'No cenário PLOA, o previsto segue a trajetória mensal e a receita oficiais; valores alterados ou realizados deslocam essa receita pelas respostas do modelo.'
+    : mr.pru ? 'No cenário Prudencial 80%, todos os meses recebem o Brent e o câmbio do piso prudencial; sem alterações nos meses, o resultado do ano é o mesmo da guia Calculadora.' : ms.perfil === 'const' ? 'Todos os meses recebem o Brent e o câmbio médios do cenário.' : 'Cada mês mantém a proporção da trajetória da Revisão; sem alterações nos meses, o resultado do ano é o mesmo da guia Calculadora.';
+  for (const o of document.querySelectorAll('#v-mensal .seg button')) { o.disabled = mr.loa || mr.pru; o.setAttribute('aria-pressed', mr.pru ? o.dataset.perfil === 'const' : !mr.loa && o.dataset.perfil === ms.perfil); }
   if (state.view !== 'mensal') return;
   if (!mIn) buildMensal();
   for (const e of mIn) { const t = e.dataset.t, k = e.dataset.k, i = +e.dataset.i, F = FLD[k], val = t === 'prev' ? ms.prev[k][i] : realv(k, i);
@@ -1706,7 +1910,10 @@ const XL = (() => {
           if (!igualV(v, cel.v)) dif.push({aba: s.nome, cel: a1(cel.r, cel.c), excel: isE(cel.v) ? cel.v.e : cel.v, aqui: isE(v) ? v.e : v, f: cel.f}); } }
       return {n, dif};
     }
-    return {sheets, aba: n => porNome.get(n.toLowerCase()) || null, val, limpa, confere, faltam,
+    // Célula para a qual aponta uma fórmula que é só uma ligação (=Aba!Célula); null se a fórmula for outra coisa.
+    const alvo = (sh, r, c) => { const cel = sh.cells.get(K(r, c)); if (!cel || cel.f == null || cel.ext) return null; const nd = astDe(cel.f); if (nd.t !== 'ref') return null;
+      const s = abaDe(nd, {sh}); return s ? {sh: s, r: nd.ar ? nd.r : nd.r + cel.dr, c: nd.ac ? nd.c : nd.c + cel.dc} : null; };
+    return {sheets, aba: n => porNome.get(n.toLowerCase()) || null, val, limpa, confere, faltam, alvo,
       fixa: (sh, r, c, v) => { sh.ov.set(K(r, c), v); }, escala: (sh, r, c, f) => { if (f === 1) sh.mult.delete(K(r, c)); else sh.mult.set(K(r, c), f); },
       solta: () => { for (const s of sheets) { s.ov.clear(); s.mult.clear(); } }};
   }
@@ -1727,7 +1934,7 @@ const XL = (() => {
 })();
 
 // ---------- atualização do modelo a partir da planilha de previsão de R&PE ----------
-// Localiza entradas e saídas pelos rótulos, recalcula a planilha com Brent e produção alterados mês a mês e mede a resposta da receita.
+// Localiza entradas e saídas (pela guia Calculadora da planilha ou, sem ela, pelos rótulos das abas), recalcula a planilha com Brent e produção alterados mês a mês e mede a resposta da receita.
 const ATU = (() => {
   const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
   const MES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -1737,23 +1944,58 @@ const ATU = (() => {
   const LIN = [['bruta', /^receita de r&pe$/], ['pasep', /^pasep$/], ['mun', /^transferencia( aos| a)? municipios$/], ['fecam', /^fecam( petroleo)?$/], ['fised', /^fised$/], ['funpdec', /^funpdec$/],
                ['fs', /^fundo soberano$/], ['rioPlan', /^r&pe rioprevidencia$/]];
   const NOMES = {bruta: 'RECEITA DE R&PE', pasep: 'PASEP', mun: 'Transferência Municípios', fecam: 'FECAM Petróleo', fised: 'FISED', rioPlan: 'R&PE Rioprevidência'};
+  // Guia Calculadora: rótulos da coluna A que a página procura
+  const GUIA = 'calculadora', GLIN = [['bruta', 'receita bruta de r&pe', 'Receita bruta de R&PE'], ['pasep', 'pasep', 'PASEP'], ['mun', 'municipios', 'Municípios'], ['fecam', 'fecam', 'FECAM'], ['fised', 'fised', 'FISED'],
+    ['funpdec', 'funpdec', 'FUNPDEC'], ['rioGuia', 'r&pe rioprevidencia, antes do fserj', 'R&PE Rioprevidência, antes do FSERJ']];
+  const GCONF = {rioPlan: 'linha r&pe rioprevidencia da aba receita de part. gov.', fs: 'fundo soberano calculado na planilha', fsBase: 'base de 2026 do fundo soberano na planilha'};
+  const g = (sh, r, c) => { const cel = sh.cells.get(XL.K(r, c)); return cel ? cel.v : null; };
+  // Os doze meses de produção vão de novembro a outubro; devolve o ano de caixa.
+  const anoDe = (datas, onde) => { const dts = datas.map(dataDe);
+    for (const i of I12) if (dts[i].getUTCMonth() !== (10 + i) % 12 || (i && (dts[i] - dts[i - 1]) / 864e5 > 31)) falha(`Os doze meses de produção da ${onde} não vão de novembro a outubro.`);
+    return dts[11].getUTCFullYear(); };
+  const previsao = (sh, r, c) => { const cel = sh.cells.get(XL.K(r, c)); return !!cel && cel.f != null && !cel.ext && cel.f.indexOf('!') >= 0; };      // célula de produção que busca a previsão em outra aba
 
   // Onde estão, na planilha, Brent e câmbio por mês, a produção prevista e as linhas da receita.
+  // eb e ec: células de entrada de Brent e câmbio de cada mês; prod: células de produção prevista de cada mês; sai: aba e linha de cada saída; MC: colunas dos meses de caixa.
   function descreve(wb) {
+    const guia = wb.sheets.find(s => norm(s.nome) === GUIA);
+    return guia ? pelaGuia(wb, guia) : pelosRotulos(wb);
+  }
+  function pelaGuia(wb, gs) {
+    const erro = m => falha('Guia Calculadora: ' + m), colA = new Map();
+    for (const cel of gs.cells.values()) if (cel.c === 0 && typeof cel.v === 'string' && cel.v.trim() && !colA.has(norm(cel.v))) colA.set(norm(cel.v), cel.r);
+    const hp = colA.get('mes de producao'); if (hp == null) erro('linha "Mês de produção" não encontrada na coluna A.');
+    const datas = [], b0 = [], c0 = [], eb = [], ec = [], prod = I12.map(() => []);
+    for (const i of I12) { const r = hp + 1 + i, d = g(gs, r, 0), b = g(gs, r, 1), c = g(gs, r, 2);
+      if (typeof d !== 'number' || typeof b !== 'number' || typeof c !== 'number' || !(b > 0) || !(c > 0)) erro(`mês, Brent ou câmbio ausente na linha ${r + 1}.`);
+      const tb = wb.alvo(gs, r, 1), tc = wb.alvo(gs, r, 2); if (!tb || !tc) erro(`Brent e câmbio da linha ${r + 1} precisam ser ligações com as células de entrada do modelo.`);
+      datas.push(Math.round(d)); b0.push(b); c0.push(c); eb.push([tb.sh, tb.r, tb.c]); ec.push([tc.sh, tc.r, tc.c]);
+      for (const [ci, rot] of [[3, 'petróleo'], [5, 'gás']]) { const a = wb.alvo(gs, r, ci), z = wb.alvo(gs, r, ci + 1);                                 // cabeçalho e total do mês, na aba de produção
+        if (!a || !z || a.sh !== z.sh || a.c !== z.c || !(z.r > a.r)) erro(`produção de ${rot} na linha ${r + 1}: as duas células precisam ser ligações com o cabeçalho e com o total do mesmo mês.`);
+        if (Math.round(g(a.sh, a.r, a.c)) !== Math.round(d)) erro(`produção de ${rot} na linha ${r + 1}: o cabeçalho ligado não é o do mês da linha.`);
+        for (let rr = a.r + 1; rr < z.r; rr++) if (previsao(a.sh, rr, a.c)) prod[i].push([a.sh, rr, a.c]); } }
+    const ano = anoDe(datas, 'guia Calculadora');
+    let hm = null; for (const cel of gs.cells.values()) if (typeof cel.v === 'string' && norm(cel.v) === 'janeiro' && (!hm || cel.r < hm.r)) hm = cel;
+    if (!hm) erro('cabeçalho com os meses de caixa (Janeiro a Dezembro) não encontrado.');
+    for (const k of I12) if (norm(g(gs, hm.r, hm.c + k) ?? '') !== MES[k]) erro('cabeçalho dos meses de caixa fora de ordem.');
+    const sai = {};
+    for (const [k, rot, nome] of GLIN) { const r = colA.get(rot); if (r == null) erro(`linha "${nome}" não encontrada na coluna A.`); sai[k] = [gs, r]; }
+    { const r = colA.get(GCONF.rioPlan); if (r != null) sai.rioPlan = [gs, r]; }
+    const rf = colA.get(GCONF.fs), rb = colA.get(GCONF.fsBase), fv = rf != null ? g(gs, rf, 1) : null, fb = rb != null ? g(gs, rb, 1) : null;
+    return {guia: true, datas, b0, c0, ano, eb, ec, prod, sai, MC: I12.map(k => hm.c + k), fsPlan: typeof fv === 'number' ? {valor: fv, base: typeof fb === 'number' ? fb : null} : null};
+  }
+  function pelosRotulos(wb) {
     const aba = (n, rot) => wb.sheets.find(s => norm(s.nome) === n) || falha(`Aba "${rot}" não encontrada na planilha.`);
     const cb = aba('cambio&brent', 'Cambio&Brent'), rec = aba('receita de part. gov.', 'Receita de Part. Gov.');
-    const g = (sh, r, c) => { const cel = sh.cells.get(XL.K(r, c)); return cel ? cel.v : null; };
     // Brent e câmbio: colunas sob "Preço Brent" e "Câmbio", com a data do mês de produção à esquerda
     let hb = null; for (const cel of cb.cells.values()) if (typeof cel.v === 'string' && /^preco brent/.test(norm(cel.v)) && (!hb || cel.r < hb.r)) hb = cel;
     if (!hb || hb.c < 1) falha('Coluna "Preço Brent" não encontrada na aba Cambio&Brent.');
     if (typeof g(cb, hb.r, hb.c + 1) !== 'string' || !/^cambio/.test(norm(g(cb, hb.r, hb.c + 1)))) falha('Coluna de câmbio não encontrada ao lado de "Preço Brent".');
-    const datas = [], b0 = [], c0 = [];
+    const datas = [], b0 = [], c0 = [], eb = [], ec = [];
     for (const i of I12) { const r = hb.r + 1 + i, d = g(cb, r, hb.c - 1), b = g(cb, r, hb.c), c = g(cb, r, hb.c + 1);
       if (typeof d !== 'number' || typeof b !== 'number' || typeof c !== 'number' || !(b > 0) || !(c > 0)) falha(`Brent, câmbio ou data ausente na linha ${r + 1} da aba Cambio&Brent.`);
-      datas.push(Math.round(d)); b0.push(b); c0.push(c); }
-    const dts = datas.map(dataDe);
-    for (const i of I12) if (dts[i].getUTCMonth() !== (10 + i) % 12 || (i && (dts[i] - dts[i - 1]) / 864e5 > 31)) falha('Os doze meses de produção da aba Cambio&Brent não vão de novembro a outubro.');
-    const ano = dts[11].getUTCFullYear();
+      datas.push(Math.round(d)); b0.push(b); c0.push(c); eb.push([cb, r, hb.c]); ec.push([cb, r, hb.c + 1]); }
+    const ano = anoDe(datas, 'aba Cambio&Brent');
     // linhas da receita: cabeçalho com os meses de caixa e rótulos à esquerda
     let hm = null; for (const cel of rec.cells.values()) if (typeof cel.v === 'string' && norm(cel.v) === 'janeiro' && (!hm || cel.r < hm.r)) hm = cel;
     if (!hm) falha('Cabeçalho com os meses (Janeiro a Dezembro) não encontrado na aba Receita de Part. Gov.');
@@ -1764,35 +2006,38 @@ const ATU = (() => {
     const iB = linhas.findIndex(([, t]) => LIN[0][1].test(t)); if (iB < 0) falha(`Linha "${NOMES.bruta}" não encontrada na aba Receita de Part. Gov.`);
     lin.bruta = linhas[iB][0];
     for (const [k, re] of LIN.slice(1)) { const x = linhas.find(([r, t]) => r > lin.bruta && r < lin.bruta + 40 && re.test(t)); if (x) lin[k] = x[0]; else if (NOMES[k]) falha(`Linha "${NOMES[k]}" não encontrada abaixo de "${NOMES.bruta}".`); }
+    const sai = {}; for (const k of ['bruta', 'pasep', 'mun', 'fecam', 'fised', 'funpdec', 'rioPlan']) if (lin[k] != null) sai[k] = [rec, lin[k]];
     // produção prevista: nas abas de produção, células dos meses que buscam a previsão em outra aba
     const prod = I12.map(() => []);
     for (const [n, rotulo] of [['prod. petroleo', 'Prod. Petróleo'], ['prod. gas', 'Prod. Gás']]) { const sh = aba(n, rotulo); let hr = -1, cols = null;
       for (let r = 0; r <= Math.min(12, sh.maxR) && hr < 0; r++) { const m = new Map(); for (let c = 0; c <= sh.maxC; c++) { const v = g(sh, r, c); if (typeof v === 'number') { const i = datas.indexOf(Math.round(v)); if (i >= 0 && !m.has(i)) m.set(i, c); } }
         if (m.size === 12) { hr = r; cols = m; } }
       if (hr < 0) falha(`Cabeçalho com os doze meses de produção não encontrado na aba ${rotulo}.`);
-      for (const cel of sh.cells.values()) if (cel.r > hr && cel.f != null && !cel.ext && cel.f.indexOf('!') >= 0) for (const [i, c] of cols) if (c === cel.c) prod[i].push([sh, cel.r, cel.c]); }
+      for (const cel of sh.cells.values()) if (cel.r > hr && previsao(sh, cel.r, cel.c)) for (const [i, c] of cols) if (c === cel.c) prod[i].push([sh, cel.r, cel.c]); }
     // Fundo Soberano calculado na própria planilha, se houver, só para conferência
     let fsPlan = null; for (const cel of cb.cells.values()) if (typeof cel.v === 'string' && norm(cel.v) === 'fundo soberano') { const v = g(cb, cel.r + 1, cel.c), b = g(cb, cel.r + 1, cel.c + 1); if (typeof v === 'number') fsPlan = {valor: v, base: typeof b === 'number' ? b : null}; }
-    return {cb, rec, hb, datas, b0, c0, ano, hm, lin, prod, fsPlan, MC: I12.map(k => hm.c + k)};
+    return {guia: false, datas, b0, c0, ano, eb, ec, prod, sai, MC: I12.map(k => hm.c + k), fsPlan};
   }
 
   // Linhas da receita por mês de caixa, lidas com a função dada (valor recalculado ou valor guardado).
   function linhasDe(d, pega) {
-    const o = {};
-    for (const k of ['bruta', 'pasep', 'mun', 'fecam', 'fised', 'funpdec']) if (d.lin[k] != null) o[k] = d.MC.map(c => { const v = pega(d.rec, d.lin[k], c);
-      if (typeof v !== 'number' && v !== null && v !== '') falha(`Valor não numérico na célula ${XL.a1(d.lin[k], c)} da aba Receita de Part. Gov.`); return typeof v === 'number' ? v : 0; });
+    const o = {}, le = k => { const [sh, r] = d.sai[k]; return d.MC.map(c => { const v = pega(sh, r, c);
+      if (typeof v !== 'number' && v !== null && v !== '') falha(`Valor não numérico na célula ${XL.a1(r, c)} da aba ${sh.nome}.`); return typeof v === 'number' ? v : 0; }); };
+    for (const k of ['bruta', 'pasep', 'mun', 'fecam', 'fised', 'funpdec']) if (d.sai[k]) o[k] = le(k);
     if (!o.funpdec) { o.funpdec = o.fised.map(v => v * .014); o.fecam = o.fecam.map((v, k) => v - o.funpdec[k]); }       // planilha sem linha de FUNPDEC: 1,4% do FISED, retirado do FECAM
     o.rio = o.bruta.map((v, k) => v - o.pasep[k] - o.mun[k] - o.fecam[k] - o.fised[k] - o.funpdec[k]);                 // receita líquida do Rioprevidência antes do FSERJ
+    if (d.sai.rioGuia) { const x = le('rioGuia'), k = I12.find(k => Math.abs(x[k] - o.rio[k]) > 1);                     // na guia, essa linha tem de ser a receita bruta menos as destinações
+      if (k != null) falha(`Guia Calculadora: a linha "R&PE Rioprevidência, antes do FSERJ" não é a receita bruta menos as destinações (${MES[k]}).`); }
     return o;
   }
-  const guardado = (sh, r, c) => { const cel = sh.cells.get(XL.K(r, c)); return cel ? cel.v : null; };
+  const guardado = (sh, r, c) => g(sh, r, c);
   const LS = ['bruta', 'pasep', 'mun', 'fecam', 'fised', 'funpdec', 'rio'];
 
   // Calibração: base, US$ 10 a mais no Brent de cada mês, 20% a mais na produção prevista de cada mês e trajetórias mistas de conferência.
   async function calibra(wb, passo) {
-    const d = descreve(wb), {cb, hb, b0, c0, prod} = d, um = I12.map(() => 1);
+    const d = descreve(wb), {b0, c0, prod} = d, um = I12.map(() => 1);
     const pausa = async (t, f) => { if (passo) await passo(t, f); };
-    const poe = (b, c, q) => { wb.solta(); for (const i of I12) { if (b[i] !== b0[i]) wb.fixa(cb, hb.r + 1 + i, hb.c, b[i]); if (c[i] !== c0[i]) wb.fixa(cb, hb.r + 1 + i, hb.c + 1, c[i]); if (q[i] !== 1) for (const [sh, r, cc] of prod[i]) wb.escala(sh, r, cc, q[i]); } };
+    const poe = (b, c, q) => { wb.solta(); for (const i of I12) { if (b[i] !== b0[i]) wb.fixa(...d.eb[i], b[i]); if (c[i] !== c0[i]) wb.fixa(...d.ec[i], c[i]); if (q[i] !== 1) for (const [sh, r, cc] of prod[i]) wb.escala(sh, r, cc, q[i]); } };
     const mede = (b, c, q) => { poe(b, c, q); wb.limpa(); return linhasDe(d, wb.val); };
     await pausa('Recalculando a planilha', .05);
     const base = mede(b0, c0, um), cf = wb.confere(false);
@@ -1821,17 +2066,17 @@ const ATU = (() => {
     const {b0, c0} = d, ab = I12.map(i => soma(I12.map(k => Math.abs(G.bruta[i][k]) * b0[i] * c0[i] + Math.abs(H.bruta[i][k]))) > 1);    // meses de produção que ainda respondem (não realizados)
     const nAb = ab.filter(Boolean).length, sel = I12.filter(i => ab[i]);
     if (!nAb) falha('A planilha não tem mês de produção em aberto: a receita do ano já está toda realizada.');
-    if (!sel.some(i => d.prod[i].length)) falha('Previsão de produção dos meses em aberto não localizada nas abas Prod. Petróleo e Prod. Gás.');
+    if (!sel.some(i => d.prod[i].length)) falha('Previsão de produção dos meses em aberto não localizada nas abas de produção.');
     const B0 = soma(sel.map(i => b0[i])) / nAb, C0 = soma(sel.map(i => c0[i])) / nAb;                                       // médias dos meses que ainda respondem
     const k0 = L => soma(A[L]), k1 = L => soma(I12.map(i => soma(H[L][i]))), be = L => soma(I12.map(i => soma(G[L][i]) * b0[i] * c0[i])) / B0;
     const M = {K0: k0('rio'), K1: k1('rio'), BETA: be('rio'), T0: k0('bruta'), T1: k1('bruta'), BETA_T: be('bruta'), C0, B0};
     const DEST = {}; for (const L of ['pasep', 'mun', 'fecam', 'fised']) DEST[L] = [k0(L), k1(L), be(L)]; DEST.fserj = [0, 0, 0]; DEST.funpdec = [k0('funpdec'), k1('funpdec'), be('funpdec')];
-    const E = []; for (const i of I12) for (const k of I12) { const g = G.rio[i][k], h = H.rio[i][k]; if (Math.abs(g) * b0[i] * c0[i] + Math.abs(h) > .5) E.push([i, k, g, h]); }
+    const E = []; for (const i of I12) for (const k of I12) { const gg = G.rio[i][k], h = H.rio[i][k]; if (Math.abs(gg) * b0[i] * c0[i] + Math.abs(h) > .5) E.push([i, k, gg, h]); }
     const MD = {}; for (const L of ['bruta', 'pasep', 'mun', 'fecam', 'fised', 'funpdec']) MD[L] = {a: k0(L), g: I12.map(i => soma(G[L][i])), h: I12.map(i => soma(H[L][i]))};
-    const plan = d.lin.rioPlan != null ? d.MC.map(c => { const v = guardado(d.rec, d.lin.rioPlan, c); return typeof v === 'number' ? v : 0; }) : null;
+    const plan = d.sai.rioPlan ? d.MC.map(c => { const v = guardado(...d.sai.rioPlan, c); return typeof v === 'number' ? v : 0; }) : null;
     const fx = I12.map(k => !E.some(e => e[1] === k));                                                                       // meses de caixa que já não respondem: receita realizada
     return {M, DEST, MM: {A: A.rio.slice(), E, b0: b0.slice(), c0: c0.slice()}, MD, ab, fx,
-      info: {ano: d.ano, abertos: nAb, semFunpdec: d.lin.funpdec == null, semProd: sel.filter(i => !d.prod[i].length).length, celulas: conf.celulas, residuo: conf.residuo, bruta: soma(base.bruta), rio: soma(base.rio),
+      info: {ano: d.ano, abertos: nAb, guia: d.guia, semFunpdec: !d.sai.funpdec, semProd: sel.filter(i => !d.prod[i].length).length, celulas: conf.celulas, residuo: conf.residuo, bruta: soma(base.bruta), rio: soma(base.rio),
              dest: Object.fromEntries(['pasep', 'mun', 'fecam', 'fised', 'funpdec'].map(L => [L, soma(base[L])])), rioM: base.rio.slice(),
              rioPlan: plan ? soma(plan) : null, difMes: plan ? Math.max(...I12.map(k => Math.abs(plan[k] - base.rio[k]))) : null, fsPlan: d.fsPlan}};
   }
@@ -1842,7 +2087,7 @@ const ATU = (() => {
     if (!(soma(o.bruta) > 0) || !(soma(o.rio) > 0)) falha('A planilha não traz os valores calculados da receita. Abrir e salvar o arquivo no Excel antes de carregar.');
     return {b: r2(soma(d.b0) / 12), c: r2(soma(d.c0) / 12), bruta: soma(o.bruta), rio: soma(o.rio),
       dest: {pasep: soma(o.pasep), mun: soma(o.mun), fecam: soma(o.fecam), fised: soma(o.fised), fserj: 0, funpdec: soma(o.funpdec)}, bm: d.b0.slice(), cm: d.c0.slice(), rioM: o.rio.slice(),
-      info: {ano: d.ano, semFunpdec: d.lin.funpdec == null}};
+      info: {ano: d.ano, guia: d.guia, semFunpdec: !d.sai.funpdec}};
   }
   return {calibra, leLoa, descreve};
 })();
@@ -1883,7 +2128,7 @@ function aplicaModelo() {
   Object.assign(LOA, {b: l.b, c: l.c, bruta: l.bruta, rio: l.rio, dest: {...l.dest}, bm: l.bm.slice(), cm: l.cm.slice(), rioM: l.rioM.slice()});
   [LOA_ADJ, LOA_ADJD] = loaAdj();
   BASE.b = M.B0; BASE.c = M.C0;
-  for (const s of PRESETS) { if (s.k === 'base') { s.b = BASE.b; s.c = BASE.c; } if (s.k === 'ploa') { s.b = LOA.b; s.c = LOA.c; } }
+  for (const s of PRESETS) { if (s.k === 'base') { s.b = BASE.b; s.c = BASE.c; } if (s.k === 'ploa') { s.b = LOA.b; s.c = LOA.c; } if (s.k === 'prudencial') { s.b = NIV.piso * NIV.fat / M.C0; s.c = M.C0; } }
   for (const k of ['b', 'c', 'rec']) REAL[k] = {};
   for (const i of IDX) if (!MM.ab[i]) { REAL.b[i] = MM.b0[i]; REAL.c[i] = MM.c0[i]; }            // Brent e câmbio dos meses de produção já fechados
   for (const k of IDX) if (k < 11 && r.fx[k]) REAL.rec[k] = MM.A[k];                               // receita dos meses de caixa já realizados
@@ -1897,14 +2142,14 @@ function salvaLocal() { try { if (LOCAL.rev || LOCAL.loa) localStorage.setItem(K
 
 // Textos da página que citam números ou meses do modelo
 function renderTextos() {
-  const a = abertos(), nF = 12 - a.length, pxR = BASE.b * BASE.c, pes = PRESETS.find(s => s.k === 'pessimista'), oti = PRESETS.find(s => s.k === 'otimista');
+  const a = abertos(), nF = 12 - a.length, pxR = BASE.b * BASE.c, pru = preset('prudencial'), oti = preset('otimista');
   const rel = s => { const d = (s.b * s.c / pxR - 1) * 100; return `cerca de ${f0.format(Math.abs(d))}% ${d < 0 ? 'abaixo' : 'acima'}`; }, lb = rotMedia();
   $('lb-b').textContent = lb; $('lb-c').textContent = lb;
   $('mp-lead').textContent = `Meses de ${MM.prod[0]} a ${MM.prod[11]}, que geram a receita de ${MM.ano}.${nF ? ' Os meses já realizados na previsão vêm preenchidos na coluna Realizado.' : ''} As duas últimas colunas mostram o mês em que a produção entra no caixa.`;
   $('n-rev').textContent = (nF ? `Brent e câmbio médios dos meses de produção ainda sem valor realizado (${lb.replace(/^(média|valor) d[eo]s? /, '')}); os demais entram com os valores realizados que a previsão traz.`
     : `Brent e câmbio médios de ${MM.prod[0]} a ${MM.prod[11]}, os meses de produção que geram a receita de ${MM.ano}.`)
     + ` Cenário Revisão, em que a página abre: as premissas da última revisão da previsão de receita de R&PE, com Brent de US$ ${f2.format(BASE.b)} e câmbio de R$ ${f2.format(BASE.c)}, médias mensais que entram no cálculo sem arredondamento.`;
-  $('n-cen').textContent = `Cenários de referência: o PLOA traz as premissas do projeto de lei orçamentária (Brent de US$ ${f2.format(LOA.b)} com câmbio de R$ ${f2.format(LOA.c)}). O pessimista tem o preço do barril em reais ${rel(pes)} do cenário Revisão (Brent de US$ ${f01.format(pes.b)} com câmbio de R$ ${f2.format(pes.c)}) e o otimista, ${rel(oti)} (Brent de US$ ${f01.format(oti.b)} com câmbio de R$ ${f2.format(oti.c)}). Nos três, a produção segue a previsão do modelo.`;
+  $('n-cen').textContent = `Cenários de referência: o PLOA traz as premissas do projeto de lei orçamentária (Brent de US$ ${f2.format(LOA.b)} com câmbio de R$ ${f2.format(LOA.c)}). O Prudencial 80% põe o barril no piso prudencial em todos os meses de produção, ${rel(pru)} do cenário Revisão (Brent de US$ ${f2.format(pru.b)} com câmbio de R$ ${f2.format(pru.c)}), e o otimista, ${rel(oti)} (Brent de US$ ${f01.format(oti.b)} com câmbio de R$ ${f2.format(oti.c)}). Nos três, a produção segue a previsão do modelo.`;
   $('n-nec').textContent = `Necessidade de aporte: aposentadorias e pensões, menos contribuições patronal e do servidor, mais encargos de antecipação de royalties e PASEP. Os encargos são o valor da legislação orçamentária, ${txCenc()}, e variam na proporção do câmbio.`;
   $('n-fon').textContent = 'Fontes: previsão de R&PE para 2027 e receitas e despesas previdenciárias de 14/dez/2026.' + txFontes();
   $('loa-leg').textContent = `Na coluna LOA, a necessidade de aporte é a das premissas padrão ao câmbio de R$ ${f2.format(LOA.c)} do PLOA; as demais linhas são os valores oficiais.`;
@@ -1926,6 +2171,7 @@ const DLIN = [['PASEP', 'pasep'], ['Municípios', 'mun'], ['FECAM', 'fecam'], ['
 function confRev(m) {
   const a = resumoDe(SITE.rev && m !== SITE.rev ? SITE.rev : FAB.rev), d = resumoDe(m), i = m.info || {}, mi = v => f2.format(v / 1e6), par = f => [f(a), f(d)];
   const fx = IDX.filter(k => m.fx[k]), cx = k => MM.cx[k], notas = [];
+  if (i.guia != null) notas.push(i.guia ? 'Dados lidos pela guia Calculadora da planilha.' : 'Planilha sem a guia Calculadora: dados localizados pelos rótulos das abas.');
   if (num(i.celulas)) notas.push(`${f0.format(i.celulas)} fórmulas da planilha recalculadas na página, com os mesmos valores.`);
   if (num(i.residuo)) notas.push(`Trajetórias de conferência, com Brent, câmbio e produção diferentes em cada mês: maior diferença de R$ ${f2.format(i.residuo)}.`);
   if (fx.length) notas.push(`Meses de caixa com receita realizada na planilha: ${fx.length === 1 ? cx(fx[0]) : seguidos(fx) ? `${cx(fx[0])} a ${cx(fx[fx.length - 1])}` : fx.map(cx).join(', ')}.`);
@@ -1943,7 +2189,8 @@ function confLoa(l) {
   const a = SITE.loa && l !== SITE.loa ? SITE.loa : FAB.loa, par = f => [f(a), f(l)];
   return tabConf('Valores oficiais no ano, em R$ bilhões, exceto Brent e câmbio', ['Página', 'Planilha'], [['Brent médio (US$)', ...par(x => f2.format(x.b))], ['Câmbio médio (R$)', ...par(x => f2.format(x.c))],
     ['Receita bruta de R&amp;PE', ...par(x => bi(x.bruta))], ...DLIN.map(([n, k]) => [n, ...par(x => bi(x.dest[k]))]), ['R&amp;PE destinada ao Rioprevidência', ...par(x => bi(x.rio))]])
-    + lista(l.info && l.info.semFunpdec ? ['Planilha sem linha própria de FUNPDEC: valor tomado como 1,4% do FISED e retirado do FECAM.'] : []);
+    + lista([...(l.info && l.info.guia != null ? [l.info.guia ? 'Dados lidos pela guia Calculadora da planilha.' : 'Planilha sem a guia Calculadora: dados localizados pelos rótulos das abas.'] : []),
+      ...(l.info && l.info.semFunpdec ? ['Planilha sem linha própria de FUNPDEC: valor tomado como 1,4% do FISED e retirado do FECAM.'] : [])]);
 }
 function renderAtu() {
   const u = emUso(), rev = u.rev, loa = u.loa, arq = m => `«${m.arq || 'planilha'}»`;
@@ -2022,8 +2269,60 @@ async function geraPagina() {
     for (const k of ['rev', 'loa', 'pag']) $('atu-' + k + '-msg').textContent = ''; });
 }
 
+// ---------- guia Piso prudencial ----------
+// Revisão, receita estrutural e piso prudencial no ano, com as premissas em uso: a Revisão na trajetória da previsão; os dois níveis com o mesmo barril em todos os meses
+// de produção em aberto, ao câmbio médio da Revisão. Mesma conta da guia Calculadora mensal (valor constante) e do cenário Prudencial 80%.
+function prudencial() {
+  const p = state.prem, c = BASE.c, need = n0(p) + p.enc * c / p.cenc;
+  return [{k: 'rev', nome: 'Revisão', px: BASE.b * c, t: {b: MM.b0, c: MM.c0, q: IDX.map(() => 1)}},
+          {k: 'est', nome: 'Estrutural', px: NIV.est * NIV.fat}, {k: 'piso', nome: 'Piso prudencial', px: NIV.piso * NIV.fat}].map(o => {
+    const b = o.px / c, t = o.t || trajConst(b, c), x = naTraj(t), rm = mesRec(t.b, t.c, t.q); rm[11] -= x.fserj;
+    return {...o, ...x, b, c, bruta: x.d.bruta, vinc: x.d.bruta - x.liq, need, res: x.rio - need, cob: need > 0 ? x.rio / need : NaN, rm};
+  });
+}
+function renderPrudencial() {
+  if (state.view !== 'prudencial') return;
+  const C = prudencial(), [rv, es, pi] = C, pc1 = v => f1.format(v * 100) + '%', f4 = nf(4, 4), ano = MM.ano;
+  const mp = `${MM.prod[0]} a ${MM.prod[11]}`;
+  $('pr-lead').textContent = `Em ${ano}, o piso prudencial dá R$ ${bi(pi.bruta)} bilhões de receita bruta de R&PE, ${pc1(pi.bruta / rv.bruta)} da receita prevista na Revisão, e a receita estrutural, R$ ${bi(es.bruta)} bilhões.`
+    + ` Os dois níveis usam a produção prevista e o barril em reais do modelo de reversão à média, igual em todos os meses de produção.${ano !== NIV.ano ? ` Níveis de referência a preços de ${NIV.ano}.` : ''}`;
+  const camadas = [['s1', 'Piso prudencial', pi.bruta, 'Receita com o barril no preço que a média do ano supera em 80% dos anos.', '--head'],
+                   ['s2', 'Margem de prudência', es.bruta - pi.bruta, 'Distância entre o piso e a receita estrutural.', '--sub'],
+                   ['s3', 'Parcela conjuntural', rv.bruta - es.bruta, `Preço previsto para ${ano} ${rv.bruta >= es.bruta ? 'acima' : 'abaixo'} do nível de longo prazo.`, '--brand-2']];
+  $('pr-bar').innerHTML = camadas.map(([cl, n, v]) => v > 0 ? `<div class="pr-seg ${cl}" style="flex:${v}" title="${n}: R$ ${bi(v)} bi">${v / rv.bruta > .09 ? bi(v) : ''}</div>` : '').join('');
+  $('pr-bar').setAttribute('aria-label', `Receita prevista de R$ ${bi(rv.bruta)} bilhões: piso prudencial de R$ ${bi(pi.bruta)}, margem de prudência de R$ ${bi(es.bruta - pi.bruta)} e parcela conjuntural de R$ ${neg((rv.bruta - es.bruta) / 1e9, f2)} bilhões`);
+  $('pr-leg').innerHTML = camadas.map(([, n, v, t, cor]) => `<div><i style="--c:var(${cor})"></i><b>${n}: R$ ${neg(v / 1e9, f2)} bi (${pc1(v / rv.bruta)})</b><span>${t}</span></div>`).join('');
+  const sub = o => `Barril de R$ ${f2.format(o.px)}: Brent de US$ ${f2.format(o.b)} ao câmbio de R$ ${f2.format(o.c)}.`;
+  $('pr-k-piso').textContent = 'R$ ' + bi(pi.bruta) + ' bi'; $('pr-k-piso-s').textContent = `Receita bruta, ${pc1(pi.bruta / rv.bruta)} da Revisão. ` + sub(pi);
+  $('pr-k-est').textContent = 'R$ ' + bi(es.bruta) + ' bi'; $('pr-k-est-s').textContent = `Receita bruta, ${pc1(es.bruta / rv.bruta)} da Revisão. ` + sub(es);
+  $('pr-k-rev').textContent = 'R$ ' + bi(rv.bruta) + ' bi'; $('pr-k-rev-s').textContent = 'Receita bruta. ' + sub(rv);
+  $('pr-k-res').dataset.state = pi.res >= 0 ? 'pos' : 'neg';
+  $('pr-k-resv').textContent = (pi.res >= 0 ? '+' : '−') + 'R$ ' + bi(Math.abs(pi.res)) + ' bi';
+  $('pr-k-res-s').textContent = `${pi.res >= 0 ? 'Sobra' : 'Falta'} no ano: a R&PE do Rioprevidência, de R$ ${bi(pi.rio)} bi, cobre ${pc1(pi.cob)} da necessidade de aporte.`;
+  $('pr-tab-lead').textContent = `Valores em R$ bilhões, exceto barril, Brent, câmbio e porcentagens. Barril, Brent e câmbio: médias dos meses de produção, de ${mp}. Produção prevista na Revisão; necessidade de aporte e FSERJ pelas premissas da guia Premissas.`;
+  const linha = (n, f, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}><th class="st" scope="row">${n}</th>${C.map(o => `<td>${f(o)}</td>`).join('')}</tr>`;
+  const B = v => bi(v), M2 = v => neg(-v / 1e9, f2);
+  const rows = [['Barril em reais (R$)', o => f2.format(o.px)], ['Brent (US$)', o => f2.format(o.b)], ['Câmbio (R$)', o => f2.format(o.c)],
+    ['Receita bruta de R&amp;PE', o => B(o.bruta), 'tot'], ['Destinações obrigatórias, exceto FSERJ', o => M2(o.vinc)],
+    ...DLIN.map(([n, k]) => [n, o => M2(o.d[k]), 'det']), ['R&amp;PE do Rioprevidência, antes do FSERJ', o => B(o.liq)], ['FSERJ', o => M2(o.fserj)],
+    ['R&amp;PE destinada ao Rioprevidência', o => B(o.rio), 'tot'], ['Necessidade de aporte', o => B(o.need)]];
+  $('pr-tab').innerHTML = `<thead><tr><td class="st"></td>${C.map(o => `<th scope="col">${o.nome}</th>`).join('')}</tr></thead><tbody>`
+    + rows.map(([n, f, cl]) => linha(n, f, cl)).join('')
+    + `<tr class="tot"><th class="st" scope="row">Resultado do Rioprevidência</th>${C.map(o => `<td class="${o.res < 0 ? 'neg' : 'pos'}">${sgn(o.res / 1e9, f2)}</td>`).join('')}</tr>`
+    + linha('Cobertura da necessidade de aporte', o => pc1(o.cob)) + linha('Receita bruta em relação à Revisão', o => pc1(o.bruta / rv.bruta)) + '</tbody>';
+  const V = NIV.val, nP = V.filter(v => v[3] >= v[1]).length, nE = V.filter(v => v[3] >= v[2]).length;
+  $('pr-notas').innerHTML = [
+    `Variável: preço do barril em reais (Brent da EIA, pelo Ipeadata, vezes o câmbio médio mensal do BCB), mês a mês, a preços de ${NIV.ref} pelo IPCA, de ${NIV.amostra}. A receita não serve de referência porque o volume de produção e a composição entre royalties e PE mudaram muito no período.`,
+    `Modelo de reversão à média: autorregressão de primeira ordem no logaritmo do preço mensal. Metade de um desvio em relação ao nível de longo prazo se desfaz em cerca de ${f0.format(NIV.meia)} meses.`,
+    'Receita estrutural: receita com o barril no preço médio de longo prazo da média de 12 meses de produção, de novembro a outubro, a janela que gera a receita do ano de caixa. Piso prudencial: receita com o barril no preço que essa média supera em 80% dos anos.',
+    `Níveis vigentes: média das quatro últimas estimativas trimestrais (fevereiro, maio, agosto e novembro), R$ ${f1.format(NIV.est)} e R$ ${f1.format(NIV.piso)} por barril a preços de ${NIV.ref}, levados aos preços dos meses de produção de ${NIV.ano} pelo fator ${f4.format(NIV.fat)}, do IPCA esperado no Focus.`,
+    'Cenários: produção prevista na Revisão. Nos dois níveis, o mesmo barril em todos os meses de produção em aberto, ao câmbio médio da Revisão; qualquer combinação de Brent e câmbio com o mesmo barril em reais dá a mesma receita. O cenário Prudencial 80% da guia Calculadora é o piso prudencial desta guia.',
+    'Limites: o piso cobre só o risco de preço. Desvios da produção em relação à prevista, deduções da PE, diferença entre o preço de referência da ANP e o Brent e risco legal ficam fora; com eles, a segurança efetiva fica abaixo de 80%. Com a reversão rápida, o modelo subestima quedas longas, como a de 2015 a 2017.',
+    `Validação fora da amostra: com os níveis vigentes em agosto do ano anterior, o preço médio do ano superou o piso em ${nP} de ${V.length} anos e o nível estrutural em ${nE}, de ${V[0][0]} a ${V[V.length - 1][0]}.`].map(t => `<li>${t}</li>`).join('');
+}
+
 // ---------- guias ----------
-const VIEWS = ['calculadora', 'mensal', 'tabela', 'premissas', 'metodologia', 'atualizacao'];
+const VIEWS = ['calculadora', 'mensal', 'prudencial', 'tabela', 'premissas', 'metodologia', 'atualizacao'];
 function show() {
   const h = location.hash.slice(1); state.view = VIEWS.includes(h) ? h : 'calculadora';
   for (const v of VIEWS) { $('v-' + v).hidden = v !== state.view; $('tab-' + v).setAttribute('aria-selected', v === state.view); }

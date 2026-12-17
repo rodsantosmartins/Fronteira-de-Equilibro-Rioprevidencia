@@ -60,6 +60,7 @@ h2{font:600 13px/1.3 var(--f-body);letter-spacing:.06em;text-transform:uppercase
   <a href="#tabela" role="tab" id="tab-tabela" aria-controls="v-tabela" aria-selected="false">Tabela de cenários</a>
   <a href="#premissas" role="tab" id="tab-premissas" aria-controls="v-premissas" aria-selected="false">Premissas</a>
   <a href="#metodologia" role="tab" id="tab-metodologia" aria-controls="v-metodologia" aria-selected="false">Metodologia</a>
+  <a href="#atualizacao" role="tab" id="tab-atualizacao" aria-controls="v-atualizacao" aria-selected="false">Atualização</a>
 </nav>
 
 <div class="view cols" id="v-calculadora" role="tabpanel" aria-labelledby="tab-calculadora">
@@ -95,7 +96,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
   <h2>Cenário</h2>
   <div class="field">
     <div class="field-top">
-      <label for="brent-num">Brent médio<small>média de nov/26 a out/27</small></label>
+      <label for="brent-num">Brent médio<small id="lb-b">média de nov/26 a out/27</small></label>
       <div class="inp"><span>US$</span><input id="brent-num" type="text" inputmode="decimal" autocomplete="off" value="88,39"></div>
     </div>
     <input id="brent-range" type="range" min="40" max="130" step="0.5" value="88.5" aria-label="Brent médio em dólares por barril">
@@ -103,7 +104,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
   </div>
   <div class="field">
     <div class="field-top">
-      <label for="cambio-num">Câmbio médio<small>média de nov/26 a out/27</small></label>
+      <label for="cambio-num">Câmbio médio<small id="lb-c">média de nov/26 a out/27</small></label>
       <div class="inp"><span>R$</span><input id="cambio-num" type="text" inputmode="decimal" autocomplete="off" value="5,54"></div>
     </div>
     <input id="cambio-range" type="range" min="4" max="7" step="0.01" value="5.54" aria-label="Câmbio médio em reais por dólar">
@@ -163,6 +164,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
   <p class="res-text" id="res-text" aria-live="polite">Os royalties e a PE do Rioprevidência cobrem 119,8% da necessidade de aporte.</p>
   <p class="res-loa" id="res-loa" hidden>Receita oficial do cenário PLOA, extraída da legislação orçamentária de 2027. Nos demais cenários, a receita é calculada pelo modelo.</p>
   <a class="chip" id="prem-chip" href="#premissas" hidden>Premissas alteradas</a>
+  <a class="chip" id="atu-chip" href="#atualizacao" hidden>Teste com planilha de outro ano</a>
   <div>
     <div class="meter" role="img" aria-label="Cobertura da necessidade de aporte" id="meter"><i id="meter-fill"></i><b></b></div>
     <div class="meter-lab num"><span>0%</span><span>100% = necessidade</span><span>200%</span></div>
@@ -365,7 +367,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
 </section>
 <section class="card" aria-label="Brent, câmbio e produção por mês de produção">
   <h2>Brent, câmbio e produção por mês de produção</h2>
-  <p class="mens-lead">Meses de nov/26 a out/27, que geram a receita de 2027. As duas últimas colunas mostram o mês em que a produção entra no caixa.</p>
+  <p class="mens-lead" id="mp-lead">Meses de nov/26 a out/27, que geram a receita de 2027. As duas últimas colunas mostram o mês em que a produção entra no caixa.</p>
   <div class="mt-box"><table class="mt num" id="mt-par"></table></div>
 </section>
 <section class="card" aria-label="Caixa por mês de 2027">
@@ -414,7 +416,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
   <p class="mens-lead">Diferença entre o projetado nesta guia, com o previsto e o realizado, e os valores oficiais da LOA 2027, extraídos da legislação orçamentária. Em azul, diferença favorável ao Rioprevidência; em vermelho, desfavorável.</p>
   <p class="mens-lead">Valores do ano, em R$ bilhões, exceto Brent, câmbio e produção.</p>
   <div class="mt-box"><table class="mt num" id="mt-loa"></table></div>
-  <p class="mens-lead" style="margin-top:10px">Na coluna LOA, a necessidade de aporte é a das premissas padrão ao câmbio de R$ 5,20 do PLOA; as demais linhas são os valores oficiais.</p>
+  <p class="mens-lead" id="loa-leg" style="margin-top:10px">Na coluna LOA, a necessidade de aporte é a das premissas padrão ao câmbio de R$ 5,20 do PLOA; as demais linhas são os valores oficiais.</p>
 </section>
 <section class="notes" aria-label="Método da calculadora mensal">
   <h2>Método da calculadora mensal</h2>
@@ -425,7 +427,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
     <li>Despesa por mês: benefícios em 13 parcelas, com a 13ª em dezembro (hipótese); contribuições conforme a estimativa mensal de receita para 2027; encargos da antecipação em 12 parcelas iguais (hipótese), na proporção do câmbio médio dos meses. Os totais do ano seguem a guia Premissas.</li>
     <li>FSERJ: calculado sobre o ano, pela regra da guia Premissas, e descontado da receita prevista de dezembro.</li>
     <li>Conta do ano: a receita bruta e as destinações obrigatórias são somadas pela resposta a cada mês de produção, medida na mesma previsão de R&amp;PE. Com receita realizada, uma linha mostra a diferença entre o realizado e o previsto nos meses preenchidos.</li>
-    <li>Projeção em relação à LOA: diferença entre o projetado na guia e os valores oficiais extraídos da legislação orçamentária de 2027, no ano. Na coluna LOA, a necessidade de aporte é a das premissas padrão ao câmbio de R$ 5,20 do PLOA.</li>
+    <li id="n-loa">Projeção em relação à LOA: diferença entre o projetado na guia e os valores oficiais extraídos da legislação orçamentária de 2027, no ano. Na coluna LOA, a necessidade de aporte é a das premissas padrão ao câmbio de R$ 5,20 do PLOA.</li>
     <li>Brent de equilíbrio nos meses em aberto: Brent constante, nos meses de produção sem valor realizado, que zera o resultado do ano, mantidos o câmbio e a produção de cada mês.</li>
     <li>Produção: variação do mês aplicada por igual a petróleo e gás, sobre a previsão do modelo.</li>
     <li>Cenário PLOA: o previsto usa a trajetória mensal de Brent e câmbio e a receita mensal oficiais, extraídas da legislação orçamentária de 2027. Valores alterados ou realizados deslocam essa receita pelas respostas do modelo.</li>
@@ -506,16 +508,16 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
 <section class="notes" aria-label="Método e limites">
   <h2>Método e limites</h2>
   <ul>
-    <li>Brent e câmbio médios de nov/26 a out/27, os meses de produção que geram a receita de 2027. Cenário Revisão, em que a página abre: as premissas da última revisão da previsão de receita de R&amp;PE, com Brent de US$ 88,39 e câmbio de R$ 5,54, médias mensais que entram no cálculo sem arredondamento.</li>
+    <li id="n-rev">Brent e câmbio médios de nov/26 a out/27, os meses de produção que geram a receita de 2027. Cenário Revisão, em que a página abre: as premissas da última revisão da previsão de receita de R&amp;PE, com Brent de US$ 88,39 e câmbio de R$ 5,54, médias mensais que entram no cálculo sem arredondamento.</li>
     <li>Calendário da receita: os royalties entram no caixa dois meses após a produção; a PE é trimestral, paga em fevereiro, maio, agosto e novembro, e a de fevereiro refere-se a outubro, novembro e dezembro do ano anterior.</li>
     <li>No cenário PLOA, a receita bruta, as destinações obrigatórias e a receita do Rioprevidência são os valores oficiais extraídos da legislação orçamentária de 2027, e os pontos de equilíbrio partem deles, com as respostas do modelo. Nos demais cenários, a receita é calculada pelo modelo.</li>
-    <li>Cenários de referência: o PLOA traz as premissas do projeto de lei orçamentária (Brent de US$ 81,58 com câmbio de R$ 5,20). O pessimista tem o preço do barril em reais cerca de 31% abaixo do cenário Revisão (Brent de US$ 70 com câmbio de R$ 4,85) e o otimista, cerca de 20% acima (Brent de US$ 100 com câmbio de R$ 5,85). Nos três, a produção segue a previsão do modelo.</li>
+    <li id="n-cen">Cenários de referência: o PLOA traz as premissas do projeto de lei orçamentária (Brent de US$ 81,58 com câmbio de R$ 5,20). O pessimista tem o preço do barril em reais cerca de 31% abaixo do cenário Revisão (Brent de US$ 70 com câmbio de R$ 4,85) e o otimista, cerca de 20% acima (Brent de US$ 100 com câmbio de R$ 5,85). Nos três, a produção segue a previsão do modelo.</li>
     <li>Receita calculada pela resposta do modelo de previsão de R&amp;PE ao Brent, ao câmbio e à produção, que é linear em cada um deles. Alíquotas efetivas e deduções de PE ficam fixas. A resposta foi medida na previsão de R&amp;PE da Revisão, mantido o perfil mensal dessa previsão; a guia Calculadora mensal permite alterar cada mês.</li>
     <li>Produção: variação aplicada por igual a petróleo e gás, em todos os campos e meses, sobre a previsão do modelo (que já traz redutor de 3% no petróleo e de 5% no gás sobre o PAP). Como a alíquota efetiva de PE fica fixa, o efeito de uma mudança de produção sobre a PE tende a ser maior do que o mostrado.</li>
     <li>Para preços ou volumes muito distantes dessa previsão, a PE real se comportaria de forma menos regular.</li>
     <li>Destinações obrigatórias da receita bruta: PASEP, municípios, FECAM, FISED, FSERJ e FUNPDEC, calculadas pela mesma previsão de R&amp;PE. O FUNPDEC, de 2% do valor vinculado ao FISED, tem linha própria, e a linha do FECAM já está sem esse valor. O FSERJ recebe 30% do ganho, em relação a 2026, da receita líquida do Rioprevidência antes da securitização, isto é, a receita bruta menos PASEP, municípios, FECAM, FISED e FUNPDEC. O aporte sai da receita do Rioprevidência; a base de 2026 é de R$ 26,40 bilhões, da 10ª revisão da receita daquele ano. Sem ganho, não há aporte.</li>
-    <li>Necessidade de aporte: aposentadorias e pensões, menos contribuições patronal e do servidor, mais encargos de antecipação de royalties e PASEP. Os encargos são o valor da legislação orçamentária, tomado ao câmbio de R$ 5,20 do cenário PLOA (hipótese), e variam na proporção do câmbio.</li>
-    <li>Fontes: previsão de R&amp;PE para 2027 e receitas e despesas previdenciárias de 14/dez/2026.</li>
+    <li id="n-nec">Necessidade de aporte: aposentadorias e pensões, menos contribuições patronal e do servidor, mais encargos de antecipação de royalties e PASEP. Os encargos são o valor da legislação orçamentária, tomado ao câmbio de R$ 5,20 do cenário PLOA (hipótese), e variam na proporção do câmbio.</li>
+    <li id="n-fon">Fontes: previsão de R&amp;PE para 2027 e receitas e despesas previdenciárias de 14/dez/2026.</li>
   </ul>
 </section>
 </div>
@@ -572,10 +574,64 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
 </section>
 <article class="card art" aria-label="Metodologia da calculadora"><div class="art-in" id="art"></div></article>
 </div>
+<style>
+.atu p.lead{color:var(--ink-2);font-size:13.5px;margin-top:4px;max-width:86ch}
+.atu-st{margin-top:14px;font-weight:500;max-width:92ch}
+.atu-bar{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:12px}
+.atu-bar .pre-txt{min-height:0;flex:1 1 260px}
+.atu .cap{margin-top:18px;font-size:13.5px;font-weight:600}
+.atu .mt{max-width:760px}
+.atu .mt .st{white-space:normal}
+.atu .mt thead td{border-bottom:1px solid var(--line)}
+.atu ul{margin:12px 0 0;padding-left:18px;display:grid;gap:5px;color:var(--ink-2);font-size:13.5px;max-width:92ch}
+.btn:disabled{opacity:.45;cursor:default}
+</style>
+<div class="view" id="v-atualizacao" role="tabpanel" aria-labelledby="tab-atualizacao" hidden>
+<section class="card atu" aria-label="Atualização do cenário Revisão">
+  <h2>Revisão</h2>
+  <p class="lead">A planilha de previsão de R&amp;PE (.xlsx) atualiza o cenário Revisão e todo o modelo, com os meses já realizados. A leitura é feita neste navegador; o arquivo não é enviado.</p>
+  <p class="atu-st" id="atu-rev-st">Revisão em uso: a que acompanha a página.</p>
+  <div class="atu-bar">
+    <button class="btn" id="btn-atu-rev" type="button">Atualizar Revisão</button><input id="arq-rev" type="file" accept=".xlsx" aria-label="Planilha de previsão de R&amp;PE" hidden>
+    <button class="btn" id="btn-atu-teste" type="button" hidden>Aplicar para teste</button>
+    <p class="pre-txt" id="atu-rev-msg" aria-live="polite"></p>
+  </div>
+  <div id="atu-rev-conf"></div>
+</section>
+<section class="card atu" aria-label="Atualização do cenário PLOA">
+  <h2>LOA</h2>
+  <p class="lead">A planilha oficial da LOA, de mesma estrutura, atualiza apenas o cenário PLOA.</p>
+  <p class="atu-st" id="atu-loa-st">Cenário PLOA em uso: o que acompanha a página.</p>
+  <div class="atu-bar">
+    <button class="btn" id="btn-atu-loa" type="button">Atualizar LOA</button><input id="arq-loa" type="file" accept=".xlsx" aria-label="Planilha oficial da LOA" hidden>
+    <p class="pre-txt" id="atu-loa-msg" aria-live="polite"></p>
+  </div>
+  <div id="atu-loa-conf"></div>
+</section>
+<section class="card atu" aria-label="Página atualizada">
+  <h2>Página</h2>
+  <p class="lead">As atualizações ficam guardadas neste navegador. Para valerem no endereço público, gerar a página e enviar o arquivo index.html ao repositório do GitHub, no lugar do atual.</p>
+  <div class="atu-bar">
+    <button class="btn" id="btn-atu-pag" type="button" disabled>Gerar página para o GitHub</button>
+    <button class="btn" id="btn-atu-rest" type="button" disabled>Restaurar o modelo da página</button>
+    <p class="pre-txt" id="atu-pag-msg" aria-live="polite"></p>
+  </div>
+</section>
+</div>
 </main>
 
+<script type="application/json" id="modelo-site">null</script>
 <script>
 (() => {
+// Cópia da página como chegou, antes de qualquer alteração na tela, só com os elementos próprios dela. Serve de base à página gerada na guia Atualização quando não dá para buscar o arquivo original.
+const SNAP = (() => { try {
+  const eu = document.currentScript, hs = [...document.head.children], bs = [...document.body.children], st = hs.find(e => e.tagName === 'STYLE' && e.textContent.includes('--f-display:')), sb = bs.find(e => e.tagName === 'STYLE' && e.textContent.includes('.band-in{'));
+  const h = hs.filter(e => e.tagName === 'TITLE' || e === st || e.tagName === 'META' && (e.hasAttribute('charset') || ['viewport', 'claude:search', 'description', 'author'].includes(e.name))
+    || e.tagName === 'LINK' && /^https:\/\/fonts\.(googleapis|gstatic)\.com/.test(e.href));
+  const b = bs.filter(e => e === sb || e === eu || e.id === 'modelo-site' || e.tagName === 'HEADER' || e.tagName === 'MAIN');
+  return '<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n' + h.map(e => e.outerHTML).join('\n') + '\n</head>\n<body>\n\n' + b.map(e => e.outerHTML).join('\n') + '\n</body>\n</html>\n';
+} catch (e) { return null; } })();
+const CAB_SITE = '<ti' + 'tle>' + "Brent de equilíbrio do Rioprevidência em 2027" + '</ti' + 'tle>\n<meta name="description" content="' + "Calculadora do resultado previdenciário do Rioprevidência em 2027: receita de royalties e participação especial, necessidade de aporte e Brent de equilíbrio, com a Fronteira de Equilíbrio Previdenciário no plano Brent × câmbio e uma calculadora mensal com valores previstos e realizados." + '">\n<meta name="author" content="' + "Rodrigo Martins; Sarah Toledo" + '">';   // cabeçalho da página publicada
 /*calc-start*/
 const M = {K0:-4526726217.654758, K1:3087046796.937934, BETA:344982991.92399246, T0:-5062744919.442049, T1:3657425386.3323107, BETA_T:409127015.3496173,   // resposta da previsão de R&PE, com royalties no caixa dois meses após a produção
            C0:5.536541666666667, B0:88.38833333333334};
@@ -605,10 +661,10 @@ const equilibrio = (b, c, q, need, n, ec, px, d) => ({
   cambioEq: raiz(R => { const den = q * R.BETA * b / M.C0 - ec; return den > 0 ? (n - R.K0 - q * R.K1) / den : NaN; }, x => fsBase(b * x / M.C0, q), d),
   prodEq: raiz(R => (need - R.K0) / (R.K1 + R.BETA * px), x => fsBase(px, x), d)});
 const brentAt = (kBi, c, q, p) => { const alvo = n0(p) + p.enc * c / p.cenc + kBi * 1e9; return raiz(R => (alvo - R.K0 - q * R.K1) / (q * R.BETA * c / M.C0), x => fsBase(x * c / M.C0, q)); };   // Brent em que o resultado vale kBi bilhões
-// Cenário PLOA: receita oficial extraída da legislação orçamentária de 2027, no ano e por mês de caixa; bm é a trajetória mensal de Brent desse cenário (câmbio constante)
+// Cenário PLOA: receita oficial extraída da legislação orçamentária de 2027, no ano e por mês de caixa; bm e cm são as trajetórias mensais de Brent e de câmbio desse cenário
 const LOA = {b: 81.58, c: 5.2, bruta: 29552191644.277985, rio: 24595266427.29581,
              dest: {pasep: 295521916.44277984, mun: 2214184277.3968067, fecam: 1350641960.3885944, fised: 1081436930.7539918, fserj: 0, funpdec: 15140132.0},   // destinações oficiais; FUNPDEC pela fonte de recursos do orçamento, fora do FECAM
-             bm: [89, 86, 85, 84, 83, 82, 81, 80, 78, 78, 78, 75],
+             bm: [89, 86, 85, 84, 83, 82, 81, 80, 78, 78, 78, 75], cm: [5.2, 5.2, 5.2, 5.2, 5.2, 5.2, 5.2, 5.2, 5.2, 5.2, 5.2, 5.2],
              rioM: [1304745419.855605, 4309093024.141435, 1299692445.7759376, 1140974778.7014859, 3665821724.503874, 1219832811.2526307, 1264764481.1585855, 3575652718.678064, 1185866700.5397575, 1184337018.6918433, 3245005029.5190215, 1199480274.4775712]};
 const ehLoa = (b, c, q) => Math.abs(b - LOA.b) < .005 && Math.abs(c - LOA.c) < .00005 && Math.abs(q - 1) < 1e-9;
 // No cenário PLOA vale a receita oficial; os pontos de equilíbrio partem dela, com as respostas do modelo
@@ -854,7 +910,7 @@ function renderArtigo() {
   <h3>1. Objeto</h3>
   <p>A pergunta da calculadora é direta: para um Brent médio, um câmbio médio e um nível de produção, a receita de R&amp;PE destinada ao Rioprevidência cobre a necessidade de aporte da previdência estadual em 2027? A resposta é o resultado do ano, ${V('S')}, a receita menos a necessidade. Resultado positivo é excedente financeiro; negativo, insuficiência financeira, a ser coberta por outras fontes do Tesouro.</p>
   <p>O Brent de equilíbrio é o preço que zera esse resultado, dados o câmbio e a produção. Como a receita depende do preço do barril em reais, e não do Brent ou do câmbio isoladamente, o equilíbrio não é um ponto, mas uma curva no plano Brent × câmbio: a Fronteira de Equilíbrio Previdenciário, desenhada no mapa da guia Calculadora.</p>
-  <p>Brent (${V('B')}) e câmbio (${V('c')}) são médias de novembro de 2026 a outubro de 2027, os meses de produção que geram a receita de caixa de 2027. O fator de produção (${V('q')}) vale 1 na previsão; no cenário desta leitura, ${V('q')} = ${br(q)}.</p>
+  <p>Brent (${V('B')}) e câmbio (${V('c')}) ${txMedias()}. O fator de produção (${V('q')}) vale 1 na previsão; no cenário desta leitura, ${V('q')} = ${br(q)}.</p>
 
   <h3>2. Necessidade de aporte</h3>
   <p>A necessidade de aporte soma os benefícios, desconta as contribuições e acrescenta os encargos da antecipação de royalties. Os encargos são indexados ao dólar e, por isso, variam na proporção do câmbio do cenário:</p>
@@ -863,7 +919,7 @@ function renderArtigo() {
     ['Aposentadorias', mi(p.apos)], ['Pensionistas', mi(p.pens)], ['Contribuição patronal', mi(-p.patronal)], ['Contribuição do servidor', mi(-p.servidor)], ['PASEP', mi(p.pasep)],
     [`${V('N')}${sub(0)}, benefícios menos contribuições, mais PASEP`, mi(N0)], [`${V('E')}, encargos de antecipação ao câmbio de R$ ${br(cE)}`, mi(E)], [`Encargos ao câmbio do cenário, R$ ${br(c)}`, mi(r.enc)]],
     [`Necessidade ao câmbio do cenário`, mi(r.need)])}
-  <p>${p.pasep > 0 ? `O PASEP entra com R$ ${mi(p.pasep)} milhões, conforme a guia Premissas.` : 'O PASEP entra com zero na necessidade porque já está descontado na receita de R&amp;PE.'} Os encargos padrão são o valor da legislação orçamentária, tomado ao câmbio de R$ 5,20 do cenário PLOA (hipótese). Todos os componentes podem ser alterados na guia Premissas.</p>
+  <p>${p.pasep > 0 ? `O PASEP entra com R$ ${mi(p.pasep)} milhões, conforme a guia Premissas.` : 'O PASEP entra com zero na necessidade porque já está descontado na receita de R&amp;PE.'} Os encargos padrão são o valor da legislação orçamentária, ${txCenc()}. Todos os componentes podem ser alterados na guia Premissas.</p>
 
   <h3>3. Receita de R&amp;PE</h3>
   <p>A receita vem do modelo de previsão de R&amp;PE do Estado, que calcula royalties e participação especial campo a campo e mês a mês, com as alíquotas, as deduções e as destinações legais. A calculadora não refaz esse cálculo a cada cenário: usa a resposta do modelo ao Brent, ao câmbio e à produção, que é afim no preço do barril em reais e proporcional à produção. A receita líquida do Rioprevidência, antes do FSERJ, é</p>
@@ -873,7 +929,7 @@ function renderArtigo() {
   <p>${V('K')}${sub(0)} reúne as parcelas que não variam com a produção nem com o preço; ${V('K')}${sub(1)}, as que acompanham a produção, mas não o Brent e o câmbio; β é a resposta a cada dólar de Brent, medida ao câmbio da calibração, ${V('c')}${sub(0)}.</p>
   ${tab('Tabela 2. Coeficientes da receita, em R$ milhões', ['Coeficiente', 'Rioprevidência', 'Receita bruta'], [
     [`Parcela fixa (K${sub(0)}, T${sub(0)})`, mi(M.K0), mi(M.T0)], [`Parcela proporcional à produção (K${sub(1)}, T${sub(1)})`, mi(M.K1), mi(M.T1)], [`Resposta por US$ 1 de Brent ao câmbio de R$ ${br(M.C0)} (β, β${sub('T')})`, mi(M.BETA), mi(M.BETA_T)]])}
-  <p>Os coeficientes foram obtidos pelo recálculo do modelo de previsão em cenários com Brent de US$ 50 a US$ 125, câmbio de R$ 4,40 a R$ 6,80 e produção até 30% abaixo ou acima da prevista; em todos, a fórmula reproduziu o modelo sem resíduo. A previsão usada na calibração é a última revisão da receita, o cenário Revisão, com Brent médio de US$ ${br(M.B0)} e câmbio médio de R$ ${br(M.C0)}. Os câmbios aparecem com duas casas decimais; o da Revisão é a média mensal da previsão e entra no cálculo sem arredondamento.</p>
+  <p>Os coeficientes foram obtidos pelo recálculo do modelo de previsão em cenários com Brent de US$ 50 a US$ 125, câmbio de R$ 4,40 a R$ 6,80 e produção até 30% abaixo ou acima da prevista; em todos, a fórmula reproduziu o modelo sem resíduo. A previsão usada na calibração é a última revisão da receita, o cenário Revisão, com Brent médio de US$ ${br(M.B0)} e câmbio médio de R$ ${br(M.C0)}. Os câmbios aparecem com duas casas decimais; o da Revisão é a média mensal da previsão e entra no cálculo sem arredondamento.${abertos().length < 12 ? ' Os meses de produção já realizados entram na parcela fixa, com os valores que a previsão traz.' : ''}</p>
   <p>No calendário de caixa, os royalties são creditados dois meses após a produção. A participação especial é trimestral, paga em fevereiro, maio, agosto e novembro, e a de fevereiro refere-se a outubro, novembro e dezembro do ano anterior.</p>
 
   <h3>4. Destinações obrigatórias e FSERJ</h3>
@@ -918,8 +974,8 @@ function renderArtigo() {
   ${eq(13, `${V('S')} = Σ${sub('k')} (${V('R')}${sub('k')} − ${V('N')}${sub('k')})`)}
   <p>Os coeficientes ${V('A')}, ${V('H')} e ${V('G')} vêm do mesmo recálculo do modelo de previsão, com um mês de produção alterado de cada vez. Em trajetórias com Brent, câmbio e produção diferentes em cada mês, a soma reproduziu o modelo mês a mês sem resíduo.</p>
   ${tab('Tabela 7. Mês de produção e mês de entrada no caixa', ['Produção', 'Royalties', 'Participação especial'],
-    MM.prod.map((m, i) => [m, MM.cx[i] + '/27', ['fev/27', 'fev/27', 'mai/27', 'mai/27', 'mai/27', 'ago/27', 'ago/27', 'ago/27', 'nov/27', 'nov/27', 'nov/27', 'fev/28'][i]]))}
-  <p>A participação especial de outubro de 2026, paga em fevereiro de 2027, entra com o valor fixo da previsão; a de outubro de 2027 fica para fevereiro de 2028.</p>
+    MM.prod.map((m, i) => [m, MM.cx[i] + '/' + AA(), PEM(i)]))}
+  <p>A participação especial de outubro de ${MM.ano - 1}, paga em fevereiro de ${MM.ano}, entra com o valor fixo da previsão; a de outubro de ${MM.ano} fica para fevereiro de ${MM.ano + 1}.</p>
   <p>Cada parâmetro tem um valor previsto e um valor realizado. O previsto parte do cenário da calculadora: no perfil da Revisão, cada mês mantém a proporção da trajetória dessa previsão, e o resultado do ano coincide com o da guia Calculadora; no valor constante, todos os meses recebem as médias do cenário. O realizado, quando preenchido, substitui o previsto do mês. Na receita, o valor realizado substitui a receita calculada para o mês de caixa, pois o preço de referência da ANP não acompanha exatamente o Brent.</p>
   <p>Na despesa, os benefícios entram em 13 parcelas, com a 13ª em dezembro, e os encargos de antecipação em 12 parcelas iguais; as duas distribuições são hipóteses. As contribuições seguem a estimativa mensal de receita para 2027. O FSERJ é calculado sobre o ano e descontado da receita prevista de dezembro. A guia mostra ainda o Brent de equilíbrio nos meses em aberto: o Brent constante, nos meses de produção sem valor realizado, que zera o resultado do ano. No fim da guia, a conta do ano refaz com os valores mensais o caminho da receita bruta ao resultado: a receita bruta e cada destinação obrigatória respondem a cada mês de produção pela mesma forma da equação 11, com coeficientes medidos no mesmo recálculo. Por fim, a guia compara o projetado no ano com os valores oficiais da LOA 2027.</p>
 
@@ -933,7 +989,7 @@ function renderArtigo() {
   </ul>
 
   <h3>Fontes</h3>
-  <p>Previsão de R&amp;PE do Estado do Rio de Janeiro para 2027 e receitas e despesas previdenciárias de 14 de dezembro de 2026 (totais do ano e estimativa mensal das contribuições). Previsão de R&amp;PE de 2026, 10ª revisão, para a base do FSERJ. Valores oficiais do cenário PLOA extraídos da legislação orçamentária de 2027.</p>
+  <p>Previsão de R&amp;PE do Estado do Rio de Janeiro para 2027 e receitas e despesas previdenciárias de 14 de dezembro de 2026 (totais do ano e estimativa mensal das contribuições). Previsão de R&amp;PE de 2026, 10ª revisão, para a base do FSERJ. Valores oficiais do cenário PLOA extraídos da legislação orçamentária de 2027.${txFontes().replace(/&/g, '&amp;')}</p>
 
   <h3>Como citar</h3>
   <p class="cit">MARTINS, Rodrigo; TOLEDO, Sarah. <b>Fronteira de Equilíbrio Previdenciário</b>: calculadora do Brent de equilíbrio do Rioprevidência. Versão 1.0.0. Rio de Janeiro, 2026.</p>`;
@@ -1020,7 +1076,7 @@ async function docRelatorio() {
   // no PDF, a Tabela 1 é a projeção em relação à LOA: as tabelas do artigo e as referências a elas sobem um número
   const mais1 = t => t.replace(/Tabelas (\d+) e (\d+)/g, (m, x, y) => `Tabelas ${+x + 1} e ${+y + 1}`).replace(/Tabela (\d+)/g, (m, x) => `Tabela ${+x + 1}`);
   { const w = document.createTreeWalker(corpo, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) n.nodeValue = mais1(n.nodeValue); }
-  const quadro = [['Cenário', cen + (loa ? ' (receita oficial extraída da legislação orçamentária de 2027)' : '')], ['Brent médio', 'US$ ' + br(b) + ' por barril'], ['Câmbio médio', 'R$ ' + br(c) + ' por US$'],
+  const quadro = [['Cenário', cen + (loa ? ' (receita oficial extraída da legislação orçamentária de 2027)' : '')], ['Brent médio' + (abertos().length < 12 ? ' dos meses em aberto' : ''), 'US$ ' + br(b) + ' por barril'], ['Câmbio médio' + (abertos().length < 12 ? ' dos meses em aberto' : ''), 'R$ ' + br(c) + ' por US$'],
     ['Preço do barril em reais', 'R$ ' + br(b * c)], ['Produção de petróleo e gás', prod], ['Premissas da necessidade de aporte', altered() ? 'Alteradas em relação ao padrão (Tabela 2)' : 'Padrão (Tabela 2)'],
     ['Receita bruta de R&PE do Estado', 'R$ ' + bi(r.bruta) + ' bilhões'], ['R&PE destinada ao Rioprevidência', 'R$ ' + bi(r.rio) + ' bilhões'], ['Necessidade de aporte', 'R$ ' + bi(r.need) + ' bilhões'],
     ['Resultado', (r.res >= 0 ? 'Excedente financeiro de R$ ' : 'Insuficiência financeira de R$ ') + bi(Math.abs(r.res)) + ' bilhões'], ['Cobertura da necessidade', f1.format(r.cob * 100) + '%'],
@@ -1028,7 +1084,7 @@ async function docRelatorio() {
     ['Produção de equilíbrio', `${br(Math.abs(r.prodEq - 1) * 100, 1)}% ${r.prodEq < 1 ? 'abaixo' : 'acima'} da prevista`]];
   const ident = [['Unidade', 'Coordenadoria de Projeções de Receitas Não-Tributárias e de Royalties e Participações Especiais (COOPRRP), Secretaria de Estado de Fazenda do Rio de Janeiro (SEFAZ-RJ)'],
     ['Assunto', 'Brent de equilíbrio do Rioprevidência em 2027: método e resultado no cenário ' + cen], ['Autoria', 'Rodrigo Martins e Sarah Toledo'], ['Data de emissão', data],
-    ['Ferramenta', 'Calculadora Fronteira de Equilíbrio Previdenciário, versão 1.0.0']];
+    ['Ferramenta', 'Calculadora Fronteira de Equilíbrio Previdenciário, versão 1.0.0'], ...(emUso().rev && !TESTE ? [['Previsão de R&PE', 'Revisão lida em ' + diaDe(emUso().rev.quando)]] : [])];
   const kv = rows => ({table: {widths: ['40%', '*'], body: rows.map(([k, v]) => [{text: k, bold: true, fillColor: '#F0F0F0'}, {text: v}])}, layout: LIN, fontSize: 10, margin: [0, 2, 0, 8]});
   const mr = mensal(), tLoa = document.createElement('table'); tLoa.innerHTML = loaHTML(mr);
   const png = await svgPNG(figFronteira(q, p, b, c, on), 1920, 1140), titulo = 'Fronteira de Equilíbrio Previdenciário: o Brent de equilíbrio do Rioprevidência em 2027';
@@ -1048,7 +1104,7 @@ async function docRelatorio() {
       {text: 'Projeção em relação à LOA', style: 'h2', headlineLevel: 1},
       {text: `Diferença entre o projetado e os valores oficiais da LOA 2027, extraídos da legislação orçamentária. O projetado é o da guia Calculadora mensal, no cenário ${cen}${mr.nRec ? `, com a receita realizada de ${mr.nRec} ${mr.nRec === 1 ? 'mês' : 'meses'}` : ''}. Em azul, diferença favorável ao Rioprevidência; em vermelho, desfavorável.`, style: 'p'},
       {stack: [{text: 'Tabela 1. Projeção em relação à LOA 2027, no ano, em R$ bilhões, exceto Brent, câmbio e produção', style: 'cap'}, pTab(tLoa)], unbreakable: true},
-      {text: 'Na coluna LOA, a necessidade de aporte é a das premissas padrão ao câmbio de R$ 5,20 do PLOA; as demais linhas são os valores oficiais.', style: 'leg'},
+      {text: `Na coluna LOA, a necessidade de aporte é a das premissas padrão ao câmbio de R$ ${f2.format(LOA.c)} do PLOA; as demais linhas são os valores oficiais.`, style: 'leg'},
       ...pBlocos(corpo),
       {stack: [{text: `Rio de Janeiro, ${data}.`, margin: [0, 0, 0, 10]}, {text: 'Rodrigo Martins', bold: true}, {text: 'Sarah Toledo', bold: true}, {text: 'Pesquisadores criadores da calculadora'}], unbreakable: true, margin: [0, 20, 0, 0]}]};
   return {doc, nome: `Relatório técnico - Fronteira de Equilíbrio - ${cen}.pdf`};
@@ -1076,8 +1132,8 @@ async function salvarPDF() {
 function refresh() { renderNumbers(); drawMap(); drawTable(); renderMensal(); renderArtigo(); }
 const snap = (v, ref) => Math.abs(v - ref) < .005 ? ref : v;   // valores com duas casas na tela: 88,39 e 5,54 são as médias mensais da Revisão, usadas sem arredondar
 function set(ch, from) {
-  if (ch.b != null) state.b = snap(clamp(ch.b, XB[0], XB[1]), M.B0);
-  if (ch.c != null) state.c = snap(clamp(ch.c, YC[0], YC[1]), M.C0);
+  if (ch.b != null) state.b = ch.exato ? clamp(ch.b, XB[0], XB[1]) : snap(clamp(ch.b, XB[0], XB[1]), M.B0);
+  if (ch.c != null) state.c = ch.exato ? clamp(ch.c, YC[0], YC[1]) : snap(clamp(ch.c, YC[0], YC[1]), M.C0);
   if (ch.q != null) state.q = clamp(ch.q, .7, 1.3);
   if (from !== bN) bN.value = f2.format(state.b);
   if (from !== cN) cN.value = f2.format(state.c);
@@ -1095,7 +1151,7 @@ typed(bN, 'b'); typed(cN, 'c'); typed(qN, 'q', v => 1 + v / 100);
 bN.addEventListener('blur', () => { bN.value = f2.format(state.b); });
 cN.addEventListener('blur', () => { cN.value = f2.format(state.c); });
 qN.addEventListener('blur', () => { qN.value = pctTxt(); });
-for (const el of document.querySelectorAll('.pre')) el.addEventListener('click', () => { const s = PRESETS.find(o => o.k === el.dataset.k); set({b: s.b, c: s.c, q: 1}); });
+for (const el of document.querySelectorAll('.pre')) el.addEventListener('click', () => { const s = PRESETS.find(o => o.k === el.dataset.k); set({b: s.b, c: s.c, q: 1, exato: true}); });
 
 // ---------- premissas ----------
 const pIn = [...document.querySelectorAll('#v-premissas input[data-k]')];
@@ -1124,13 +1180,13 @@ $('btn-prem').addEventListener('click', () => { state.prem = {...DEF}; savePrem(
 const MM = {A: [1642733.6690449715, 502102115.3654432, 9.5367431640625e-07, 2.384185791015625e-06, -1785635390.6103067, 1.9073486328125e-06, -7.152557373046875e-07, -1585596450.3514585, 2.384185791015625e-06, 2.384185791015625e-07, -1659239225.727488, -4.76837158203125e-07],
             E: [[0, 0, 2460240.577169245, 129256443.63770366], [0, 1, 3207036.9131812714, 154391262.8864286], [1, 1, 5728307.485255667, 284159680.5244727], [2, 2, 2561815.8362902403, 132342455.3213582], [2, 4, 2940372.0418847674, 144932096.88185453], [3, 3, 2273285.0207332275, 117287204.81583834], [3, 4, 2496865.200331628, 119284658.15894175], [4, 4, 5553468.503568065, 276427193.84351206], [5, 5, 2485368.676041555, 127288820.5007956], [5, 7, 2790987.8383682603, 133672357.04264164], [6, 6, 2608823.436307492, 131936504.79053426], [6, 7, 2956874.895405843, 141436773.3689506], [7, 7, 5334444.146723418, 265668001.62422943], [8, 8, 2526143.696897602, 129567555.29148293], [8, 10, 2802222.959834324, 133495049.01232195], [9, 9, 2519610.6255882047, 130769648.52289438], [9, 10, 2814086.074804133, 136603974.37586737], [10, 10, 5206470.08654291, 262147679.7075796], [11, 11, 2644106.2896751505, 136379436.6305263]],
             b0: [95.66, 95.0, 93.0, 92.0, 91.0, 90.0, 89.0, 87.0, 85.0, 83.0, 81.0, 79.0], c0: [5.65, 5.6, 5.568, 5.55, 5.55, 5.5033, 5.515, 5.5, 5.5, 5.5, 5.5, 5.5022],
+            ano: 2027, ab: Array(12).fill(true),                       // ano de caixa e meses de produção que ainda respondem a preço e produção (sem valor realizado na previsão)
             prod: ['nov/26', 'dez/26', 'jan/27', 'fev/27', 'mar/27', 'abr/27', 'mai/27', 'jun/27', 'jul/27', 'ago/27', 'set/27', 'out/27'],
             cx: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']};
 const mesRec = (b, c, q) => { const r = MM.A.slice(); for (const [i, k, g, h] of MM.E) r[k] += q[i] * (h + g * b[i] * c[i]); return r; };   // receita do Rioprevidência por mês de caixa
 const CONM = [757631774, 757631774, 757631774, 757631774, 757631775, 757631775, 757631775, 757631775, 757631774, 757631773, 757631775, 1363410470];   // contribuições patronal e do servidor estimadas para cada mês de 2027
 const CONT = CONM.reduce((a, v) => a + v, 0);
 const WBEN = k => (k === 11 ? 2 : 1) / 13;                     // benefícios em 13 parcelas, com a 13ª em dezembro
-const LOA_ADJ = (() => { const m = mesRec(LOA.bm, LOA.bm.map(() => LOA.c), LOA.bm.map(() => 1)); return LOA.rioM.map((v, k) => v - m[k]); })();   // receita oficial do PLOA menos a do modelo na mesma trajetória, por mês de caixa
 // Receita bruta e destinações no ano, pela resposta a cada mês de produção: a parte fixa, g R$ por real de preço do barril, h R$ que só acompanham a produção. FECAM já sem o FUNPDEC.
 const MD = {bruta: {a: -5062744919.442123, g: [6683862.493497325, 6757092.888984135, 6510353.596419987, 5650916.907439498, 6561480.6112243375, 6249014.399392037, 6591221.553550714, 6313619.398119562, 6313801.605012651, 6318766.243967785, 6174848.601788052, 3326268.3130588536], h: [334503711.4246206, 334989840.6188812, 327575810.2551675, 279977372.48364115, 326303451.28994894, 308644979.8287811, 323188316.99985886, 313968009.64758635, 311294458.8857503, 316273815.1177888, 310245116.1551089, 170460503.6253481]},
             pasep: {a: -50627449.19441962, g: [66852.09297439693, 67584.63684770146, 65117.53886327812, 56521.59494358462, 65628.46511752649, 62503.72875685556, 65926.47489443759, 63149.777143595435, 63151.82355118123, 63201.43424366821, 61762.23650991158, 33277.13569575717], h: [3345744.823895596, 3350606.778205186, 3276481.627564393, 2800414.9548772834, 3263744.1014530733, 3087145.697507497, 3232604.471351769, 3140377.05392256, 3113652.9463097155, 3163453.080668688, 3103158.689295754, 1705350.642345503]},
@@ -1139,7 +1195,10 @@ const MD = {bruta: {a: -5062744919.442123, g: [6683862.493497325, 6757092.888984
             fised: {a: -232254006.56534266, g: [260684.929444216, 263084.7418746991, 250828.46979915927, 216817.09594860591, 254225.54210163237, 240180.06641191148, 253506.7352421113, 243163.32770922402, 242347.28738206517, 242700.75171122985, 236224.7060913563, 103232.60834294547], h: [12973590.974469066, 12988349.783417612, 12601409.843160287, 10698165.674898535, 12589130.78471312, 11826585.706897736, 12406256.07505916, 12065577.678171098, 11906479.19010377, 12112874.952568188, 11861419.581553966, 5325757.80237449]},
             funpdec: {a: -3251556.091914747, g: [3649.5890122189853, 3683.1863862457685, 3511.5985771882, 3035.439343280419, 3559.157589422824, 3362.520929766784, 3549.0942933895403, 3404.286587929116, 3392.862023348903, 3397.8105239572174, 3307.145885278962, 1445.2565168012447], h: [181630.27364258072, 181836.89696785645, 176419.7378042657, 149774.3194485926, 176247.83098600502, 165572.19989654399, 173687.58505082945, 168918.08749438706, 166690.70866145752, 169580.24933595234, 166059.87414176925, 74560.60923323967]}};
 const mesDest = (b, c, q) => Object.fromEntries(Object.entries(MD).map(([k, {a, g, h}]) => [k, g.reduce((s, gi, i) => s + q[i] * (h[i] + gi * b[i] * c[i]), a)]));
-const LOA_ADJD = (() => { const m = mesDest(LOA.bm, LOA.bm.map(() => LOA.c), LOA.bm.map(() => 1)); return Object.fromEntries(Object.keys(MD).map(k => [k, (k === 'bruta' ? LOA.bruta : LOA.dest[k]) - m[k]])); })();   // valores oficiais do PLOA menos os do modelo na mesma trajetória
+// Valores oficiais do PLOA menos os do modelo na mesma trajetória: receita por mês de caixa e, no ano, receita bruta e destinações. Refeito quando o modelo ou o PLOA são atualizados.
+const loaAdj = () => { const u = LOA.bm.map(() => 1), m = mesRec(LOA.bm, LOA.cm, u), d = mesDest(LOA.bm, LOA.cm, u);
+  return [LOA.rioM.map((v, k) => v - m[k]), Object.fromEntries(Object.keys(MD).map(k => [k, (k === 'bruta' ? LOA.bruta : LOA.dest[k]) - d[k]]))]; };
+let [LOA_ADJ, LOA_ADJD] = loaAdj();
 /*mensal-end*/
 const KEYM = 'rioprev-mensal-v1', IDX = [...Array(12).keys()], sum = a => a.reduce((x, v) => x + v, 0);
 const blank = () => ({b: {}, c: {}, q: {}, rec: {}, ben: {}, con: {}, enc: {}});
@@ -1151,14 +1210,15 @@ const pq = q => { const v = Math.round((q - 1) * 1000) / 10; return v === 0 ? '0
 const MONEY = {min: 0, max: 1e12, tol: 5e3, fmt: mi2, ph: mi0, conv: v => v * 1e6, parse: parseMi};
 const FLD = {b: {min: 5, max: 400, tol: .005, fmt: v => f2.format(v), ph: v => f2.format(v)}, c: {min: 1, max: 20, tol: .005, fmt: v => f2.format(v), ph: v => f2.format(v)},
              q: {min: .1, max: 3, tol: .0005, fmt: pq, ph: pq, conv: v => 1 + v / 100}, rec: MONEY, ben: MONEY, con: MONEY, enc: MONEY};
-const PEM = i => i < 2 ? 'fev/27' : i < 5 ? 'mai/27' : i < 8 ? 'ago/27' : i < 11 ? 'nov/27' : 'fev/28';
+const AA = (d = 0) => String((MM.ano + d) % 100).padStart(2, '0');
+const PEM = i => (i < 2 ? 'fev/' : i < 5 ? 'mai/' : i < 8 ? 'ago/' : i < 11 ? 'nov/' : 'fev/') + AA(i < 11 ? 0 : 1);   // mês de caixa da PE de cada mês de produção
 
 function mensal() {
   const {b, c, q, prem: p} = state, flat = ms.perfil === 'const', loa = ehLoa(b, c, q), adj = k => loa ? LOA_ADJ[k] : 0;   // no cenário PLOA: trajetória e receita oficiais; o que for alterado desloca a receita pelas respostas do modelo
-  const def = loa ? {b: LOA.bm.slice(), c: IDX.map(() => LOA.c), q: IDX.map(() => 1)}
-    : {b: MM.b0.map(v => flat ? b : v * b / M.B0), c: MM.c0.map(v => flat ? c : v * c / M.C0), q: IDX.map(() => q)}, P = {};
+  const def = loa ? {b: LOA.bm.slice(), c: LOA.cm.slice(), q: IDX.map(() => 1)}
+    : {b: MM.b0.map((v, i) => !MM.ab[i] ? v : flat ? b : v * b / M.B0), c: MM.c0.map((v, i) => !MM.ab[i] ? v : flat ? c : v * c / M.C0), q: IDX.map(() => q)}, P = {};   // mês já realizado na previsão fica com o valor dela
   for (const k of ['b', 'c', 'q']) P[k] = IDX.map(i => realv(k, i) ?? ms.prev[k][i] ?? def[k][i]);
-  const cbar = sum(P.c) / 12, calc = mesRec(P.b, P.c, P.q).map((v, k) => v + adj(k));
+  const emAb = IDX.filter(i => MM.ab[i]), cbar = sum(emAb.map(i => P.c[i])) / emAb.length, calc = mesRec(P.b, P.c, P.q).map((v, k) => v + adj(k));   // câmbio médio dos meses em aberto, o mesmo da guia Calculadora
   // FSERJ do ano: 30% do ganho da receita líquida sobre a de 2026, com a receita realizada onde houver; descontado da receita de dezembro
   const liq = sum(IDX.map(k => k !== 11 && realv('rec', k) != null ? realv('rec', k) : calc[k])), fserj = FS.aliq * Math.max(0, liq - FS.base26); calc[11] -= fserj;
   def.ben = IDX.map(k => (p.apos + p.pens) * WBEN(k)); def.con = IDX.map(k => (p.patronal + p.servidor) * CONM[k] / CONT); def.enc = IDX.map(() => p.enc * cbar / p.cenc / 12);
@@ -1200,14 +1260,14 @@ function buildMensal() {
     inp(tr, 'prev', 'b', i, `Brent previsto de ${m}`, 1); inp(tr, 'real', 'b', i, `Brent realizado de ${m}`);
     inp(tr, 'prev', 'c', i, `Câmbio previsto de ${m}`, 1); inp(tr, 'real', 'c', i, `Câmbio realizado de ${m}`);
     inp(tr, 'prev', 'q', i, `Variação prevista da produção de ${m}, em porcentagem`, 1); inp(tr, 'real', 'q', i, `Variação realizada da produção de ${m}, em porcentagem`);
-    cell(tr, '', 'g', 'mp-px-' + i); cell(tr, MM.cx[i] + '/27', 'g mut'); cell(tr, PEM(i), 'mut'); }
+    cell(tr, '', 'g', 'mp-px-' + i); cell(tr, MM.cx[i] + '/' + AA(), 'g mut'); cell(tr, PEM(i), 'mut'); }
   const tc = $('mt-cx');
   tc.innerHTML = '<thead><tr class="grp"><th class="st" rowspan="2" scope="col">Mês de caixa</th><th class="g" colspan="2" scope="colgroup">Receita de R&amp;PE</th><th class="g" colspan="2" scope="colgroup">Benefícios</th><th class="g" colspan="2" scope="colgroup">Contribuições</th>'
     + '<th class="g" colspan="2" scope="colgroup">Encargos da antecipação</th><th class="g" rowspan="2" scope="col">Necessidade de aporte</th><th rowspan="2" scope="col">Resultado do mês</th><th rowspan="2" scope="col">Acumulado no ano</th></tr>'
     + '<tr><th class="g" scope="col">Prevista</th><th scope="col">Realizada</th>' + pr + pr + pr + '</tr></thead><tbody></tbody>'
     + '<tfoot><tr><th class="st" scope="row">Ano</th><td class="g" id="mc-t-calc"></td><td id="mc-t-recR"></td><td class="g" id="mc-t-benP"></td><td id="mc-t-benR"></td><td class="g" id="mc-t-conP"></td><td id="mc-t-conR"></td>'
     + '<td class="g" id="mc-t-encP"></td><td id="mc-t-encR"></td><td class="g" id="mc-t-need"></td><td id="mc-t-res"></td><td></td></tr></tfoot>';
-  for (const k of IDX) { const tr = tc.tBodies[0].insertRow(), m = MM.cx[k] + '/27'; head(tr, m);
+  for (const k of IDX) { const tr = tc.tBodies[0].insertRow(), m = MM.cx[k] + '/' + AA(); head(tr, m);
     cell(tr, '', 'g', 'mc-calc-' + k); inp(tr, 'real', 'rec', k, `Receita de R&PE realizada em ${m}, em R$ milhões`);
     for (const [key, nome] of [['ben', 'Benefícios'], ['con', 'Contribuições'], ['enc', 'Encargos da antecipação']]) {
       inp(tr, 'prev', key, k, `${nome}: previsto de ${m}, em R$ milhões`, 1); inp(tr, 'real', key, k, `${nome}: realizado de ${m}, em R$ milhões`); }
@@ -1252,7 +1312,7 @@ function drawMensalChart(mr) {
     const rc = sv.getBoundingClientRect(), k = Math.floor(((ev.clientX - rc.left) * mGeo.W / rc.width - mGeo.x0) / mGeo.bw);
     if (k < 0 || k > 11) return hide();
     const r = mLast.rows[k], X = mGeo.x0 + mGeo.bw * (k + .5);
-    $('mtip-v').textContent = `${MM.cx[k]}/27: ${r.res >= 0 ? 'excedente' : 'insuficiência'} de R$ ${bi(Math.abs(r.res))} bi`;
+    $('mtip-v').textContent = `${MM.cx[k]}/${AA()}: ${r.res >= 0 ? 'excedente' : 'insuficiência'} de R$ ${bi(Math.abs(r.res))} bi`;
     $('mtip-s').textContent = `Receita ${r.recR != null ? 'realizada' : 'prevista'}: R$ ${bi(r.rec)} bi\nNecessidade de aporte: R$ ${bi(r.need)} bi\nAcumulado no ano: ${sgn(r.acc / 1e9, f2)} bi`;
     tp.style.left = clamp(X * rc.width / mGeo.W, 120, rc.width - 120) + 'px'; tp.style.top = Math.max(ev.clientY - rc.top, 78) + 'px'; tp.classList.add('on');
     const l = document.getElementById('mch-x'); if (l) { l.setAttribute('x1', X); l.setAttribute('x2', X); l.setAttribute('opacity', .3); }
@@ -1350,8 +1410,620 @@ function loadMensal() {
   else window.addEventListener('resize', () => { if (mLast) drawMensalChart(mLast); });
 }
 
+// ---------- atualização do modelo pela planilha de previsão de R&PE ----------
+/*atu-start*/
+// ---------- leitor de .xlsx e calculador de fórmulas ----------
+// Sem biblioteca externa. Lê as abas de um arquivo .xlsx, guarda o valor que o Excel deixou em cada célula e recalcula as fórmulas,
+// para medir como a receita responde a Brent, câmbio e produção. O que for recalculado é conferido com o valor guardado pelo Excel.
+const XL = (() => {
+  const dec = new TextDecoder('utf-8');
+  const xmlTxt = s => s.indexOf('&') < 0 ? s : s.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, (m, e) => e === 'amp' ? '&' : e === 'lt' ? '<' : e === 'gt' ? '>' : e === 'quot' ? '"' : e === 'apos' ? "'" : String.fromCodePoint(e[1] === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)));
+  const attr = (s, n) => { const m = new RegExp('(?:^|\\s)' + n + '="([^"]*)"').exec(s); return m ? xmlTxt(m[1]) : null; };
+  const colN = s => { let n = 0; for (let i = 0; i < s.length; i++) n = n * 26 + s.charCodeAt(i) - 64; return n - 1; };
+  const colL = c => { let s = ''; for (c++; c > 0; c = Math.floor((c - 1) / 26)) s = String.fromCharCode(65 + (c - 1) % 26) + s; return s; };
+  const a1 = (r, c) => colL(c) + (r + 1);
+  const K = (r, c) => r * 16384 + c;                                 // chave da célula na aba (linha e coluna a partir de zero)
+
+  // --- arquivo zip: diretório central e descompactação nativa do navegador ---
+  async function unzip(buf) {
+    const dv = new DataView(buf), n = buf.byteLength; let e = n - 22;
+    while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw new Error('zip');
+    const cnt = dv.getUint16(e + 10, true), files = new Map(); let p = dv.getUint32(e + 16, true);
+    for (let i = 0; i < cnt; i++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('zip');
+      const met = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+      files.set(dec.decode(new Uint8Array(buf, p + 46, nl)), async () => {
+        const data = new Uint8Array(buf, off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true), cs);
+        if (met === 0) return data;
+        if (met !== 8) throw new Error('zip');
+        return new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+      });
+      p += 46 + nl + xl + cl;
+    }
+    return files;
+  }
+
+  // --- uma aba: células com valor guardado, fórmula e linhas ocultas ---
+  const RE_R = /(?:^|\s)r="([A-Z]+)(\d+)"/, RE_T = /(?:^|\s)t="(\w+)"/, RE_V = /<v\b[^>]*>([\s\S]*?)<\/v>/, RE_F = /<f\b([^>]*?)(?:\/>|>([\s\S]*?)<\/f>)/;
+  function leAba(xml, sst) {
+    const cells = new Map(), hidden = new Set(), shared = new Map(); let maxR = 0, maxC = 0;
+    const reRow = /<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g, reC = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g; let mr, mc;
+    while ((mr = reRow.exec(xml))) {
+      if (/(?:^|\s)hidden="(?:1|true)"/.test(mr[1])) { const rn = attr(mr[1], 'r'); if (rn) hidden.add(+rn - 1); }
+      if (!mr[2]) continue;
+      reC.lastIndex = 0;
+      while ((mc = reC.exec(mr[2]))) {
+        const m = RE_R.exec(mc[1]); if (!m) continue;
+        const r = +m[2] - 1, c = colN(m[1]), body = mc[2] || '', mt = RE_T.exec(mc[1]), t = mt ? mt[1] : 'n';
+        let v = null; const mv = RE_V.exec(body);
+        if (t === 'inlineStr') v = [...body.matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map(x => xmlTxt(x[1])).join('');
+        else if (mv) { const raw = xmlTxt(mv[1]); v = t === 's' ? (sst[+raw] ?? '') : t === 'b' ? raw === '1' : t === 'e' ? {e: raw} : t === 'str' ? raw : +raw; }
+        const mf = RE_F.exec(body); let f = null, sh = null;
+        if (mf) { const ft = mf[2] != null ? xmlTxt(mf[2]) : null;
+          if (attr(mf[1], 't') === 'shared') { const si = attr(mf[1], 'si'); if (ft != null) { shared.set(si, {f: ft, r, c}); f = ft; } else sh = si; }
+          else f = ft; }
+        if (v !== null || f !== null || sh !== null) { cells.set(K(r, c), {v, f, sh, r, c, dr: 0, dc: 0, ext: false}); if (r > maxR) maxR = r; if (c > maxC) maxC = c; }
+      }
+    }
+    for (const cel of cells.values()) {
+      if (cel.sh != null) { const m = shared.get(cel.sh); if (m) { cel.f = m.f; cel.dr = cel.r - m.r; cel.dc = cel.c - m.c; } }
+      if (cel.f != null && cel.f.indexOf('[') >= 0) cel.ext = true;           // vínculo com outro arquivo: fica o valor guardado
+    }
+    return {cells, hidden, maxR, maxC, filtro: /<autoFilter\b/.test(xml), memo: new Map(), busy: new Set(), ov: new Map(), mult: new Map()};
+  }
+
+  // --- fórmulas: leitura do texto para uma árvore ---
+  function leFormula(src) {
+    let p = 0; const n = src.length;
+    const RE_NUM = /\d+(?:\.\d*)?(?:[eE][+-]?\d+)?|\.\d+(?:[eE][+-]?\d+)?/y, RE_SH = /(?:'((?:[^']|'')+)'|([A-Za-z_\u00C0-\uFFFF][\w.\u00C0-\uFFFF]*))!/y,
+      RE_CEL = /(\$?)([A-Z]{1,3})(\$?)(\d{1,7})(?![\w(])/y, RE_COL = /(\$?)([A-Z]{1,3}):(\$?)([A-Z]{1,3})(?![\w$(!])/y, RE_ID = /[A-Za-z_][\w.]*/y, RE_ERR = /#(?:N\/A|REF!|DIV\/0!|VALUE!|NAME\?|NUM!|NULL!)/y;
+    const at = re => { re.lastIndex = p; const m = re.exec(src); if (m) p = re.lastIndex; return m; };
+    const ws = () => { while (p < n && (src[p] === ' ' || src[p] === '\n' || src[p] === '\r' || src[p] === '\t')) p++; };
+    function prim() {
+      ws(); const ch = src[p];
+      if (ch === '(') { p++; const e = expr(); ws(); if (src[p] !== ')') throw 0; p++; return e; }
+      if (ch === '"') { let s = ''; p++; for (;;) { if (p >= n) throw 0; if (src[p] === '"') { if (src[p + 1] === '"') { s += '"'; p += 2; } else { p++; break; } } else s += src[p++]; } return {t: 's', v: s}; }
+      if (ch === '#') { const m = at(RE_ERR); if (!m) throw 0; return {t: 'e', v: m[0]}; }
+      const p0 = p, ms = at(RE_SH), sh = ms ? (ms[1] != null ? ms[1].replace(/''/g, "'") : ms[2]) : null;
+      let m = at(RE_COL);
+      if (m) return {t: 'rng', sh, col: true, c0: colN(m[2]), ac0: !!m[1], c1: colN(m[4]), ac1: !!m[3]};
+      m = at(RE_CEL);
+      if (m) {
+        const a = {t: 'ref', sh, r: +m[4] - 1, c: colN(m[2]), ar: !!m[3], ac: !!m[1]};
+        if (src[p] === ':') { const q = p; p++; at(RE_SH); const m2 = at(RE_CEL);
+          if (m2) return {t: 'rng', sh, col: false, r0: a.r, c0: a.c, ar0: a.ar, ac0: a.ac, r1: +m2[4] - 1, c1: colN(m2[2]), ar1: !!m2[3], ac1: !!m2[1]};
+          p = q; }
+        return a;
+      }
+      if (ms) throw 0;
+      p = p0;
+      m = at(RE_NUM); if (m) return {t: 'n', v: +m[0]};
+      m = at(RE_ID);
+      if (m) {
+        const id = m[0].toUpperCase().replace(/^_XLFN\.(_XLWS\.)?/, ''); ws();
+        if (src[p] === '(') {
+          p++; const args = []; ws();
+          if (src[p] === ')') { p++; return {t: 'fn', n: id, a: args}; }
+          for (;;) { ws(); if (src[p] === ',' || src[p] === ')') args.push({t: 'vazio'}); else args.push(expr()); ws();
+            if (src[p] === ',') { p++; continue; } if (src[p] === ')') { p++; break; } throw 0; }
+          return {t: 'fn', n: id, a: args};
+        }
+        if (id === 'TRUE') return {t: 'b', v: true};
+        if (id === 'FALSE') return {t: 'b', v: false};
+        return {t: 'nome', v: m[0]};
+      }
+      throw 0;
+    }
+    function post() { let e = prim(); for (;;) { ws(); if (src[p] === '%') { p++; e = {t: 'pct', a: e}; } else return e; } }
+    function un() { ws(); if (src[p] === '-') { p++; return {t: 'neg', a: un()}; } if (src[p] === '+') { p++; return un(); } return post(); }
+    function pow() { let e = un(); for (;;) { ws(); if (src[p] === '^') { p++; e = {t: 'op', o: '^', a: e, b: un()}; } else return e; } }
+    function mul() { let e = pow(); for (;;) { ws(); const ch = src[p]; if (ch === '*' || ch === '/') { p++; e = {t: 'op', o: ch, a: e, b: pow()}; } else return e; } }
+    function add() { let e = mul(); for (;;) { ws(); const ch = src[p]; if (ch === '+' || ch === '-') { p++; e = {t: 'op', o: ch, a: e, b: mul()}; } else return e; } }
+    function cat() { let e = add(); for (;;) { ws(); if (src[p] === '&') { p++; e = {t: 'op', o: '&', a: e, b: add()}; } else return e; } }
+    function expr() { let e = cat(); for (;;) { ws(); let o = null;
+      if (src.startsWith('<>', p) || src.startsWith('<=', p) || src.startsWith('>=', p)) o = src.substr(p, 2); else if (src[p] === '=' || src[p] === '<' || src[p] === '>') o = src[p];
+      if (!o) return e; p += o.length; e = {t: 'cmp', o, a: e, b: cat()}; } }
+    try { const e = expr(); ws(); if (p < n) throw 0; return e; } catch (x) { return {t: 'ruim'}; }
+  }
+
+  // --- um livro aberto: valores, recálculo e conferência ---
+  class Rng { constructor(sh, r0, c0, r1, c1) { this.sh = sh; this.r0 = Math.min(r0, r1); this.c0 = Math.min(c0, c1); this.r1 = Math.max(r0, r1); this.c1 = Math.max(c0, c1); } }
+  const E = n => ({e: n}), isE = v => v !== null && typeof v === 'object' && v.e !== undefined;
+  const EREF = E('#REF!'), EVAL = E('#VALUE!'), EDIV = E('#DIV/0!'), ENA = E('#N/A'), ENAME = E('#NAME?'), ENUM = E('#NUM!'), ECIRC = E('#CIRC!');
+  const N = v => v === null ? 0 : typeof v === 'number' ? v : typeof v === 'boolean' ? +v : typeof v === 'string' ? (v.trim() !== '' && !isNaN(+v) ? +v : EVAL) : v;   // para número, como o Excel faz nas contas
+  const T = v => v === null ? '' : typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : String(v);
+  const tipo = v => typeof v === 'number' ? 1 : typeof v === 'string' ? 2 : 3;
+  function cmpv(a, b) {
+    if (a === null) a = typeof b === 'string' ? '' : typeof b === 'boolean' ? false : 0;
+    if (b === null) b = typeof a === 'string' ? '' : typeof a === 'boolean' ? false : 0;
+    const ta = tipo(a), tb = tipo(b); if (ta !== tb) return ta < tb ? -1 : 1;
+    if (ta === 1) return a === b || Math.abs(a - b) <= 1e-14 * Math.max(Math.abs(a), Math.abs(b)) ? 0 : a < b ? -1 : 1;       // o Excel compara com 15 algarismos
+    if (ta === 2) { const x = a.toLowerCase(), y = b.toLowerCase(); return x < y ? -1 : x > y ? 1 : 0; }
+    return a === b ? 0 : a ? 1 : -1;
+  }
+  const curinga = s => new RegExp('^' + s.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/~\*/g, '\u0001').replace(/~\?/g, '\u0002').replace(/\*/g, '[\\s\\S]*').replace(/\?/g, '[\\s\\S]').replace(/\u0001/g, '\\*').replace(/\u0002/g, '\\?') + '$', 'i');
+  const numTxt = x => typeof x === 'string' && x.trim() !== '' && !isNaN(+x);
+  // critério de SUMIFS, COUNTIF e semelhantes
+  function crit(c) {
+    if (typeof c === 'boolean') return x => x === c;
+    if (c === null) c = 0;
+    let s = String(c), op = '='; const m = typeof c === 'string' ? /^(<>|<=|>=|<|>|=)/.exec(s) : null; if (m) { op = m[1]; s = s.slice(op.length); }
+    if (typeof c === 'number' || (s.trim() !== '' && !isNaN(+s))) {
+      const n = +s, eq = x => (typeof x === 'number' && x === n) || (numTxt(x) && +x === n);
+      return op === '=' ? eq : op === '<>' ? x => !eq(x) : op === '<' ? x => typeof x === 'number' && x < n : op === '>' ? x => typeof x === 'number' && x > n : op === '<=' ? x => typeof x === 'number' && x <= n : x => typeof x === 'number' && x >= n;
+    }
+    if (s === '') return op === '<>' ? x => x !== null && x !== '' : x => x === null || x === '';
+    const re = curinga(s), eq = x => typeof x === 'string' && re.test(x), lo = s.toLowerCase();
+    return op === '=' ? eq : op === '<>' ? x => !eq(x) : op === '<' ? x => typeof x === 'string' && x.toLowerCase() < lo : op === '>' ? x => typeof x === 'string' && x.toLowerCase() > lo
+      : op === '<=' ? x => typeof x === 'string' && x.toLowerCase() <= lo : x => typeof x === 'string' && x.toLowerCase() >= lo;
+  }
+  const arred = (x, d, modo) => { const p = Math.pow(10, d), y = Math.abs(x) * p, k = modo === 0 ? Math.round(y + 1e-9 * Math.max(1, y) * 1e-3) : modo > 0 ? Math.ceil(y - 1e-9) : Math.floor(y + 1e-9); return Math.sign(x) * k / p; };
+
+  function livro(sheets) {
+    const porNome = new Map(sheets.map(s => [s.nome.toLowerCase(), s])), asts = new Map(), faltam = new Set();
+    const astDe = f => { let a = asts.get(f); if (!a) { a = leFormula(f); asts.set(f, a); } return a; };
+    const abaDe = (nd, cx) => { if (nd.sh == null) return cx.sh; if (nd._s === undefined) nd._s = porNome.get(nd.sh.toLowerCase()) || null; return nd._s; };
+    function val(sh, r, c) {
+      const k = r * 16384 + c; let v = sh.memo.get(k); if (v !== undefined) return v;
+      const o = sh.ov.get(k), cel = sh.cells.get(k);
+      if (o !== undefined) v = o;
+      else if (!cel) v = null;
+      else if (cel.f == null || cel.ext) v = cel.v;
+      else {
+        if (sh.busy.has(k)) return ECIRC;
+        sh.busy.add(k); v = sv(astDe(cel.f), {sh, r, c, dr: cel.dr, dc: cel.dc}); sh.busy.delete(k);
+        if (v === undefined) v = null;
+        const m = sh.mult.get(k); if (m !== undefined && typeof v === 'number') v *= m;
+      }
+      sh.memo.set(k, v); return v;
+    }
+    const inter = (g, cx) => g.r0 === g.r1 && g.c0 === g.c1 ? val(g.sh, g.r0, g.c0) : g.c0 === g.c1 && cx.r >= g.r0 && cx.r <= g.r1 ? val(g.sh, cx.r, g.c0) : g.r0 === g.r1 && cx.c >= g.c0 && cx.c <= g.c1 ? val(g.sh, g.r0, cx.c) : EVAL;
+    function sv(nd, cx) {                                              // valor de uma expressão como célula única
+      if (nd.t === 'ref') { const sh = abaDe(nd, cx); return sh ? val(sh, nd.ar ? nd.r : nd.r + cx.dr, nd.ac ? nd.c : nd.c + cx.dc) : EREF; }
+      const v = ev(nd, cx); return v instanceof Rng ? inter(v, cx) : v;
+    }
+    function ev(nd, cx) {
+      switch (nd.t) {
+        case 'n': case 's': case 'b': return nd.v;
+        case 'e': return E(nd.v);
+        case 'vazio': return null;
+        case 'ref': { const sh = abaDe(nd, cx); if (!sh) return EREF; const r = nd.ar ? nd.r : nd.r + cx.dr, c = nd.ac ? nd.c : nd.c + cx.dc; return new Rng(sh, r, c, r, c); }
+        case 'rng': { const sh = abaDe(nd, cx); if (!sh) return EREF;
+          if (nd.col) return new Rng(sh, 0, nd.ac0 ? nd.c0 : nd.c0 + cx.dc, sh.maxR, nd.ac1 ? nd.c1 : nd.c1 + cx.dc);
+          return new Rng(sh, nd.ar0 ? nd.r0 : nd.r0 + cx.dr, nd.ac0 ? nd.c0 : nd.c0 + cx.dc, nd.ar1 ? nd.r1 : nd.r1 + cx.dr, nd.ac1 ? nd.c1 : nd.c1 + cx.dc); }
+        case 'neg': { const v = N(sv(nd.a, cx)); return typeof v === 'number' ? -v : v; }
+        case 'pct': { const v = N(sv(nd.a, cx)); return typeof v === 'number' ? v / 100 : v; }
+        case 'op': { const a = sv(nd.a, cx), b = sv(nd.b, cx);
+          if (nd.o === '&') return isE(a) ? a : isE(b) ? b : T(a) + T(b);
+          const x = N(a); if (typeof x !== 'number') return x; const y = N(b); if (typeof y !== 'number') return y;
+          switch (nd.o) { case '+': return x + y; case '-': return x - y; case '*': return x * y; case '/': return y === 0 ? EDIV : x / y; default: { const z = Math.pow(x, y); return Number.isFinite(z) ? z : ENUM; } } }
+        case 'cmp': { const a = sv(nd.a, cx), b = sv(nd.b, cx); if (isE(a)) return a; if (isE(b)) return b; const k = cmpv(a, b);
+          switch (nd.o) { case '=': return k === 0; case '<>': return k !== 0; case '<': return k < 0; case '>': return k > 0; case '<=': return k <= 0; default: return k >= 0; } }
+        case 'fn': { const f = FN[nd.n]; if (!f) { faltam.add(nd.n); return ENAME; } return f(nd.a, cx); }
+        case 'nome': faltam.add('nome ' + nd.v); return ENAME;
+        default: faltam.add('fórmula não reconhecida'); return EVAL;
+      }
+    }
+    // percorre os valores dos argumentos; nos intervalos, só números contam (texto e vazio ficam de fora)
+    function cada(args, cx, fn, i0 = 0) {
+      for (let i = i0; i < args.length; i++) { const v = ev(args[i], cx);
+        if (v instanceof Rng) { const {sh, r0, c0, c1} = v, r1 = Math.min(v.r1, sh.maxR);
+          for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) { const x = val(sh, r, c); if (typeof x === 'number') fn(x); else if (isE(x)) return x; } }
+        else if (typeof v === 'number') fn(v); else if (isE(v)) return v; else if (typeof v === 'boolean') fn(+v); else if (typeof v === 'string') { const x = N(v); if (isE(x)) return x; fn(x); } }
+      return null;
+    }
+    const lista = (a, cx, i0) => { const xs = [], e = cada(a, cx, x => xs.push(x), i0); return e || xs; };
+    const logico = v => isE(v) ? v : typeof v === 'boolean' ? v : typeof v === 'number' ? v !== 0 : v === null ? false : /^true$/i.test(v) ? true : /^false$/i.test(v) ? false : EVAL;
+    const igual = (k, x) => typeof k === 'number' ? typeof x === 'number' && x === k : typeof k === 'string' ? typeof x === 'string' && x.toLowerCase() === k : x === k;
+    function procura(key, g, vertical, aprox) {                        // posição da chave na primeira linha ou coluna do intervalo; -1 se não houver
+      const n = vertical ? Math.min(g.r1, g.sh.maxR) - g.r0 : Math.min(g.c1, g.sh.maxC) - g.c0, at = i => vertical ? val(g.sh, g.r0 + i, g.c0) : val(g.sh, g.r0, g.c0 + i);
+      if (!aprox) { if (typeof key === 'string' && /[*?]/.test(key)) { const re = curinga(key); for (let i = 0; i <= n; i++) { const x = at(i); if (typeof x === 'string' && re.test(x)) return i; } return -1; }
+        const k = typeof key === 'string' ? key.toLowerCase() : key; for (let i = 0; i <= n; i++) if (igual(k, at(i))) return i; return -1; }
+      let achou = -1; for (let i = 0; i <= n; i++) { const x = at(i); if (x === null || typeof x !== typeof key) continue; if (cmpv(x, key) <= 0) achou = i; else break; } return achou;
+    }
+    const pares = (a, i0, cx) => { const P = []; for (let i = i0; i + 1 < a.length; i += 2) { const g = ev(a[i], cx); if (!(g instanceof Rng)) return isE(g) ? g : EVAL; const c = sv(a[i + 1], cx); if (isE(c)) return c; P.push([g, crit(c)]); } return P; };
+    function seCond(soma, P, modo) {                                   // modo: 0 soma, 1 conta, 2 média
+      const base = soma || P[0][0]; let nr = Math.min(base.r1, base.sh.maxR) - base.r0, nc = base.c1 - base.c0;
+      for (const [g] of P) { nr = Math.min(nr, g.r1 - g.r0); nc = Math.min(nc, g.c1 - g.c0); }
+      let tot = 0, cnt = 0;
+      for (let i = 0; i <= nr; i++) for (let j = 0; j <= nc; j++) { let ok = true;
+        for (const [g, f] of P) if (!f(val(g.sh, g.r0 + i, g.c0 + j))) { ok = false; break; }
+        if (!ok) continue; if (modo === 1) { cnt++; continue; }
+        const x = val(soma.sh, soma.r0 + i, soma.c0 + j); if (typeof x === 'number') { tot += x; cnt++; } else if (isE(x)) return x; }
+      return modo === 0 ? tot : modo === 1 ? cnt : cnt ? tot / cnt : EDIV;
+    }
+    const n1 = (a, cx, i, pad) => i < a.length && a[i].t !== 'vazio' ? N(sv(a[i], cx)) : pad;
+    const FN = {
+      SUM: (a, cx) => { let s = 0; return cada(a, cx, x => { s += x; }) || s; },
+      AVERAGE: (a, cx) => { const xs = lista(a, cx); return isE(xs) ? xs : xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : EDIV; },
+      MEDIAN: (a, cx) => { const xs = lista(a, cx); if (isE(xs)) return xs; if (!xs.length) return ENUM; xs.sort((x, y) => x - y); const m = xs.length >> 1; return xs.length % 2 ? xs[m] : (xs[m - 1] + xs[m]) / 2; },
+      MIN: (a, cx) => { const xs = lista(a, cx); return isE(xs) ? xs : xs.length ? Math.min(...xs) : 0; },
+      MAX: (a, cx) => { const xs = lista(a, cx); return isE(xs) ? xs : xs.length ? Math.max(...xs) : 0; },
+      PRODUCT: (a, cx) => { let s = 1; return cada(a, cx, x => { s *= x; }) || s; },
+      COUNT: (a, cx) => { let n = 0; for (const x of a) { const v = ev(x, cx); if (v instanceof Rng) { for (let r = v.r0; r <= Math.min(v.r1, v.sh.maxR); r++) for (let c = v.c0; c <= v.c1; c++) if (typeof val(v.sh, r, c) === 'number') n++; } else if (typeof v === 'number' || numTxt(v)) n++; } return n; },
+      COUNTA: (a, cx) => { let n = 0; for (const x of a) { const v = ev(x, cx); if (v instanceof Rng) { for (let r = v.r0; r <= Math.min(v.r1, v.sh.maxR); r++) for (let c = v.c0; c <= v.c1; c++) if (val(v.sh, r, c) !== null) n++; } else if (v !== null) n++; } return n; },
+      IF: (a, cx) => { const c = logico(sv(a[0], cx)); if (isE(c)) return c; return c ? (a.length > 1 ? ev(a[1], cx) : true) : (a.length > 2 ? ev(a[2], cx) : false); },
+      IFERROR: (a, cx) => { const v = sv(a[0], cx); return isE(v) ? (a.length > 1 ? sv(a[1], cx) : null) : v; },
+      IFNA: (a, cx) => { const v = sv(a[0], cx); return isE(v) && v.e === '#N/A' ? (a.length > 1 ? sv(a[1], cx) : null) : v; },
+      AND: (a, cx) => { let r = true, n = 0; for (const x of a) { const v = ev(x, cx); if (v instanceof Rng) { for (let i = v.r0; i <= Math.min(v.r1, v.sh.maxR); i++) for (let c = v.c0; c <= v.c1; c++) { const y = val(v.sh, i, c); if (isE(y)) return y; if (typeof y === 'number' || typeof y === 'boolean') { n++; if (!y) r = false; } } } else { const y = logico(v); if (isE(y)) return y; n++; if (!y) r = false; } } return n ? r : EVAL; },
+      OR: (a, cx) => { let r = false, n = 0; for (const x of a) { const v = ev(x, cx); if (v instanceof Rng) { for (let i = v.r0; i <= Math.min(v.r1, v.sh.maxR); i++) for (let c = v.c0; c <= v.c1; c++) { const y = val(v.sh, i, c); if (isE(y)) return y; if (typeof y === 'number' || typeof y === 'boolean') { n++; if (y) r = true; } } } else { const y = logico(v); if (isE(y)) return y; n++; if (y) r = true; } } return n ? r : EVAL; },
+      NOT: (a, cx) => { const v = logico(sv(a[0], cx)); return isE(v) ? v : !v; },
+      TRUE: () => true, FALSE: () => false, NA: () => ENA,
+      VLOOKUP: (a, cx) => { const key = sv(a[0], cx); if (isE(key)) return key; const g = ev(a[1], cx); if (!(g instanceof Rng)) return isE(g) ? g : ENA;
+        let idx = N(sv(a[2], cx)); if (typeof idx !== 'number') return idx; idx = Math.trunc(idx); if (idx < 1) return EVAL; if (idx > g.c1 - g.c0 + 1) return EREF;
+        let aprox = true; if (a.length > 3) { const x = logico(sv(a[3], cx)); if (isE(x)) return x; aprox = x; }
+        const i = procura(key, g, true, aprox); return i < 0 ? ENA : val(g.sh, g.r0 + i, g.c0 + idx - 1); },
+      HLOOKUP: (a, cx) => { const key = sv(a[0], cx); if (isE(key)) return key; const g = ev(a[1], cx); if (!(g instanceof Rng)) return isE(g) ? g : ENA;
+        let idx = N(sv(a[2], cx)); if (typeof idx !== 'number') return idx; idx = Math.trunc(idx); if (idx < 1) return EVAL; if (idx > g.r1 - g.r0 + 1) return EREF;
+        let aprox = true; if (a.length > 3) { const x = logico(sv(a[3], cx)); if (isE(x)) return x; aprox = x; }
+        const i = procura(key, g, false, aprox); return i < 0 ? ENA : val(g.sh, g.r0 + idx - 1, g.c0 + i); },
+      MATCH: (a, cx) => { const key = sv(a[0], cx); if (isE(key)) return key; const g = ev(a[1], cx); if (!(g instanceof Rng)) return isE(g) ? g : ENA; const t = n1(a, cx, 2, 1); if (typeof t !== 'number') return t;
+        if (t < 0) { faltam.add('MATCH com tipo -1'); return ENA; } const i = procura(key, g, g.c0 === g.c1, t !== 0); return i < 0 ? ENA : i + 1; },
+      INDEX: (a, cx) => { const g = ev(a[0], cx); if (!(g instanceof Rng)) return isE(g) ? g : EVAL; let r = n1(a, cx, 1, 0), c = n1(a, cx, 2, 0); if (typeof r !== 'number') return r; if (typeof c !== 'number') return c;
+        r = Math.trunc(r); c = Math.trunc(c); if (a.length < 3 && g.r0 === g.r1) { c = r; r = 1; } if (!r && g.r0 === g.r1) r = 1; if (!c && g.c0 === g.c1) c = 1;
+        if (r < 1 || c < 1) { faltam.add('INDEX de linha ou coluna inteira'); return EVAL; } return r > g.r1 - g.r0 + 1 || c > g.c1 - g.c0 + 1 ? EREF : val(g.sh, g.r0 + r - 1, g.c0 + c - 1); },
+      SUMIFS: (a, cx) => { const s = ev(a[0], cx); if (!(s instanceof Rng)) return isE(s) ? s : EVAL; const P = pares(a, 1, cx); return Array.isArray(P) ? seCond(s, P, 0) : P; },
+      AVERAGEIFS: (a, cx) => { const s = ev(a[0], cx); if (!(s instanceof Rng)) return isE(s) ? s : EVAL; const P = pares(a, 1, cx); return Array.isArray(P) ? seCond(s, P, 2) : P; },
+      COUNTIFS: (a, cx) => { const P = pares(a, 0, cx); return Array.isArray(P) ? seCond(null, P, 1) : P; },
+      COUNTIF: (a, cx) => { const P = pares(a, 0, cx); return Array.isArray(P) ? seCond(null, P, 1) : P; },
+      SUMIF: (a, cx) => { const P = pares(a, 0, cx); if (!Array.isArray(P)) return P; let s = P[0][0]; if (a.length > 2) { const g = ev(a[2], cx); if (!(g instanceof Rng)) return isE(g) ? g : EVAL; s = new Rng(g.sh, g.r0, g.c0, g.r0 + (P[0][0].r1 - P[0][0].r0), g.c0 + (P[0][0].c1 - P[0][0].c0)); } return seCond(s, P, 0); },
+      AVERAGEIF: (a, cx) => { const P = pares(a, 0, cx); if (!Array.isArray(P)) return P; let s = P[0][0]; if (a.length > 2) { const g = ev(a[2], cx); if (!(g instanceof Rng)) return isE(g) ? g : EVAL; s = new Rng(g.sh, g.r0, g.c0, g.r0 + (P[0][0].r1 - P[0][0].r0), g.c0 + (P[0][0].c1 - P[0][0].c0)); } return seCond(s, P, 2); },
+      SUBTOTAL: (a, cx) => { let cod = N(sv(a[0], cx)); if (typeof cod !== 'number') return cod; const tudo = cod > 100; cod %= 100; const xs = [];
+        for (let i = 1; i < a.length; i++) { const g = ev(a[i], cx); if (!(g instanceof Rng)) return isE(g) ? g : EVAL; const sh = g.sh, pula = tudo || sh.filtro;      // linhas ocultas por filtro ficam de fora
+          for (let r = g.r0; r <= Math.min(g.r1, sh.maxR); r++) { if (pula && sh.hidden.has(r)) continue;
+            for (let c = g.c0; c <= g.c1; c++) { const cel = sh.cells.get(r * 16384 + c); if (cel && cel.f && /SUBTOTAL\(/i.test(cel.f)) continue;
+              const x = val(sh, r, c); if (cod === 3) { if (x !== null) xs.push(1); } else if (typeof x === 'number') xs.push(x); else if (isE(x)) return x; } } }
+        switch (cod) { case 9: return xs.reduce((s, x) => s + x, 0); case 1: return xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : EDIV; case 2: case 3: return xs.length;
+          case 4: return xs.length ? Math.max(...xs) : 0; case 5: return xs.length ? Math.min(...xs) : 0; case 6: return xs.reduce((s, x) => s * x, 1); default: faltam.add('SUBTOTAL ' + cod); return EVAL; } },
+      SUMPRODUCT: (a, cx) => { const gs = a.map(x => ev(x, cx)); for (const g of gs) if (!(g instanceof Rng)) return isE(g) ? g : EVAL; const nr = gs[0].r1 - gs[0].r0, nc = gs[0].c1 - gs[0].c0; let tot = 0;
+        for (const g of gs) if (g.r1 - g.r0 !== nr || g.c1 - g.c0 !== nc) return EVAL;
+        for (let i = 0; i <= Math.min(nr, gs[0].sh.maxR - gs[0].r0); i++) for (let j = 0; j <= nc; j++) { let p = 1; for (const g of gs) { const x = val(g.sh, g.r0 + i, g.c0 + j); if (isE(x)) return x; p *= typeof x === 'number' ? x : 0; } tot += p; } return tot; },
+      ROUND: (a, cx) => { const x = N(sv(a[0], cx)), d = n1(a, cx, 1, 0); return typeof x !== 'number' ? x : typeof d !== 'number' ? d : arred(x, Math.trunc(d), 0); },
+      ROUNDUP: (a, cx) => { const x = N(sv(a[0], cx)), d = n1(a, cx, 1, 0); return typeof x !== 'number' ? x : typeof d !== 'number' ? d : arred(x, Math.trunc(d), 1); },
+      ROUNDDOWN: (a, cx) => { const x = N(sv(a[0], cx)), d = n1(a, cx, 1, 0); return typeof x !== 'number' ? x : typeof d !== 'number' ? d : arred(x, Math.trunc(d), -1); },
+      INT: (a, cx) => { const x = N(sv(a[0], cx)); return typeof x === 'number' ? Math.floor(x) : x; },
+      ABS: (a, cx) => { const x = N(sv(a[0], cx)); return typeof x === 'number' ? Math.abs(x) : x; },
+      SQRT: (a, cx) => { const x = N(sv(a[0], cx)); return typeof x !== 'number' ? x : x < 0 ? ENUM : Math.sqrt(x); },
+      POWER: (a, cx) => { const x = N(sv(a[0], cx)), y = N(sv(a[1], cx)); if (typeof x !== 'number') return x; if (typeof y !== 'number') return y; const z = Math.pow(x, y); return Number.isFinite(z) ? z : ENUM; },
+      MOD: (a, cx) => { const x = N(sv(a[0], cx)), y = N(sv(a[1], cx)); return typeof x !== 'number' ? x : typeof y !== 'number' ? y : y === 0 ? EDIV : x - y * Math.floor(x / y); },
+      ISERROR: (a, cx) => isE(sv(a[0], cx)), ISNA: (a, cx) => { const v = sv(a[0], cx); return isE(v) && v.e === '#N/A'; }, ISNUMBER: (a, cx) => typeof sv(a[0], cx) === 'number',
+      ISTEXT: (a, cx) => typeof sv(a[0], cx) === 'string', ISBLANK: (a, cx) => sv(a[0], cx) === null,
+    };
+    const limpa = () => { for (const s of sheets) { s.memo.clear(); s.busy.clear(); } };
+    const igualV = (a, b) => {                                           // valor recalculado contra o valor guardado pelo Excel
+      if (a === null || a === '') return b === null || b === '' || b === 0 || b === false;
+      if (b === null || b === '') return a === 0 || a === false;
+      if (isE(a) || isE(b)) return isE(a) && isE(b);
+      if (typeof a === 'number' && typeof b === 'number') { const d = Math.abs(a - b); return d <= 1e-9 * Math.max(Math.abs(a), Math.abs(b)) || d <= 1e-4; }
+      return a === b;
+    };
+    // Compara com o valor guardado pelo Excel as fórmulas já recalculadas (todas, se tudo = true).
+    function confere(tudo) {
+      const dif = []; let n = 0;
+      for (const s of sheets) { if (tudo) for (const cel of s.cells.values()) if (cel.f != null && !cel.ext) val(s, cel.r, cel.c);
+        for (const [k, v] of s.memo) { const cel = s.cells.get(k); if (!cel || cel.f == null || cel.ext || s.ov.has(k)) continue; n++;
+          if (!igualV(v, cel.v)) dif.push({aba: s.nome, cel: a1(cel.r, cel.c), excel: isE(cel.v) ? cel.v.e : cel.v, aqui: isE(v) ? v.e : v, f: cel.f}); } }
+      return {n, dif};
+    }
+    return {sheets, aba: n => porNome.get(n.toLowerCase()) || null, val, limpa, confere, faltam,
+      fixa: (sh, r, c, v) => { sh.ov.set(K(r, c), v); }, escala: (sh, r, c, f) => { if (f === 1) sh.mult.delete(K(r, c)); else sh.mult.set(K(r, c), f); },
+      solta: () => { for (const s of sheets) { s.ov.clear(); s.mult.clear(); } }};
+  }
+
+  async function abre(buf) {
+    const z = await unzip(buf), txt = async n => { const f = z.get(n); return f ? dec.decode(await f()) : null; };
+    const wbx = await txt('xl/workbook.xml'), rels = await txt('xl/_rels/workbook.xml.rels'); if (!wbx || !rels) throw new Error('xlsx');
+    const alvo = {}; for (const m of rels.matchAll(/<Relationship\b([^>]*?)\/?>/g)) alvo[attr(m[1], 'Id')] = attr(m[1], 'Target');
+    const sstX = await txt('xl/sharedStrings.xml'), sst = [];
+    if (sstX) for (const m of sstX.matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)) sst.push(m[1] ? [...m[1].replace(/<rPh\b[\s\S]*?<\/rPh>/g, '').matchAll(/<t\b[^>]*?(?:\/>|>([\s\S]*?)<\/t>)/g)].map(x => xmlTxt(x[1] || '')).join('') : '');
+    const sheets = [];
+    for (const m of wbx.matchAll(/<sheet\b([^>]*?)\/?>/g)) { const nome = attr(m[1], 'name'); let t = alvo[attr(m[1], 'r:id')]; if (!nome || !t) continue; t = t.startsWith('/') ? t.slice(1) : 'xl/' + t;
+      const sh = leAba(await txt(t) || '', sst); sh.nome = nome; sh.idx = sheets.length; sheets.push(sh); }
+    if (!sheets.length) throw new Error('xlsx');
+    return livro(sheets);
+  }
+  return {abre, a1, colL, colN, K, isE};
+})();
+
+// ---------- atualização do modelo a partir da planilha de previsão de R&PE ----------
+// Localiza entradas e saídas pelos rótulos, recalcula a planilha com Brent e produção alterados mês a mês e mede a resposta da receita.
+const ATU = (() => {
+  const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const MES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const dataDe = n => new Date(Date.UTC(1899, 11, 30) + Math.round(n) * 864e5);                 // número de série do Excel para data
+  const falha = m => { const e = new Error(m); e.atu = true; throw e; };
+  const soma = a => a.reduce((s, v) => s + v, 0), I12 = [...Array(12).keys()];
+  const LIN = [['bruta', /^receita de r&pe$/], ['pasep', /^pasep$/], ['mun', /^transferencia( aos| a)? municipios$/], ['fecam', /^fecam( petroleo)?$/], ['fised', /^fised$/], ['funpdec', /^funpdec$/],
+               ['fs', /^fundo soberano$/], ['rioPlan', /^r&pe rioprevidencia$/]];
+  const NOMES = {bruta: 'RECEITA DE R&PE', pasep: 'PASEP', mun: 'Transferência Municípios', fecam: 'FECAM Petróleo', fised: 'FISED', rioPlan: 'R&PE Rioprevidência'};
+
+  // Onde estão, na planilha, Brent e câmbio por mês, a produção prevista e as linhas da receita.
+  function descreve(wb) {
+    const aba = (n, rot) => wb.sheets.find(s => norm(s.nome) === n) || falha(`Aba "${rot}" não encontrada na planilha.`);
+    const cb = aba('cambio&brent', 'Cambio&Brent'), rec = aba('receita de part. gov.', 'Receita de Part. Gov.');
+    const g = (sh, r, c) => { const cel = sh.cells.get(XL.K(r, c)); return cel ? cel.v : null; };
+    // Brent e câmbio: colunas sob "Preço Brent" e "Câmbio", com a data do mês de produção à esquerda
+    let hb = null; for (const cel of cb.cells.values()) if (typeof cel.v === 'string' && /^preco brent/.test(norm(cel.v)) && (!hb || cel.r < hb.r)) hb = cel;
+    if (!hb || hb.c < 1) falha('Coluna "Preço Brent" não encontrada na aba Cambio&Brent.');
+    if (typeof g(cb, hb.r, hb.c + 1) !== 'string' || !/^cambio/.test(norm(g(cb, hb.r, hb.c + 1)))) falha('Coluna de câmbio não encontrada ao lado de "Preço Brent".');
+    const datas = [], b0 = [], c0 = [];
+    for (const i of I12) { const r = hb.r + 1 + i, d = g(cb, r, hb.c - 1), b = g(cb, r, hb.c), c = g(cb, r, hb.c + 1);
+      if (typeof d !== 'number' || typeof b !== 'number' || typeof c !== 'number' || !(b > 0) || !(c > 0)) falha(`Brent, câmbio ou data ausente na linha ${r + 1} da aba Cambio&Brent.`);
+      datas.push(Math.round(d)); b0.push(b); c0.push(c); }
+    const dts = datas.map(dataDe);
+    for (const i of I12) if (dts[i].getUTCMonth() !== (10 + i) % 12 || (i && (dts[i] - dts[i - 1]) / 864e5 > 31)) falha('Os doze meses de produção da aba Cambio&Brent não vão de novembro a outubro.');
+    const ano = dts[11].getUTCFullYear();
+    // linhas da receita: cabeçalho com os meses de caixa e rótulos à esquerda
+    let hm = null; for (const cel of rec.cells.values()) if (typeof cel.v === 'string' && norm(cel.v) === 'janeiro' && (!hm || cel.r < hm.r)) hm = cel;
+    if (!hm) falha('Cabeçalho com os meses (Janeiro a Dezembro) não encontrado na aba Receita de Part. Gov.');
+    for (const k of I12) if (norm(g(rec, hm.r, hm.c + k) ?? '') !== MES[k]) falha('Cabeçalho dos meses fora de ordem na aba Receita de Part. Gov.');
+    const rot = new Map();                                             // linha → rótulo, nas colunas à esquerda dos meses
+    for (const cel of rec.cells.values()) if (cel.c < hm.c && cel.r > hm.r && typeof cel.v === 'string' && cel.v.trim() && !rot.has(cel.r)) rot.set(cel.r, norm(cel.v));
+    const linhas = [...rot.entries()].sort((a, b) => a[0] - b[0]), lin = {};
+    const iB = linhas.findIndex(([, t]) => LIN[0][1].test(t)); if (iB < 0) falha(`Linha "${NOMES.bruta}" não encontrada na aba Receita de Part. Gov.`);
+    lin.bruta = linhas[iB][0];
+    for (const [k, re] of LIN.slice(1)) { const x = linhas.find(([r, t]) => r > lin.bruta && r < lin.bruta + 40 && re.test(t)); if (x) lin[k] = x[0]; else if (NOMES[k]) falha(`Linha "${NOMES[k]}" não encontrada abaixo de "${NOMES.bruta}".`); }
+    // produção prevista: nas abas de produção, células dos meses que buscam a previsão em outra aba
+    const prod = I12.map(() => []);
+    for (const [n, rotulo] of [['prod. petroleo', 'Prod. Petróleo'], ['prod. gas', 'Prod. Gás']]) { const sh = aba(n, rotulo); let hr = -1, cols = null;
+      for (let r = 0; r <= Math.min(12, sh.maxR) && hr < 0; r++) { const m = new Map(); for (let c = 0; c <= sh.maxC; c++) { const v = g(sh, r, c); if (typeof v === 'number') { const i = datas.indexOf(Math.round(v)); if (i >= 0 && !m.has(i)) m.set(i, c); } }
+        if (m.size === 12) { hr = r; cols = m; } }
+      if (hr < 0) falha(`Cabeçalho com os doze meses de produção não encontrado na aba ${rotulo}.`);
+      for (const cel of sh.cells.values()) if (cel.r > hr && cel.f != null && !cel.ext && cel.f.indexOf('!') >= 0) for (const [i, c] of cols) if (c === cel.c) prod[i].push([sh, cel.r, cel.c]); }
+    // Fundo Soberano calculado na própria planilha, se houver, só para conferência
+    let fsPlan = null; for (const cel of cb.cells.values()) if (typeof cel.v === 'string' && norm(cel.v) === 'fundo soberano') { const v = g(cb, cel.r + 1, cel.c), b = g(cb, cel.r + 1, cel.c + 1); if (typeof v === 'number') fsPlan = {valor: v, base: typeof b === 'number' ? b : null}; }
+    return {cb, rec, hb, datas, b0, c0, ano, hm, lin, prod, fsPlan, MC: I12.map(k => hm.c + k)};
+  }
+
+  // Linhas da receita por mês de caixa, lidas com a função dada (valor recalculado ou valor guardado).
+  function linhasDe(d, pega) {
+    const o = {};
+    for (const k of ['bruta', 'pasep', 'mun', 'fecam', 'fised', 'funpdec']) if (d.lin[k] != null) o[k] = d.MC.map(c => { const v = pega(d.rec, d.lin[k], c);
+      if (typeof v !== 'number' && v !== null && v !== '') falha(`Valor não numérico na célula ${XL.a1(d.lin[k], c)} da aba Receita de Part. Gov.`); return typeof v === 'number' ? v : 0; });
+    if (!o.funpdec) { o.funpdec = o.fised.map(v => v * .014); o.fecam = o.fecam.map((v, k) => v - o.funpdec[k]); }       // planilha sem linha de FUNPDEC: 1,4% do FISED, retirado do FECAM
+    o.rio = o.bruta.map((v, k) => v - o.pasep[k] - o.mun[k] - o.fecam[k] - o.fised[k] - o.funpdec[k]);                 // receita líquida do Rioprevidência antes do FSERJ
+    return o;
+  }
+  const guardado = (sh, r, c) => { const cel = sh.cells.get(XL.K(r, c)); return cel ? cel.v : null; };
+  const LS = ['bruta', 'pasep', 'mun', 'fecam', 'fised', 'funpdec', 'rio'];
+
+  // Calibração: base, US$ 10 a mais no Brent de cada mês, 20% a mais na produção prevista de cada mês e trajetórias mistas de conferência.
+  async function calibra(wb, passo) {
+    const d = descreve(wb), {cb, hb, b0, c0, prod} = d, um = I12.map(() => 1);
+    const pausa = async (t, f) => { if (passo) await passo(t, f); };
+    const poe = (b, c, q) => { wb.solta(); for (const i of I12) { if (b[i] !== b0[i]) wb.fixa(cb, hb.r + 1 + i, hb.c, b[i]); if (c[i] !== c0[i]) wb.fixa(cb, hb.r + 1 + i, hb.c + 1, c[i]); if (q[i] !== 1) for (const [sh, r, cc] of prod[i]) wb.escala(sh, r, cc, q[i]); } };
+    const mede = (b, c, q) => { poe(b, c, q); wb.limpa(); return linhasDe(d, wb.val); };
+    await pausa('Recalculando a planilha', .05);
+    const base = mede(b0, c0, um), cf = wb.confere(false);
+    if (wb.faltam.size) falha('A planilha usa fórmulas que a página não calcula: ' + [...wb.faltam].join(', ') + '.');
+    if (cf.dif.length) falha(`O recálculo não reproduziu ${cf.dif.length} ${cf.dif.length === 1 ? 'valor' : 'valores'} da planilha; o primeiro é ${cf.dif[0].cel} da aba ${cf.dif[0].aba}. Se o arquivo foi gravado por outro programa, abrir e salvar no Excel antes de carregar.`);
+    const G = {}, H = {}, A = {}; for (const L of LS) { G[L] = I12.map(() => I12.map(() => 0)); H[L] = I12.map(() => I12.map(() => 0)); }
+    for (const i of I12) { await pausa('Medindo a resposta ao Brent', .1 + .35 * i / 12); const b = b0.slice(); b[i] += 10; const m = mede(b, c0, um);
+      for (const L of LS) for (const k of I12) G[L][i][k] = (m[L][k] - base[L][k]) / (10 * c0[i]); }
+    for (const i of I12) { if (!prod[i].length) continue; await pausa('Medindo a resposta à produção', .45 + .35 * i / 12); const q = um.slice(); q[i] = 1.2; const m = mede(b0, c0, q);
+      for (const L of LS) for (const k of I12) H[L][i][k] = (m[L][k] - base[L][k]) / .2 - G[L][i][k] * b0[i] * c0[i]; }
+    for (const L of LS) A[L] = I12.map(k => base[L][k] - soma(I12.map(i => H[L][i][k] + G[L][i][k] * b0[i] * c0[i])));
+    // trajetórias mistas: Brent, câmbio e produção diferentes em cada mês; o modelo medido tem de reproduzir a planilha
+    let s = 20270216; const rnd = (a, b) => { s = (s * 1103515245 + 12345) % 2147483648; return a + (b - a) * s / 2147483648; }; let res = 0;
+    for (let n = 0; n < 3; n++) { await pausa('Conferindo com trajetórias mistas', .8 + .06 * n);
+      const b = I12.map(() => Math.round(rnd(50, 125) * 100) / 100), c = I12.map(() => Math.round(rnd(4.4, 6.8) * 1e4) / 1e4), q = I12.map(i => prod[i].length ? Math.round(rnd(.7, 1.3) * 1e4) / 1e4 : 1), m = mede(b, c, q);
+      for (const L of LS) for (const k of I12) res = Math.max(res, Math.abs(A[L][k] + soma(I12.map(i => q[i] * (H[L][i][k] + G[L][i][k] * b[i] * c[i]))) - m[L][k])); }
+    wb.solta(); wb.limpa();
+    const tot = soma(base.bruta);
+    if (!(res <= Math.max(1, 1e-9 * Math.abs(tot)))) falha(`A receita da planilha não segue a forma do modelo: resíduo de R$ ${Math.round(res).toLocaleString('pt-BR')} nas trajetórias de conferência.`);
+    await pausa('Montando o modelo', .98);
+    return monta(d, base, A, G, H, {celulas: cf.n, residuo: res});
+  }
+
+  // Do que foi medido para as estruturas que a página usa.
+  function monta(d, base, A, G, H, conf) {
+    const {b0, c0} = d, ab = I12.map(i => soma(I12.map(k => Math.abs(G.bruta[i][k]) * b0[i] * c0[i] + Math.abs(H.bruta[i][k]))) > 1);    // meses de produção que ainda respondem (não realizados)
+    const nAb = ab.filter(Boolean).length, sel = I12.filter(i => ab[i]);
+    if (!nAb) falha('A planilha não tem mês de produção em aberto: a receita do ano já está toda realizada.');
+    if (!sel.some(i => d.prod[i].length)) falha('Previsão de produção dos meses em aberto não localizada nas abas Prod. Petróleo e Prod. Gás.');
+    const B0 = soma(sel.map(i => b0[i])) / nAb, C0 = soma(sel.map(i => c0[i])) / nAb;                                       // médias dos meses que ainda respondem
+    const k0 = L => soma(A[L]), k1 = L => soma(I12.map(i => soma(H[L][i]))), be = L => soma(I12.map(i => soma(G[L][i]) * b0[i] * c0[i])) / B0;
+    const M = {K0: k0('rio'), K1: k1('rio'), BETA: be('rio'), T0: k0('bruta'), T1: k1('bruta'), BETA_T: be('bruta'), C0, B0};
+    const DEST = {}; for (const L of ['pasep', 'mun', 'fecam', 'fised']) DEST[L] = [k0(L), k1(L), be(L)]; DEST.fserj = [0, 0, 0]; DEST.funpdec = [k0('funpdec'), k1('funpdec'), be('funpdec')];
+    const E = []; for (const i of I12) for (const k of I12) { const g = G.rio[i][k], h = H.rio[i][k]; if (Math.abs(g) * b0[i] * c0[i] + Math.abs(h) > .5) E.push([i, k, g, h]); }
+    const MD = {}; for (const L of ['bruta', 'pasep', 'mun', 'fecam', 'fised', 'funpdec']) MD[L] = {a: k0(L), g: I12.map(i => soma(G[L][i])), h: I12.map(i => soma(H[L][i]))};
+    const plan = d.lin.rioPlan != null ? d.MC.map(c => { const v = guardado(d.rec, d.lin.rioPlan, c); return typeof v === 'number' ? v : 0; }) : null;
+    const fx = I12.map(k => !E.some(e => e[1] === k));                                                                       // meses de caixa que já não respondem: receita realizada
+    return {M, DEST, MM: {A: A.rio.slice(), E, b0: b0.slice(), c0: c0.slice()}, MD, ab, fx,
+      info: {ano: d.ano, abertos: nAb, semFunpdec: d.lin.funpdec == null, semProd: sel.filter(i => !d.prod[i].length).length, celulas: conf.celulas, residuo: conf.residuo, bruta: soma(base.bruta), rio: soma(base.rio),
+             dest: Object.fromEntries(['pasep', 'mun', 'fecam', 'fised', 'funpdec'].map(L => [L, soma(base[L])])), rioM: base.rio.slice(),
+             rioPlan: plan ? soma(plan) : null, difMes: plan ? Math.max(...I12.map(k => Math.abs(plan[k] - base.rio[k]))) : null, fsPlan: d.fsPlan}};
+  }
+
+  // Cenário LOA: só os valores guardados na planilha oficial, sem recalcular.
+  function leLoa(wb) {
+    const d = descreve(wb), o = linhasDe(d, guardado), r2 = v => Math.round(v * 100) / 100;
+    if (!(soma(o.bruta) > 0) || !(soma(o.rio) > 0)) falha('A planilha não traz os valores calculados da receita. Abrir e salvar o arquivo no Excel antes de carregar.');
+    return {b: r2(soma(d.b0) / 12), c: r2(soma(d.c0) / 12), bruta: soma(o.bruta), rio: soma(o.rio),
+      dest: {pasep: soma(o.pasep), mun: soma(o.mun), fecam: soma(o.fecam), fised: soma(o.fised), fserj: 0, funpdec: soma(o.funpdec)}, bm: d.b0.slice(), cm: d.c0.slice(), rioM: o.rio.slice(),
+      info: {ano: d.ano, semFunpdec: d.lin.funpdec == null}};
+  }
+  return {calibra, leLoa, descreve};
+})();
+/*atu-end*/
+const ANO = 2027, KEYA = 'rioprev-modelo-v1', copia = o => JSON.parse(JSON.stringify(o));
+const num = v => typeof v === 'number' && Number.isFinite(v), vet = (a, n) => Array.isArray(a) && a.length === n && a.every(num);
+// Três camadas de modelo: o escrito no código, o gravado na página (pela guia Atualização) e o deste navegador. Entre os dois últimos, vale o mais recente.
+const FAB = {rev: copia({M, DEST, MM: {A: MM.A, E: MM.E, b0: MM.b0, c0: MM.c0}, MD, ab: IDX.map(() => true), fx: IDX.map(() => false), ano: ANO}), loa: copia(LOA)};
+const revOk = r => { try { return Object.keys(FAB.rev.M).every(k => num(r.M[k])) && Object.keys(FAB.rev.DEST).every(k => vet(r.DEST[k], 3)) && vet(r.MM.A, 12) && vet(r.MM.b0, 12) && vet(r.MM.c0, 12)
+  && Array.isArray(r.MM.E) && r.MM.E.length > 0 && r.MM.E.length <= 144 && r.MM.E.every(e => vet(e, 4) && [e[0], e[1]].every(i => Number.isInteger(i) && i >= 0 && i < 12))
+  && Object.keys(FAB.rev.MD).every(k => num(r.MD[k].a) && vet(r.MD[k].g, 12) && vet(r.MD[k].h, 12)) && Array.isArray(r.ab) && r.ab.length === 12 && r.ab.some(Boolean) && Array.isArray(r.fx) && r.fx.length === 12
+  && Number.isInteger(r.ano) && typeof r.quando === 'string' && r.M.BETA > 0 && r.M.B0 >= XB[0] && r.M.B0 <= XB[1] && r.M.C0 >= YC[0] && r.M.C0 <= YC[1]; } catch (e) { return false; } };
+const loaOk = l => { try { return ['b', 'c', 'bruta', 'rio'].every(k => num(l[k])) && Object.keys(FAB.loa.dest).every(k => num(l.dest[k])) && vet(l.bm, 12) && vet(l.cm, 12) && vet(l.rioM, 12)
+  && typeof l.quando === 'string' && l.bruta > 0 && l.rio > 0 && l.b >= XB[0] && l.b <= XB[1] && l.c >= YC[0] && l.c <= YC[1]; } catch (e) { return false; } };
+const SITE = (() => { let o = null; try { o = JSON.parse($('modelo-site').textContent); } catch (e) {} o = o && typeof o === 'object' ? o : {};
+  return {rev: revOk(o.rev) && o.rev.ano === ANO ? o.rev : null, loa: loaOk(o.loa) ? o.loa : null}; })();
+let LOCAL = {rev: null, loa: null}, TESTE = null, PEND = null, ocupado = false;      // TESTE: planilha de outro ano, aplicada só até recarregar; PEND: lida e ainda não aplicada
+const novo = (a, b) => a && (!b || a.quando >= b.quando) ? a : b;
+const emUso = () => ({rev: TESTE || novo(LOCAL.rev, SITE.rev), loa: novo(LOCAL.loa, SITE.loa)});
+const rotMeses = ano => ['nov', 'dez', 'jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out'].map((m, i) => m + '/' + String((i < 2 ? ano - 1 : ano) % 100).padStart(2, '0'));
+const MESL = ['novembro', 'dezembro', 'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro'], mesL = i => `${MESL[i]} de ${i < 2 ? MM.ano - 1 : MM.ano}`;
+const abertos = () => IDX.filter(i => MM.ab[i]), seguidos = a => a[a.length - 1] - a[0] + 1 === a.length;
+const rotMedia = () => { const a = abertos(); return a.length === 1 ? 'valor de ' + MM.prod[a[0]] : seguidos(a) ? `média de ${MM.prod[a[0]]} a ${MM.prod[a[a.length - 1]]}` : `média dos ${a.length} meses em aberto`; };
+const diaDe = s => { const d = new Date(s); return Number.isNaN(+d) ? '' : d.toLocaleDateString('pt-BR'); };
+const txMedias = () => { const a = abertos(); return a.length === 12 ? `são médias de ${mesL(0)} a ${mesL(11)}, os meses de produção que geram a receita de caixa de ${MM.ano}`
+  : (a.length === 1 ? `são os valores de ${mesL(a[0])}, o único mês de produção ainda sem valor realizado` : seguidos(a) ? `são médias de ${mesL(a[0])} a ${mesL(a[a.length - 1])}, os meses de produção ainda sem valor realizado`
+    : `são médias dos ${a.length} meses de produção ainda sem valor realizado`) + '; os demais entram com os valores realizados que a previsão traz'; };
+const txCenc = () => `tomado ao câmbio de R$ ${f2.format(DEF.cenc)}${Math.abs(LOA.c - DEF.cenc) < .005 ? ' do cenário PLOA' : ''} (hipótese)`;
+const txFontes = () => { const u = emUso(); return (u.rev && !TESTE ? ` Revisão atualizada pela previsão de R&PE lida em ${diaDe(u.rev.quando)}.` : '') + (u.loa ? ` Valores oficiais do cenário PLOA lidos em ${diaDe(u.loa.quando)}.` : ''); };
+
+// Põe em uso o modelo escolhido: os objetos do cálculo são alterados no lugar, e a guia mensal recebe os meses já realizados.
+function aplicaModelo() {
+  const u = emUso(), r = u.rev || FAB.rev, l = u.loa || FAB.loa;
+  Object.assign(M, r.M);
+  for (const k of Object.keys(DEST)) DEST[k] = r.DEST[k].slice();
+  MM.A = r.MM.A.slice(); MM.E = r.MM.E.map(e => e.slice()); MM.b0 = r.MM.b0.slice(); MM.c0 = r.MM.c0.slice(); MM.ab = r.ab.map(Boolean); MM.ano = r.ano; MM.prod = rotMeses(r.ano);
+  for (const k of Object.keys(MD)) MD[k] = {a: r.MD[k].a, g: r.MD[k].g.slice(), h: r.MD[k].h.slice()};
+  Object.assign(LOA, {b: l.b, c: l.c, bruta: l.bruta, rio: l.rio, dest: {...l.dest}, bm: l.bm.slice(), cm: l.cm.slice(), rioM: l.rioM.slice()});
+  [LOA_ADJ, LOA_ADJD] = loaAdj();
+  BASE.b = M.B0; BASE.c = M.C0;
+  for (const s of PRESETS) { if (s.k === 'base') { s.b = BASE.b; s.c = BASE.c; } if (s.k === 'ploa') { s.b = LOA.b; s.c = LOA.c; } }
+  for (const k of ['b', 'c', 'rec']) REAL[k] = {};
+  for (const i of IDX) if (!MM.ab[i]) { REAL.b[i] = MM.b0[i]; REAL.c[i] = MM.c0[i]; }            // Brent e câmbio dos meses de produção já fechados
+  for (const k of IDX) if (k < 11 && r.fx[k]) REAL.rec[k] = MM.A[k];                               // receita dos meses de caixa já realizados
+  mIn = null;
+}
+function carregaLocal() {
+  try { const o = JSON.parse(localStorage.getItem(KEYA) || 'null'); if (!o || typeof o !== 'object') return;
+    if (revOk(o.rev) && o.rev.ano === ANO) LOCAL.rev = o.rev; if (loaOk(o.loa)) LOCAL.loa = o.loa; } catch (e) {}
+}
+function salvaLocal() { try { if (LOCAL.rev || LOCAL.loa) localStorage.setItem(KEYA, JSON.stringify(LOCAL)); else localStorage.removeItem(KEYA); } catch (e) {} }
+
+// Textos da página que citam números ou meses do modelo
+function renderTextos() {
+  const a = abertos(), nF = 12 - a.length, pxR = BASE.b * BASE.c, pes = PRESETS.find(s => s.k === 'pessimista'), oti = PRESETS.find(s => s.k === 'otimista');
+  const rel = s => { const d = (s.b * s.c / pxR - 1) * 100; return `cerca de ${f0.format(Math.abs(d))}% ${d < 0 ? 'abaixo' : 'acima'}`; }, lb = rotMedia();
+  $('lb-b').textContent = lb; $('lb-c').textContent = lb;
+  $('mp-lead').textContent = `Meses de ${MM.prod[0]} a ${MM.prod[11]}, que geram a receita de ${MM.ano}.${nF ? ' Os meses já realizados na previsão vêm preenchidos na coluna Realizado.' : ''} As duas últimas colunas mostram o mês em que a produção entra no caixa.`;
+  $('n-rev').textContent = (nF ? `Brent e câmbio médios dos meses de produção ainda sem valor realizado (${lb.replace(/^(média|valor) d[eo]s? /, '')}); os demais entram com os valores realizados que a previsão traz.`
+    : `Brent e câmbio médios de ${MM.prod[0]} a ${MM.prod[11]}, os meses de produção que geram a receita de ${MM.ano}.`)
+    + ` Cenário Revisão, em que a página abre: as premissas da última revisão da previsão de receita de R&PE, com Brent de US$ ${f2.format(BASE.b)} e câmbio de R$ ${f2.format(BASE.c)}, médias mensais que entram no cálculo sem arredondamento.`;
+  $('n-cen').textContent = `Cenários de referência: o PLOA traz as premissas do projeto de lei orçamentária (Brent de US$ ${f2.format(LOA.b)} com câmbio de R$ ${f2.format(LOA.c)}). O pessimista tem o preço do barril em reais ${rel(pes)} do cenário Revisão (Brent de US$ ${f01.format(pes.b)} com câmbio de R$ ${f2.format(pes.c)}) e o otimista, ${rel(oti)} (Brent de US$ ${f01.format(oti.b)} com câmbio de R$ ${f2.format(oti.c)}). Nos três, a produção segue a previsão do modelo.`;
+  $('n-nec').textContent = `Necessidade de aporte: aposentadorias e pensões, menos contribuições patronal e do servidor, mais encargos de antecipação de royalties e PASEP. Os encargos são o valor da legislação orçamentária, ${txCenc()}, e variam na proporção do câmbio.`;
+  $('n-fon').textContent = 'Fontes: previsão de R&PE para 2027 e receitas e despesas previdenciárias de 14/dez/2026.' + txFontes();
+  $('loa-leg').textContent = `Na coluna LOA, a necessidade de aporte é a das premissas padrão ao câmbio de R$ ${f2.format(LOA.c)} do PLOA; as demais linhas são os valores oficiais.`;
+  $('n-loa').textContent = `Projeção em relação à LOA: diferença entre o projetado na guia e os valores oficiais extraídos da legislação orçamentária de 2027, no ano. Na coluna LOA, a necessidade de aporte é a das premissas padrão ao câmbio de R$ ${f2.format(LOA.c)} do PLOA.`;
+}
+
+// ---------- guia Atualização ----------
+// Cenário Revisão de um modelo, no ano, com as premissas padrão: usado só na conferência, sem mexer no modelo em uso.
+const resumoDe = r => { const px = r.M.B0, d = k => r.DEST[k][0] + r.DEST[k][1] + r.DEST[k][2] * px, liq = r.M.K0 + r.M.K1 + r.M.BETA * px, fserj = FS.aliq * Math.max(0, liq - FS.base26);
+  const need = n0(DEF) + DEF.enc * r.M.C0 / DEF.cenc, alvo = need > FS.base26 ? (need - FS.aliq * FS.base26) / (1 - FS.aliq) : need;
+  return {ab: r.ab.filter(Boolean).length, b: r.M.B0, c: r.M.C0, bruta: r.M.T0 + r.M.T1 + r.M.BETA_T * px, pasep: d('pasep'), mun: d('mun'), fecam: d('fecam'), fised: d('fised'), funpdec: d('funpdec'),
+    liq, fserj, rio: liq - fserj, res: liq - fserj - need, beq: (alvo - r.M.K0 - r.M.K1) / r.M.BETA}; };
+const respira = () => new Promise(ok => setTimeout(ok, 0)), avisa = m => { const e = new Error(m); e.atu = true; return e; };
+const diaHora = s => { const d = new Date(s); return Number.isNaN(+d) ? '' : d.toLocaleDateString('pt-BR') + ', ' + d.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'}); };
+const tabConf = (cap, cols, rows) => `<p class="cap">${cap}</p><div class="mt-box"><table class="mt num"><thead><tr><td class="st"></td>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${
+  rows.map(([n, ...v]) => `<tr><th class="st" scope="row">${n}</th>${v.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const lista = it => it.length ? `<ul>${it.map(t => `<li>${t}</li>`).join('')}</ul>` : '';
+const DLIN = [['PASEP', 'pasep'], ['Municípios', 'mun'], ['FECAM', 'fecam'], ['FISED', 'fised'], ['FUNPDEC', 'funpdec']];
+function confRev(m) {
+  const a = resumoDe(SITE.rev && m !== SITE.rev ? SITE.rev : FAB.rev), d = resumoDe(m), i = m.info || {}, mi = v => f2.format(v / 1e6), par = f => [f(a), f(d)];
+  const fx = IDX.filter(k => m.fx[k]), cx = k => MM.cx[k], notas = [];
+  if (num(i.celulas)) notas.push(`${f0.format(i.celulas)} fórmulas da planilha recalculadas na página, com os mesmos valores.`);
+  if (num(i.residuo)) notas.push(`Trajetórias de conferência, com Brent, câmbio e produção diferentes em cada mês: maior diferença de R$ ${f2.format(i.residuo)}.`);
+  if (fx.length) notas.push(`Meses de caixa com receita realizada na planilha: ${fx.length === 1 ? cx(fx[0]) : seguidos(fx) ? `${cx(fx[0])} a ${cx(fx[fx.length - 1])}` : fx.map(cx).join(', ')}.`);
+  if (i.semFunpdec) notas.push('Planilha sem linha própria de FUNPDEC: valor tomado como 1,4% do FISED e retirado do FECAM.');
+  if (num(i.rioPlan) && num(i.rio) && (Math.abs(i.rioPlan - i.rio) > 1e3 || i.difMes > 1e3)) notas.push(`Linha R&amp;PE Rioprevidência da planilha: R$ ${mi(i.rioPlan)} milhões na soma dos meses. Valor usado, pela receita bruta menos as destinações: R$ ${mi(i.rio)} milhões.`);
+  if (i.fsPlan && num(i.fsPlan.valor) && num(i.fsPlan.base)) notas.push(`Fundo Soberano na planilha: R$ ${mi(i.fsPlan.valor)} milhões, sobre a base de R$ ${mi(i.fsPlan.base)} milhões. Na calculadora, a base de 2026 é de R$ ${mi(FS.base26)} milhões, da 10ª revisão da receita daquele ano.`);
+  if (i.semProd) notas.push(`${i.semProd === 1 ? 'Um mês em aberto' : i.semProd + ' meses em aberto'} sem previsão de produção localizada: a variação da produção não tem efeito ${i.semProd === 1 ? 'nesse mês' : 'nesses meses'}.`);
+  return tabConf('Cenário Revisão no ano, em R$ bilhões, exceto meses, Brent e câmbio', ['Página', 'Planilha'], [
+    ['Meses de produção em aberto', ...par(x => x.ab)], ['Brent médio dos meses em aberto (US$)', ...par(x => f2.format(x.b))], ['Câmbio médio dos meses em aberto (R$)', ...par(x => f2.format(x.c))],
+    ['Receita bruta de R&amp;PE', ...par(x => bi(x.bruta))], ...DLIN.map(([n, k]) => [n, ...par(x => bi(x[k]))]), ['Receita líquida, antes do FSERJ', ...par(x => bi(x.liq))],
+    ['FSERJ, pela regra da calculadora', ...par(x => bi(x.fserj))], ['R&amp;PE destinada ao Rioprevidência', ...par(x => bi(x.rio))], ['Resultado do ano, com as premissas padrão', ...par(x => sgn(x.res / 1e9, f2))],
+    ['Brent de equilíbrio (US$)', ...par(x => f2.format(x.beq))]]) + lista(notas);
+}
+function confLoa(l) {
+  const a = SITE.loa && l !== SITE.loa ? SITE.loa : FAB.loa, par = f => [f(a), f(l)];
+  return tabConf('Valores oficiais no ano, em R$ bilhões, exceto Brent e câmbio', ['Página', 'Planilha'], [['Brent médio (US$)', ...par(x => f2.format(x.b))], ['Câmbio médio (R$)', ...par(x => f2.format(x.c))],
+    ['Receita bruta de R&amp;PE', ...par(x => bi(x.bruta))], ...DLIN.map(([n, k]) => [n, ...par(x => bi(x.dest[k]))]), ['R&amp;PE destinada ao Rioprevidência', ...par(x => bi(x.rio))]])
+    + lista(l.info && l.info.semFunpdec ? ['Planilha sem linha própria de FUNPDEC: valor tomado como 1,4% do FISED e retirado do FECAM.'] : []);
+}
+function renderAtu() {
+  const u = emUso(), rev = u.rev, loa = u.loa, arq = m => `«${m.arq || 'planilha'}»`;
+  $('atu-chip').hidden = !TESTE;
+  $('atu-rev-st').textContent = PEND ? `Planilha de ${PEND.ano} ${arq(PEND)} lida e conferida. A página calcula ${ANO}: o modelo não foi alterado.`
+    : TESTE ? `Teste com a planilha de ${TESTE.ano} ${arq(TESTE)}: a página calcula ${ANO}, e os resultados não valem. O teste termina ao recarregar a página.`
+    : !rev ? 'Revisão em uso: a que acompanha a página.' : rev === LOCAL.rev ? `Revisão atualizada neste navegador em ${diaHora(rev.quando)}, pela planilha ${arq(rev)}.` : `Revisão da página, atualizada em ${diaHora(rev.quando)} pela planilha ${arq(rev)}.`;
+  const mr = PEND || (rev && rev !== SITE.rev ? rev : null);
+  $('atu-rev-conf').innerHTML = mr ? confRev(mr) : '';
+  $('btn-atu-teste').hidden = !PEND;
+  $('atu-loa-st').textContent = !loa ? 'Cenário PLOA em uso: o que acompanha a página.' : loa === LOCAL.loa ? `Cenário PLOA atualizado neste navegador em ${diaHora(loa.quando)}, pela planilha ${arq(loa)}.` : `Cenário PLOA da página, atualizado em ${diaHora(loa.quando)} pela planilha ${arq(loa)}.`;
+  $('atu-loa-conf').innerHTML = loa && loa === LOCAL.loa ? confLoa(loa) : '';
+  const local = !!(TESTE || rev && rev === LOCAL.rev || loa && loa === LOCAL.loa);
+  $('btn-atu-rev').disabled = $('btn-atu-loa').disabled = $('btn-atu-teste').disabled = ocupado;
+  $('btn-atu-pag').disabled = ocupado || !!TESTE || !(rev || loa);
+  $('btn-atu-rest').disabled = ocupado || !local && !LOCAL.rev && !LOCAL.loa && !PEND;
+}
+function aplicaTudo() { aplicaModelo(); renderTextos(); set({b: BASE.b, c: BASE.c, q: 1}); renderAtu(); }
+async function carregaPlanilha(tipo, file) {
+  const msg = t => { $('atu-' + tipo + '-msg').textContent = t; };
+  ocupado = true; renderAtu(); msg('Lendo a planilha…'); $('atu-pag-msg').textContent = '';
+  try {
+    if (typeof DecompressionStream !== 'function') throw avisa('Este navegador não abre arquivos .xlsx. Usar uma versão atual do Chrome, do Edge, do Firefox ou do Safari.');
+    await respira();
+    let wb; try { wb = await XL.abre(await file.arrayBuffer()); } catch (e) { throw avisa('O arquivo não foi reconhecido como planilha .xlsx.'); }
+    const quando = new Date().toISOString(), arq = String(file.name || '').slice(0, 120);
+    if (tipo === 'rev') {
+      const m = await ATU.calibra(wb, async (t, f) => { msg(`${t}… ${Math.round(f * 100)}%`); await respira(); });
+      if (m.M.B0 < XB[0] || m.M.B0 > XB[1] || m.M.C0 < YC[0] || m.M.C0 > YC[1]) throw avisa(`Brent médio de US$ ${f2.format(m.M.B0)} ou câmbio médio de R$ ${f2.format(m.M.C0)} fora da faixa da calculadora.`);
+      const rev = {M: m.M, DEST: m.DEST, MM: m.MM, MD: m.MD, ab: m.ab, fx: m.fx, ano: m.info.ano, arq, quando, info: m.info};
+      if (!revOk(rev)) throw avisa('A planilha não gerou um modelo válido.');
+      if (rev.ano !== ANO) { PEND = rev; msg(''); }
+      else { PEND = null; TESTE = null; LOCAL.rev = rev; salvaLocal(); ocupado = false; aplicaTudo(); msg('Revisão atualizada.'); }
+    } else {
+      const l = ATU.leLoa(wb); if (l.info.ano !== ANO) throw avisa(`A planilha é de ${l.info.ano}; a LOA da página é a de ${ANO}.`);
+      const loa = {b: l.b, c: l.c, bruta: l.bruta, rio: l.rio, dest: l.dest, bm: l.bm, cm: l.cm, rioM: l.rioM, arq, quando, info: l.info};
+      if (!loaOk(loa)) throw avisa('Brent ou câmbio da planilha fora da faixa da calculadora.');
+      LOCAL.loa = loa; salvaLocal(); ocupado = false; aplicaTudo(); msg('Cenário PLOA atualizado.');
+    }
+  } catch (e) { msg(e && e.atu ? e.message : 'Não foi possível ler a planilha.'); }
+  finally { ocupado = false; renderAtu(); }
+}
+
+// Página atualizada para publicar: o arquivo original da página com o modelo em uso gravado nele.
+const TAG_M = '<scr' + 'ipt type="application/json" id="modelo-site">', TAG_F = '</scr' + 'ipt>';
+const RE_CAB = new RegExp('<ti' + 'tle>[^<]*</ti' + 'tle>\\s*<meta name="claude:' + 'search" content="[^"]*">'), RE_HE = new RegExp('http-' + 'equiv', 'i');
+const paginaOk = t => typeof t === 'string' && /^<!DOCTYPE html>/i.test(t) && t.split(TAG_M).length === 2 && (t.match(/<script[\s>]/gi) || []).length === 2 && t.includes('/*calc-start*/') && t.includes('/*atu-start*/')
+  && !RE_HE.test(t) && /<\/html>\s*$/i.test(t);
+async function salvaArq(blob, nome) {
+  if (emQuadro) { const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; if (!dl) return 'sem';
+    try { await dl.save({filename: nome, data: blob}); return 'ok'; } catch (e) { return e && e.code === 'declined' ? 'recusado' : e && e.code === 'rate_limited' ? 'espera' : 'erro'; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 10000); return 'ok';
+}
+async function geraPagina() {
+  const msg = t => { $('atu-pag-msg').textContent = t; }, u = emUso(), fora = 'Nesta visualização não é possível gerar a página. Abrir a calculadora pelo endereço do GitHub Pages ou pelo arquivo salvo no computador.';
+  if (TESTE || !(u.rev || u.loa)) return;
+  ocupado = true; renderAtu(); msg('Gerando a página…');
+  try {
+    let fonte = null;
+    if (!emQuadro && /^https?:$/.test(location.protocol)) try { const r = await fetch(location.href.split('#')[0], {cache: 'no-store'}); if (r.ok) { const t = await r.text(); if (paginaOk(t)) fonte = t; } } catch (e) {}
+    if (!fonte && paginaOk(SNAP)) fonte = SNAP;
+    if (!fonte) { msg(fora); return; }
+    const i = fonte.indexOf(TAG_M) + TAG_M.length, j = fonte.indexOf(TAG_F, i), json = JSON.stringify({rev: u.rev || null, loa: u.loa || null}).replace(/</g, '\\u003c');
+    const html = (fonte.slice(0, i) + json + fonte.slice(j)).replace(RE_CAB, () => CAB_SITE), r = await salvaArq(new Blob([html], {type: 'text/html'}), 'index.html');
+    msg(r === 'ok' ? 'Arquivo index.html salvo. Enviar ao repositório do GitHub, no lugar do atual.' : r === 'sem' ? fora : r === 'recusado' ? 'Download cancelado.' : r === 'espera' ? 'Aguardar um instante e tentar de novo.' : 'O arquivo não pôde ser salvo nesta visualização.');
+  } catch (e) { msg('Não foi possível gerar a página.'); }
+  finally { ocupado = false; renderAtu(); }
+}
+{
+  for (const t of ['rev', 'loa']) { const inp = $('arq-' + t);
+    $('btn-atu-' + t).addEventListener('click', () => { inp.value = ''; inp.click(); });
+    inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; if (f && !ocupado) carregaPlanilha(t, f); }); }
+  $('btn-atu-teste').addEventListener('click', () => { if (!PEND) return; TESTE = PEND; PEND = null; aplicaTudo(); $('atu-rev-msg').textContent = ''; });
+  $('btn-atu-pag').addEventListener('click', geraPagina);
+  $('btn-atu-rest').addEventListener('click', () => { LOCAL = {rev: null, loa: null}; TESTE = null; PEND = null; salvaLocal(); aplicaTudo();
+    for (const k of ['rev', 'loa', 'pag']) $('atu-' + k + '-msg').textContent = ''; });
+}
+
 // ---------- guias ----------
-const VIEWS = ['calculadora', 'mensal', 'tabela', 'premissas', 'metodologia'];
+const VIEWS = ['calculadora', 'mensal', 'tabela', 'premissas', 'metodologia', 'atualizacao'];
 function show() {
   const h = location.hash.slice(1); state.view = VIEWS.includes(h) ? h : 'calculadora';
   for (const v of VIEWS) { $('v-' + v).hidden = v !== state.view; $('tab-' + v).setAttribute('aria-selected', v === state.view); }
@@ -1359,6 +2031,7 @@ function show() {
 }
 window.addEventListener('hashchange', show);
 
+carregaLocal(); aplicaModelo(); renderTextos(); renderAtu();
 loadPrem(); loadMensal(); for (const el of pIn) el.value = pFmt(el.dataset.k);
 set({b: BASE.b, c: BASE.c, q: 1}); show();
 if ('ResizeObserver' in window) { let w = 0; new ResizeObserver(() => { const n = box.clientWidth; if (Math.abs(n - w) > 1) { w = n; drawMap(); } }).observe(box); }

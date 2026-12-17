@@ -464,7 +464,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
 .pr-seg{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;white-space:nowrap;font:600 14px/1 var(--f-body);color:var(--on-brand)}
 .pr-seg.s1{background:var(--head)}.pr-seg.s2{background:var(--sub)}.pr-seg.s3{background:var(--brand-2);color:var(--ink)}
 .pr-leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px;margin-top:12px}
-.pr-leg div{display:grid;grid-template-columns:14px 1fr;gap:2px 8px;align-items:start}
+.pr-leg div{display:grid;grid-template-columns:14px 1fr;gap:2px 8px;align-items:start;align-content:start}
 .pr-leg i{width:14px;height:14px;border-radius:3px;margin-top:3px;background:var(--c)}
 .pr-leg b{font-weight:600}
 .pr-leg span{grid-column:2;color:var(--ink-2);font-size:12.5px;line-height:1.35}
@@ -473,6 +473,17 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
 #pr-tab tr.tot th,#pr-tab tr.tot td{font-weight:600;border-top:1.5px solid var(--ink)}
 #pr-tab th.st{white-space:normal;min-width:15em}
 #art .art-fig{margin:14px 0 10px}#art .art-fig svg{display:block;width:100%;height:auto;max-width:680px}#art .art-fig .leg{font-size:13px;color:var(--ink-2);margin-top:6px;max-width:680px}
+.pr-cob{display:grid;gap:14px;margin-top:16px;max-width:820px}
+.pr-cob-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13.5px;margin-bottom:8px}
+.pr-cob-h b{font-weight:600}
+.pr-cob-h span{color:var(--ink-2);font-variant-numeric:tabular-nums;text-align:right}
+.pr-cob-t{position:relative;height:22px;background:color-mix(in srgb,var(--line) 45%,var(--surface));border-radius:4px}
+.pr-cob-t i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.pr-cob-t i.pos{background:color-mix(in srgb,var(--pos) 72%,var(--surface))}
+.pr-cob-t i.neg{background:color-mix(in srgb,var(--neg) 72%,var(--surface))}
+.pr-cob-t s{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px solid var(--ink)}
+.pr-cob-x{position:relative;height:16px;font-size:12px;color:var(--ink-2);margin-top:-6px}
+.pr-cob-x span{position:absolute;white-space:nowrap}
 .pr-nota{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .pr-nota span{color:var(--ink-2);font-size:13px}
 </style>
@@ -490,6 +501,16 @@ input[type=range]{width:100%;margin:0;accent-color:var(--head);height:22px}
   <div class="kpi"><h3>Receita prevista na Revisão</h3><p class="k-v num" id="pr-k-rev"></p><p class="k-s" id="pr-k-rev-s"></p></div>
   <div class="kpi" id="pr-k-res" data-state="neg"><h3>Resultado no piso prudencial</h3><p class="k-v num" id="pr-k-resv"></p><p class="k-s" id="pr-k-res-s"></p></div>
 </div>
+<section class="card" aria-label="Cobertura da necessidade de aporte por cenário">
+  <h2>Cobertura da necessidade de aporte</h2>
+  <p class="mens-lead" id="pr-cob-lead"></p>
+  <div class="pr-cob" id="pr-cob" role="img"></div>
+  <div class="legend" aria-label="Legenda" style="margin-top:12px">
+    <span><span class="sw" style="--c:var(--pos)"><i style="--o:.72"></i></span>Excedente financeiro</span>
+    <span><span class="sw" style="--c:var(--neg)"><i style="--o:.72"></i></span>Insuficiência financeira</span>
+    <span><i class="k-line" style="width:0;height:13px;border-top:0;border-left:2px solid var(--ink)"></i>100%: receita igual à necessidade de aporte</span>
+  </div>
+</section>
 <section class="card" aria-label="Conta do ano por cenário">
   <h2>Conta do ano por cenário</h2>
   <p class="mens-lead" id="pr-tab-lead"></p>
@@ -2285,10 +2306,12 @@ function renderPrudencial() {
   const C = prudencial(), [rv, es, pi] = C, pc1 = v => f1.format(v * 100) + '%', f4 = nf(4, 4), ano = MM.ano;
   const mp = `${MM.prod[0]} a ${MM.prod[11]}`;
   $('pr-lead').textContent = `Em ${ano}, o piso prudencial dá R$ ${bi(pi.bruta)} bilhões de receita bruta de R&PE, ${pc1(pi.bruta / rv.bruta)} da receita prevista na Revisão, e a receita estrutural, R$ ${bi(es.bruta)} bilhões.`
-    + ` Os dois níveis usam a produção prevista e o barril em reais do modelo de reversão à média, igual em todos os meses de produção.${ano !== NIV.ano ? ` Níveis de referência a preços de ${NIV.ano}.` : ''}`;
-  const camadas = [['s1', 'Piso prudencial', pi.bruta, 'Receita com o barril no preço que a média do ano supera em 80% dos anos.', '--head'],
-                   ['s2', 'Margem de prudência', es.bruta - pi.bruta, 'Distância entre o piso e a receita estrutural.', '--sub'],
-                   ['s3', 'Parcela conjuntural', rv.bruta - es.bruta, `Preço previsto para ${ano} ${rv.bruta >= es.bruta ? 'acima' : 'abaixo'} do nível de longo prazo.`, '--brand-2']];
+    + ` Os dois níveis usam a produção prevista e o barril em reais do modelo de reversão à média, igual em todos os meses de produção. A barra divide a receita prevista em três camadas, da mais segura, à esquerda, para a mais incerta.${ano !== NIV.ano ? ` Níveis de referência a preços de ${NIV.ano}.` : ''}`;
+  const camadas = [['s1', 'Piso prudencial', pi.bruta, 'A receita que vem mesmo em anos de preço baixo: o barril fica acima desse nível em 4 de cada 5 anos. É a parte que pode sustentar despesa permanente, como benefícios e folha.', '--head'],
+                   ['s2', 'Margem de prudência', es.bruta - pi.bruta, 'O que separa o piso da receita de um ano típico, com o barril no preço médio de longo prazo. Costuma se realizar, mas não todo ano: é o colchão de segurança, e o tamanho dele depende do grau de prudência escolhido.', '--sub'],
+                   ['s3', 'Parcela conjuntural', rv.bruta - es.bruta, rv.bruta >= es.bruta
+                     ? `O ganho de o preço previsto para ${ano} estar acima da média de longo prazo. Depende do momento do mercado e tende a sumir quando o preço volta à média: serve para gasto temporário, investimento ou reserva, não para despesa permanente.`
+                     : `A perda de o preço previsto para ${ano} estar abaixo da média de longo prazo. Depende do momento do mercado e tende a se desfazer quando o preço volta à média.`, '--brand-2']];
   $('pr-bar').innerHTML = camadas.map(([cl, n, v]) => v > 0 ? `<div class="pr-seg ${cl}" style="flex:${v}" title="${n}: R$ ${bi(v)} bi">${v / rv.bruta > .09 ? bi(v) : ''}</div>` : '').join('');
   $('pr-bar').setAttribute('aria-label', `Receita prevista de R$ ${bi(rv.bruta)} bilhões: piso prudencial de R$ ${bi(pi.bruta)}, margem de prudência de R$ ${bi(es.bruta - pi.bruta)} e parcela conjuntural de R$ ${neg((rv.bruta - es.bruta) / 1e9, f2)} bilhões`);
   $('pr-leg').innerHTML = camadas.map(([, n, v, t, cor]) => `<div><i style="--c:var(${cor})"></i><b>${n}: R$ ${neg(v / 1e9, f2)} bi (${pc1(v / rv.bruta)})</b><span>${t}</span></div>`).join('');
@@ -2299,6 +2322,13 @@ function renderPrudencial() {
   $('pr-k-res').dataset.state = pi.res >= 0 ? 'pos' : 'neg';
   $('pr-k-resv').textContent = (pi.res >= 0 ? '+' : '−') + 'R$ ' + bi(Math.abs(pi.res)) + ' bi';
   $('pr-k-res-s').textContent = `${pi.res >= 0 ? 'Sobra' : 'Falta'} no ano: a R&PE do Rioprevidência, de R$ ${bi(pi.rio)} bi, cobre ${pc1(pi.cob)} da necessidade de aporte.`;
+  // cobertura da necessidade de aporte: barras na mesma escala, com a linha de 100% (equilíbrio)
+  const esc = Math.max(1.2, Math.ceil(Math.max(...C.map(o => o.cob)) * 10 + .5) / 10), xp = v => Math.max(0, Math.min(1, v / esc)) * 100;
+  const rot = o => `${pc1(o.cob)} · ${o.res >= 0 ? 'sobra' : 'falta'} de R$ ${bi(Math.abs(o.res))} bi`;
+  $('pr-cob-lead').textContent = `Parte da necessidade de aporte de ${ano} coberta pela R&PE do Rioprevidência: ${pc1(rv.cob)} na Revisão, ${pc1(es.cob)} no nível estrutural e ${pc1(pi.cob)} no piso prudencial.`;
+  $('pr-cob').innerHTML = C.map(o => `<div><div class="pr-cob-h"><b>${o.nome}</b><span>${rot(o)}</span></div><div class="pr-cob-t" title="${o.nome}: R&amp;PE do Rioprevidência de R$ ${bi(o.rio)} bi para necessidade de R$ ${bi(o.need)} bi"><i class="${o.res >= 0 ? 'pos' : 'neg'}" style="width:${xp(o.cob).toFixed(2)}%"></i><s style="left:${xp(1).toFixed(2)}%"></s></div></div>`).join('')
+    + `<div class="pr-cob-x" aria-hidden="true"><span style="left:0">0%</span><span style="left:${xp(1).toFixed(2)}%;transform:translateX(-50%)">100%</span><span style="right:0">${f0.format(esc * 100)}%</span></div>`;
+  $('pr-cob').setAttribute('aria-label', 'Cobertura da necessidade de aporte: ' + C.map(o => `${o.nome}, ${rot(o)}`).join('; '));
   $('pr-tab-lead').textContent = `Valores em R$ bilhões, exceto barril, Brent, câmbio e porcentagens. Barril, Brent e câmbio: médias dos meses de produção, de ${mp}. Produção prevista na Revisão; necessidade de aporte e FSERJ pelas premissas da guia Premissas.`;
   const linha = (n, f, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}><th class="st" scope="row">${n}</th>${C.map(o => `<td>${f(o)}</td>`).join('')}</tr>`;
   const B = v => bi(v), M2 = v => neg(-v / 1e9, f2);

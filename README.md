@@ -195,4 +195,4 @@ Os dados de citação em formato legível por máquina estão em `CITATION.cff`.
 
 ## Licença
 
-O código e o texto desta página estão sob a licença MIT (arquivo `LICENSE`): podem ser usados, alterados e redistribuídos, desde que se mantenha o aviso com o nome dos autores. A licença não abrange os dados de previsão do Estado do Rio de Janeiro usados na calibração.
+Conteúdo licenciado sob a [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Pode ser copiado, adaptado e redistribuído, inclusive para fins comerciais, desde que seja citada a autoria (Rodrigo Martins e Sarah Toledo) e indicado se houve alterações. Veja o arquivo `LICENSE`. A licença não abrange os dados de previsão do Estado do Rio de Janeiro usados na calibração.

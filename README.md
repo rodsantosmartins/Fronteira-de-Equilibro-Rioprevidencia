@@ -39,14 +39,14 @@ A securitização de royalties é dívida da SEFAZ, e não despesa do Rioprevid�
 | --- | --- |
 | N, benefícios menos contribuições | R$ 22.770,7 milhões |
 | E, securitização de royalties ao câmbio de R$ 5,20 | R$ 757,5 milhões |
-| K0 | −R$ 4.494,3 milhões |
+| K0 | −R$ 4.482,0 milhões |
 | K1 | R$ 3.119,9 milhões |
 | β, por US$ de Brent ao câmbio de R$ 5,54 | R$ 347,3 milhões |
 | c0, câmbio da calibração | R$ 5,54 |
 | Base de 2026 do FUNSERJ, com os mesmos descontos | R$ 26.447,1 milhões |
 | cE, câmbio de referência da securitização | R$ 5,20 |
 
-Com esses valores, o Brent de equilíbrio de 2027 é 384,95 dividido pelo câmbio, mais 2,32, em US$ por barril. A parcela de US$ 2,32 vem da securitização de royalties, indexada ao dólar. As três fórmulas de equilíbrio acima valem sem aporte ao FUNSERJ, que é o caso na fronteira com as premissas padrão: ali a receita líquida fica abaixo da base de 2026. Quando há aporte, a calculadora resolve o equilíbrio com a receita já reduzida. A securitização é o valor da legislação orçamentária, tomado ao câmbio de R$ 5,20 do cenário PLOA (hipótese).
+Com esses valores, o Brent de equilíbrio de 2027 é 384,75 dividido pelo câmbio, mais 2,32, em US$ por barril. A parcela de US$ 2,32 vem da securitização de royalties, indexada ao dólar. As três fórmulas de equilíbrio acima valem sem aporte ao FUNSERJ, que é o caso na fronteira com as premissas padrão: ali a receita líquida fica abaixo da base de 2026. Quando há aporte, a calculadora resolve o equilíbrio com a receita já reduzida. A securitização é o valor da legislação orçamentária, tomado ao câmbio de R$ 5,20 do cenário PLOA (hipótese).
 
 ## Cenário Revisão
 
@@ -54,19 +54,19 @@ Cenário em que a página abre: as premissas da última revisão da previsão de
 
 | Medida | Valor |
 | --- | --- |
-| Receita bruta de R&PE do Estado | R$ 35,06 bilhões |
-| FUNSERJ | R$ 0,86 bilhão |
+| Receita bruta de R&PE do Estado | R$ 35,07 bilhões |
+| FUNSERJ | R$ 0,87 bilhão |
 | Securitização de royalties | R$ 0,81 bilhão |
-| R&PE destinada ao Rioprevidência | R$ 27,65 bilhões |
+| R&PE destinada ao Rioprevidência | R$ 27,66 bilhões |
 | Necessidade de aporte | R$ 22,77 bilhões |
-| Excedente financeiro | R$ 4,88 bilhões |
-| Brent de equilíbrio | US$ 71,85 |
+| Excedente financeiro | R$ 4,89 bilhões |
+| Brent de equilíbrio | US$ 71,82 |
 | Câmbio de equilíbrio | R$ 4,47 |
 | Produção de equilíbrio | 17,0% abaixo da prevista |
 
-Nesse cenário há aporte ao FUNSERJ, que fica com 30% do ganho da receita líquida: cada US$ 1 no Brent altera o resultado em R$ 243 milhões; cada R$ 0,10 no câmbio, em R$ 374 milhões; cada 1% na produção, em R$ 237 milhões. A folga equivale a uma queda de 18,7% no Brent.
+Nesse cenário há aporte ao FUNSERJ, que fica com 30% do ganho da receita líquida: cada US$ 1 no Brent altera o resultado em R$ 243 milhões; cada R$ 0,10 no câmbio, em R$ 374 milhões; cada 1% na produção, em R$ 237 milhões. A folga equivale a uma queda de 18,8% no Brent.
 
-As destinações obrigatórias somam R$ 6,60 bilhões: PASEP, R$ 0,35 bilhão; municípios, R$ 2,46 bilhões; FECAM, R$ 1,60 bilhão; FISED, R$ 1,30 bilhão; FUNSERJ, R$ 0,86 bilhão; FUNPDEC, R$ 0,03 bilhão. Pela LC 200/2022 (art. 2º, II) e pelo PLC 68/2026 (art. 3º, parágrafo único), aprovado em 17/12/2026, com vigência a partir de 1º/01/2027, o FUNSERJ recebe 30% do ganho, em relação ao ano anterior, da receita bruta menos municípios, PASEP, FECAM, FISED e FUNPDEC; a securitização e a cessão à União não são descontadas. Os municípios entram com 24,75% dos royalties até 5%, porque o PASEP deles já está no 1% cobrado sobre a receita toda. A base de 2026, com os mesmos descontos, é de R$ 26,45 bilhões, da previsão de 2026 de 2 de dezembro de 2026. Sem ganho, não há aporte. O FUNPDEC tem linha própria, e o valor do FECAM já está sem ele.
+As destinações obrigatórias somam R$ 6,60 bilhões: PASEP, R$ 0,35 bilhão; municípios, R$ 2,46 bilhões; FECAM, R$ 1,60 bilhão; FISED, R$ 1,30 bilhão; FUNSERJ, R$ 0,87 bilhão; FUNPDEC, R$ 0,03 bilhão. Pela LC 200/2022 (art. 2º, II) e pelo PLC 68/2026 (art. 3º, parágrafo único), aprovado em 17/12/2026, com vigência a partir de 1º/01/2027, o FUNSERJ recebe 30% do ganho, em relação ao ano anterior, da receita bruta menos municípios, PASEP, FECAM, FISED e FUNPDEC; a securitização e a cessão à União não são descontadas. Os municípios entram com 24,75% dos royalties até 5%, porque o PASEP deles já está no 1% cobrado sobre a receita toda. A base de 2026, com os mesmos descontos, é de R$ 26,45 bilhões, da previsão de 2026 de 2 de dezembro de 2026. Sem ganho, não há aporte. O FUNPDEC tem linha própria, e o valor do FECAM já está sem ele.
 
 ## Cenário PLOA
 
@@ -104,10 +104,10 @@ Os níveis vigentes são a média das quatro últimas estimativas trimestrais (f
 | --- | --- | --- | --- |
 | Barril em reais | R$ 489,37 | R$ 422,71 | R$ 343,39 |
 | Brent ao câmbio de R$ 5,54 | US$ 88,39 | US$ 76,35 | US$ 62,02 |
-| Receita bruta de R&PE do Estado | R$ 35,06 bilhões | R$ 29,91 bilhões | R$ 24,05 bilhões |
-| R&PE destinada ao Rioprevidência | R$ 27,65 bilhões | R$ 24,16 bilhões | R$ 19,22 bilhões |
-| Resultado | R$ 4,88 bilhões | R$ 1,39 bilhão | −R$ 3,55 bilhões |
-| Cobertura | 121,4% | 106,1% | 84,4% |
+| Receita bruta de R&PE do Estado | R$ 35,07 bilhões | R$ 29,93 bilhões | R$ 24,07 bilhões |
+| R&PE destinada ao Rioprevidência | R$ 27,66 bilhões | R$ 24,18 bilhões | R$ 19,23 bilhões |
+| Resultado | R$ 4,89 bilhões | R$ 1,41 bilhão | −R$ 3,54 bilhões |
+| Cobertura | 121,5% | 106,2% | 84,5% |
 
 A receita recorrente responde por 68,6% da receita bruta prevista; a margem de prudência, entre a receita recorrente e a estrutural, soma R$ 5,86 bilhões, e o excedente conjuntural, do preço previsto acima do nível de longo prazo, R$ 5,14 bilhões. Fora da amostra, com os níveis vigentes em agosto do ano anterior, o preço médio do ano superou o nível recorrente em 8 de 12 anos, de 2015 a 2026; as falhas foram 2015 a 2017, na queda longa do petróleo, e 2020. A receita recorrente cobre só o risco de preço: desvios da produção em relação à prevista, deduções da participação especial, diferença entre o preço de referência da ANP e o Brent e risco legal ficam fora.
 
@@ -115,10 +115,10 @@ A receita recorrente responde por 68,6% da receita bruta prevista; a margem de p
 
 | Cenário | Brent | Câmbio | Barril em reais | Resultado | Cobertura |
 | --- | --- | --- | --- | --- | --- |
-| Recorrente 80% | US$ 62,02 | R$ 5,54 | R$ 343,39 | −R$ 3,55 bilhões | 84,4% |
+| Recorrente 80% | US$ 62,02 | R$ 5,54 | R$ 343,39 | −R$ 3,54 bilhões | 84,5% |
 | PLOA | US$ 81,58 | R$ 5,20 | R$ 424,22 | R$ 1,07 bilhão | 104,7% |
-| Revisão | US$ 88,39 | R$ 5,54 | R$ 489,37 | R$ 4,88 bilhões | 121,4% |
-| Otimista | US$ 100,00 | R$ 5,85 | R$ 585,00 | R$ 9,03 bilhões | 139,7% |
+| Revisão | US$ 88,39 | R$ 5,54 | R$ 489,37 | R$ 4,89 bilhões | 121,5% |
+| Otimista | US$ 100,00 | R$ 5,85 | R$ 585,00 | R$ 9,04 bilhões | 139,7% |
 
 O PLOA traz as premissas do projeto de lei orçamentária, com o barril em reais 13% abaixo do cenário Revisão. O Recorrente 80% põe o barril no nível recorrente em todos os meses de produção, cerca de 30% abaixo, e o otimista fica cerca de 20% acima. Em todos, a produção segue a previsão do modelo. No Recorrente 80%, a receita sai da previsão com o barril igual em todos os meses, sem a forma da trajetória da Revisão, e não cobre a necessidade de aporte.
 
@@ -134,7 +134,7 @@ Resultado do ano             S = Σ_k (R_k − securitização_k − N_k)
 
 Os coeficientes A, H e G vêm do mesmo recálculo do modelo de previsão, com um mês de produção alterado de cada vez; em trajetórias com Brent, câmbio e produção diferentes em cada mês, a soma reproduziu o modelo mês a mês sem resíduo. A produção de novembro de 2026 entra no caixa de janeiro (royalties) e de fevereiro (participação especial); a de outubro de 2027, no de dezembro, e sua participação especial fica para fevereiro de 2028.
 
-O previsto de cada mês segue o cenário escolhido na guia Calculadora, que abre na Revisão; a guia mensal não tem seleção de cenário própria. No perfil da Revisão, cada mês mantém a proporção da trajetória dessa previsão e o resultado do ano coincide com o da calculadora. No valor constante, todos os meses recebem o Brent e o câmbio médios do cenário: na Revisão, o excedente passa de R$ 4,88 bilhões para R$ 4,75 bilhões. O FUNSERJ do ano é descontado da receita prevista de dezembro; a receita realizada, onde houver, desloca a base do FUNSERJ na mesma proporção em que desloca a receita do Rioprevidência. No cenário PLOA, o previsto usa a trajetória mensal de Brent e câmbio e a receita mensal oficiais; valores alterados ou realizados deslocam essa receita pelas respostas do modelo. No Recorrente 80%, todos os meses recebem o Brent e o câmbio do nível recorrente, e o resultado do ano coincide com o da calculadora.
+O previsto de cada mês segue o cenário escolhido na guia Calculadora, que abre na Revisão; a guia mensal não tem seleção de cenário própria. No perfil da Revisão, cada mês mantém a proporção da trajetória dessa previsão e o resultado do ano coincide com o da calculadora. No valor constante, todos os meses recebem o Brent e o câmbio médios do cenário: na Revisão, o excedente passa de R$ 4,89 bilhões para R$ 4,75 bilhões. O FUNSERJ do ano é descontado da receita prevista de dezembro; a receita realizada, onde houver, desloca a base do FUNSERJ na mesma proporção em que desloca a receita do Rioprevidência. No cenário PLOA, o previsto usa a trajetória mensal de Brent e câmbio e a receita mensal oficiais; valores alterados ou realizados deslocam essa receita pelas respostas do modelo. No Recorrente 80%, todos os meses recebem o Brent e o câmbio do nível recorrente, e o resultado do ano coincide com o da calculadora.
 
 Os benefícios entram em 13 parcelas, com a 13ª em dezembro, e a securitização em 12 parcelas iguais; as duas distribuições são hipóteses. As contribuições seguem a estimativa mensal de receita para 2027. Todos os valores mensais podem ser alterados, e os valores digitados ficam guardados apenas no navegador.
 
